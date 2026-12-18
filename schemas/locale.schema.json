@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LocaleDocument",
+  "type": "object",
+  "required": ["schemaVersion", "locale", "domain", "messages"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "locale": { "type": "string", "minLength": 2 },
+    "domain": { "type": "string", "minLength": 1 },
+    "messages": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["text", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "text": { "type": "string", "minLength": 1 },
+          "slots": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 0 }
+          },
+          "status": {
+            "enum": [
+              "discovered",
+              "classified",
+              "translated",
+              "reviewed",
+              "approved",
+              "blocked",
+              "stale",
+              "obsolete",
+              "protected"
+            ]
+          },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "locale": "zh-CN",
+  "domain": "wizard",
+  "messages": {
+    "wizard.projectName": {
+      "text": "项目名称",
+      "status": "approved"
+    },
+    "wizard.projectPath": {
+      "text": "项目路径",
+      "status": "approved"
+    },
+    "wizard.skip": {
+      "text": "跳过",
+      "status": "approved"
+    },
+    "wizard.openAgain": {
+      "text": "重新打开",
+      "status": "approved"
+    },
+    "wizard.openingProject": {
+      "text": "正在打开项目…",
+      "status": "approved"
+    },
+    "wizard.tryAgain": {
+      "text": "重试",
+      "status": "approved"
+    },
+    "wizard.useGitAsTeam": {
+      "text": "以团队方式使用 Git",
+      "status": "approved"
+    },
+    "wizard.useGitAsTeamSub": {
+      "text": "Elyx 会提示你创建分支，而不是直接提交到默认分支。",
+      "status": "approved"
+    },
+    "wizard.questionBeforeContinue": {
+      "text": "继续前的一个小问题",
+      "status": "approved"
+    },
+    "wizard.addElyxToProject": {
+      "text": "将 Elyx 添加到你的项目",
+      "status": "approved"
+    },
+    "wizard.addRepoSub": {
+      "text": "使用项目名称新建代码仓库。",
+      "status": "approved"
+    },
+    "wizard.agentsRunOnOwnProvider": {
+      "text": "Agents 与 Jets 运行在你自己的模型提供商上。\n请登录你常用的服务。",
+      "status": "approved"
+    },
+    "wizard.alreadyOnProTeam": {
+      "text": "已在 Pro 团队中？",
+      "status": "approved"
+    },
+    "wizard.noAgentDesc": {
+      "text": "Agent 会按你的代码库自动配置 Elyx；若不启用，Elyx 将创建一个空白项目供你手动配置。",
+      "status": "approved"
+    },
+    "wizard.anyAgentSpeakElyx": {
+      "text": "任何 Agent 都能读懂 Elyx",
+      "status": "approved"
+    },
+    "wizard.breakdownFilesTitle": {
+      "text": "拆分文件，沉淀上下文",
+      "status": "approved"
+    },
+    "wizard.bringAgentsCanvasTitle": {
+      "text": "把你的 Agents 带到画布上",
+      "status": "approved"
+    },
+    "wizard.breakdownSub": {
+      "text": "将设计拆分为独立组件并复用，能让协作中的 Agents 输出更稳定一致的结果。",
+      "status": "approved"
+    },
+    "wizard.cancelBtn": {
+      "text": "取消",
+      "status": "approved"
+    },
+    "wizard.cancelProp": {
+      "text": "取消",
+      "status": "approved"
+    },
+    "wizard.chooseFolder": {
+      "text": "选择文件夹…",
+      "status": "approved"
+    },
+    "wizard.chooseEllipsis": {
+      "text": "选择…",
+      "status": "approved"
+    },
+    "wizard.cloneRepo": {
+      "text": "克隆仓库…",
+      "status": "approved"
+    },
+    "wizard.cloningRepo": {
+      "text": "正在克隆仓库…",
+      "status": "approved"
+    },
+    "wizard.continue": {
+      "text": "继续",
+      "status": "approved"
+    },
+    "wizard.continueExistingSub": {
+      "text": "继续处理已有项目",
+      "status": "approved"
+    },
+    "wizard.couldntOpenProject": {
+      "text": "无法打开项目",
+      "status": "approved"
+    }
+  }
+}

@@ -1,0 +1,2456 @@
+{
+  "schemaVersion": 1,
+  "profileId": "macos-arm64-1.0.1",
+  "target": {
+    "bundleId": "design.elyx.app",
+    "version": "1.0.1",
+    "build": "1.0.1",
+    "os": "darwin",
+    "arch": "arm64",
+    "asarSha256": "b292109f2c44caaa9a5043ba88e20612704e26008e1b1ccb8a7743719c516e23",
+    "headerSha256": "dc303c18109f259ecd665f81666641c39c7428f9a925dacb19f1a20867f16f24"
+  },
+  "rules": [
+    {
+      "messageId": "menu.file",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "50009ce1da4d15e1c4a04024df691eed5f0d598e2c4c67092f205366d0adf99e",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.edit",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "464c4ffd019e1e9691dcf0537c797353ef2b1c1d4833d3d463e5b74ae4547344",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.insert",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "8aa318eb7eaa233aada0d332bec14cb6a631c8fda25deb2c7d4f402888f1b1e2",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.object",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "62a6da8735c18e2d66fe5de3dc5440252a1da49e3cbaa7c1d2d5068ad73ffba0",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.display",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "34e108c0896d0158ca4f2797d4f12a143943803be2151aa5d2136ea1bcd9a468",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.layout",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "a511909161e1b84fb81b52028fc2ce79525a96b40ccda823caa4a66ee64772b5",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.stack",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "e551641242ce7246ae460270ed60105e4c8370fd38b7144debd8688931c703f6",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.horizontal",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "0abba441f16eff90782e7a820fd5abb05a1749cca37bff515e4cc968238a2d26",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "menu.vertical",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "727cd3a64d792ad410e3cb6036da3eb54dbac258e87c554e3b6081c1a5efc0e6",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "menu.grid",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "0d7d12ac624c66e687f98a68ce621c8a44531d5da1db7d0005aa215e2f1d964f",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.fillOrder",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "53287e6aae8b9032c6b9f50457ae600998d22f8b08840d5ddf4d9ded533e7352",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.itemsInCells",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "250280e0c9ffb352ae7a88f0043dac885e6365cb2f7a8c464ecc9b487f78fe30",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.align",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "b1b1b4e5e8d796ce71667cf34f0aa7c824da30757b3ebd41c6aeb0645701d669",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.transform",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "d2d68041b53daa7577b38494eb66792f9bd9a3450f025587347a00610c67fbce",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.select",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "2a78025de6aae5e7ff88e5a951bb3a78ddd67388913529cf9e2dd9653e62b02d",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.text",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "71988c4d8e0803ba4519f0b2864c1331c14a1890bf8694e251379177bfedb5c3",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.component",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "ce54f0e22dbb39de8a6d9ae0b32b3ecac5bc749fddcb78e4f1e572212b338d63",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.view",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "dcc839a4015c4b7dd9db959a8f757833b8adb92462a751b973386e453c6d58a3",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.window",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "19734a1b58cabc22cae1f88493289ee94f40ff2b350f7f1b9f7011ea84096916",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "menu.theme",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "efb52e7172b77731d996ff4f51cd7b3dcfd55fc6f07392994619418d58d170dd",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "menu.help",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "b79cac926e0b2e347e72cc91d5174037c9e17ae7733fd7bdb570f71b10cd7bfc",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.developer",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "3fb7b39416f1d067268747fc214494d759d2609f863ace1a8a76705618d5c80b",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.simulateErrors",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "5f587b034eddafebab9cb6c8b9c3360cf083bcbebf3366f5e0af132e2c8d14b3",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.persistedData",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "497fa46594d4a590e34d0efe1f02e693c366934aa9b6a9661902004069ab1854",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.environment",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "9e471951a1b4106e54be128a21112b02914fe98cc79b2c92b49ee80c5464487c",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.buildMode",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "cfb73820509422fe228a5e540127843c791315ff521863b15629acf57b9b5612",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.featureFlags",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuTemplate.ts",
+      "sourceDigest": "c60c04dc77f9d7fb6d26290d4b717b0b14e16abe89f477188df59fc18725c69d",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.openRecentProject",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuBuilder.ts",
+      "sourceDigest": "fc8a920f27dc03197ba2bcb83d9a516bde329b70722782013f759988fc136edb",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "menu.clearMenu",
+      "surface": "menu",
+      "astRole": "menu-label",
+      "logicalTarget": "main/application-menu/ApplicationMenuBuilder.ts",
+      "sourceDigest": "4fb6ee901c2e535ff62ac364ec63c9e79b5f4fbca862749e88c828e74859b391",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.appSettings",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/MainCommandCatalog.ts",
+      "sourceDigest": "da645334193e6576ca5ff24b5c4ce9618bd65fc5b409c14e5d1c346581f96c5d",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.checkForUpdates",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/MainCommandCatalog.ts",
+      "sourceDigest": "9ed79ee9b2129b5dc855c5dcd9537fe2343827b4bbf565b81be08579342179d0",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cloneProject",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/MainCommandCatalog.ts",
+      "sourceDigest": "6b9a777034bc487070948003143cafc23b3de0b2f04e15ac5cfdc5b8f008c8ab",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.close",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/MainCommandCatalog.ts",
+      "sourceDigest": "7d9eb7acb13e24625c404401d8e88b2350e32162455885f18276cf802f7701ed",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.closeAllTabs",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/MainCommandCatalog.ts",
+      "sourceDigest": "8ef6db6dc1c7be0f73cc331b67dae5c444d481bf715e4e9776550fb23a8e1efc",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.closeOtherTabs",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/MainCommandCatalog.ts",
+      "sourceDigest": "29c8d716c44f594bccc7ad0f7c195460a934bd8901c5fcacb93777fed4220451",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.copyDiff",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/MainCommandCatalog.ts",
+      "sourceDigest": "08fa90611f23457fb51094ff92e4be04766a9d7c8de350f35e6b38276ef57c5f",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.copyPath",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/MainCommandCatalog.ts",
+      "sourceDigest": "0e0269180969ded37668c2420f93d3d70fb60dff0bf74530633aa2fcf7c2835f",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.addElyxToCodebase",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/MainCommandCatalog.ts",
+      "sourceDigest": "f8e10539fc74fa7415f969df9c336347071fcef11fb25953e15ed2111e995c3f",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.acceptIncomingJets",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/MainCommandCatalog.ts",
+      "sourceDigest": "155276a8243456aa3c1661f6a5b5a2e9fe4ec501d75821892408814b2efd0c6a",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.open",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "ed077f3d8125d60dca1979c7133601bd187d47c73ed9975028f677e49e709942",
+      "expectedMatches": 4
+    },
+    {
+      "messageId": "commands.shell.insert",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "8aa318eb7eaa233aada0d332bec14cb6a631c8fda25deb2c7d4f402888f1b1e2",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "commands.shell.addComment",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "e596e6256a50ea780a20ea5a630301d64e0592bccc4637af6c02c6054df45e09",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.askAnything",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "9ce6d3246a9cbd7f3eef6f9714d7b7be69f90b68e6789a08adec8f5796273928",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.asset",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "80d298c9f240900f00b327f5b611dc41aa785788d6fd3edbe35812ca88f02e9a",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.assign",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "8ece895c9b32c6436d34b0384ae9f8555c8abccd31541f722f27e45e72a85bff",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.changeAppearance",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "95dcb704e967c1e3be5899f604aee530b6125d88f0b83bc11775874c556b2b8a",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.checkoutCommit",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "352399c6a05976a2b49852a649aa0bd18ee577a3725504c11df5fcac74ca76fb",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.choose",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "c7f937836f5d82d53bc507752075f87e25009ec11bc9fd4e282f0b645e47af7c",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.chooseImageForToken",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "26e2571a4507b69b0a5ab1d194d06d73d511e20f0a6f2849e075e8cb8bf1f37e",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.commit",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "82a9c46ffa4789945d9f2359d75891558ef6faa8dee09e4b25e4e0597704f5bd",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.commitEllipsis",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "c3cbaf3b81605dcfcb6fa5a6d3c209e218be1a0097e666a456b0df2959220850",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.component",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "ce54f0e22dbb39de8a6d9ae0b32b3ecac5bc749fddcb78e4f1e572212b338d63",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.convertToElyx",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "5f776665cb692d3f26c070b67b210c8e4c6971fb231dd4f5e7944d415fa2cacd",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.copy",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "e21f935f11d7e966dbbae78da9daa378fe8142a14e7c0cd7434183005faa6c5c",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.copyBranchName",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "387b9ef02847a0198e8f039a13bf3d440ed4cc411ee19331ab293f8c688f4c34",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.copyFilePath",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "4280696902095c75658ffc722fa8a45a5406b74d9d7e3c1c5143b9e1a0d9156a",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.copySha",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "393bcc8807df5cddd6cff38809055603ae8031b9b4c512da74bbb51190a5ea53",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.create",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "4759498ac2a719c619e2c8cf8ee60af2d2407425e95d308eb208425b2a6d427a",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.createBranch",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "f718b8edf6cf52ba72f35d091de19c7f20353f9684da89cc493b56d7bf0d973b",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.shell.createWorkflow",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/ShellCommandCatalog.ts",
+      "sourceDigest": "2559bdedbc650146db597fefdb2b4e59e873adad50793232a8b16119d9a03406",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.center",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "d946067427e930a14aed20312fbd850cff72428d4d602ed04a2ed164ba7d63f4",
+      "expectedMatches": 12
+    },
+    {
+      "messageId": "commands.cpp.start",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "e4bb9f1ece9af9264a3b9e3913bbdb2cf497457167b14ced5f85688bfde74644",
+      "expectedMatches": 10
+    },
+    {
+      "messageId": "commands.cpp.end",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "f4db1e48476f60753980b10d66219042b3a3d9c65c9cc77a53d81b88fd869c64",
+      "expectedMatches": 10
+    },
+    {
+      "messageId": "commands.cpp.spaceAround",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "ca20b3e83fa9061be3d11c641e039c3ebd6843094acd8d9a488f8b7a43c9cbd1",
+      "expectedMatches": 5
+    },
+    {
+      "messageId": "commands.cpp.spaceBetween",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "60d377008192461f3ec035bb025bd7fcc3eef69d767761fc65a9dac4704e18ea",
+      "expectedMatches": 5
+    },
+    {
+      "messageId": "commands.cpp.spaceEvenly",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "9391a61e3df993792f50bdb38d1f02e17aee7bc4e2c97103ad3d63d64df073f1",
+      "expectedMatches": 5
+    },
+    {
+      "messageId": "commands.cpp.stretch",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "a33fbcf83f7be3bae0c16237391f38315ed671e5deefd78e7558210ed0a8a13f",
+      "expectedMatches": 5
+    },
+    {
+      "messageId": "commands.cpp.horizontalAlignment",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "4416d1e5af4ba3e757b4ba7a8e8dc7a637b91ddc978fc07ecddc605f5d6ea657",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "commands.cpp.verticalAlignment",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "ea9e6ab59e96c809229e93cd0e43608728391151e5a10b4d4e5b32f476519d89",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "commands.cpp.insert",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "8aa318eb7eaa233aada0d332bec14cb6a631c8fda25deb2c7d4f402888f1b1e2",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "commands.cpp.showVariants",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "baca58b61b69ce922893092e705ceefc2374174593448af8eb795cfcda072884",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "commands.cpp.auto",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "0286249762f7c94349cdc0ba3bb2255baf9a80036e2193ead1d77696f888582f",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "commands.cpp.centerHorizontally",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "300eb69b520ff53be3a7b0be615443a94b5e7bbbcb0e2eaad319139a53e10b93",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "commands.cpp.centerVertically",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "204fd12a8fd2a4235d563dcf7b4d5d942e3a4e236eaa6e6e6d30326b8b2509ad",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "commands.cpp.difference",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "4d280a451d04b7a51a7e302e0222ad77bb1e531f922b6193be115358256c245f",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "commands.cpp.discardTextOverrides",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "c5a3855564ad8525b2d4026c4ed7097507ebcaeeac662b01ec9a4bbab7fcc9dd",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "commands.cpp.fill",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "033955d469b620d6612cb25b80a8d014acb633e4e0b14eb9e7618675f94e4a06",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "commands.cpp.hideLayer",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "558a04de57748ea71f2b7757c98187ed6de17920eab342269b1c0b3e9217f943",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "commands.cpp.showLayer",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "b30d8040aeffd4103897db763a91c22d5401dacc4f5bfc6c41889a79896e513f",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "commands.cpp.replace",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "95e154398a4bc0091aa4d6b607472ac5a89e41fbc84a3a49f823314d6de9eebc",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "commands.cpp.resize",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "2956e06ac0651084bbd5558dfe469615e9a5fc3072f60a09a9cb3c597a19324c",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "commands.cpp.selectAll",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "d1ec69e64b9609d089aae09f7adc5c566d2cd222f8d8325f0ab3b523f0ac2690",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "commands.cpp.sizeEllipsis",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "0a2093b774473bfc922f360c0293b18b9d1d740ac7ef918c74919f379804766c",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "commands.cpp.adjustHorizontalGap",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "34467874d9a4daddf3029760893f8ee5cb3c5bdd14089b34ff62fc9d8ef67995",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.adjustVerticalGap",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "e2dee07f8583ef7095b1f652b23a1b9cee0d16b80477804805ea18eda7b3f2dd",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.adjustOpacity",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "8454c7cda3074b315237d75f740732f558dba060dd04618b43054cd0020c521e",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.alignBottom",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "d6b52891318d8a3be3d5544c460c81d0b8b9ce979be142de08d37baf5f84a7c2",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.alignLeft",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "94a69331c723322e7b60b66c3753b28ca90e5c750913db8086a4fa10ae03b61c",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.alignRight",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "9b0274c13c1ca009db6406c5e9d8eeb9fceba9b713969f76ba4a1bbbbd60e255",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.alignTop",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "e40c2d61c82e3af2b5b73c3607c66b02db0a6345e978339acd2caabb9d20c38a",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.appearanceEllipsis",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "edbfeef8b981b0245e097f3a266eecfec058192df144141ac4235e999c4e8223",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.appendSelectionDocs",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "2f9716086918c2f1f1b4cc73811ac84f62dae6138f9653c6d13b1886b2f8fff7",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.askJetAboutSelection",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "13a96391477f94b0dd32d107be47c96108882763b1f20242315ac0573c626c42",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.autoPin",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "def7f82c7dc167d6809dd0bd3f45f8f37629f70dc48e9cb9979f7f8563501328",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.baseTextEllipsis",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "730ce331b28fa9f736d8c5bdd6b0853fbf3d9354db94e1c035ec8eacde58693b",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.blendModeEllipsis",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "d3679b4281a3cb47255c4430a7bb7d4171a29d920bb6e077d2528bcf12a9ae5f",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.borderColorEllipsis",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "6d7c717ecd421c6965819e258c1caf8d8bd985d1a99c47e370fe76395273345d",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.borderPositionEllipsis",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "6eedb2ebb279b32c411c4430306ec027d4689290dd142cd501e8ab7977e5f606",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.borderThicknessEllipsis",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "0870174022d82cee34041da5c3a0d119237697052dafc4a856f4963fdbff36fc",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.borderEllipsis",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "23f1c19ea541828f4f778606b2808b3825d857c6a7a712fabfe999462447797b",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.bottom",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "479ad21ac9096236e921c228a511f12cc84758e21d9edda03ae82c501d367c93",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.bringForward",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "1816a3240fe1e7bcec499853a6cc7667cc6cfc6211c1ebb68c368d868a3b1e2c",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.centerAlign",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "14a2fb9cd1b8b273a6672f171d00521f247691d89dc73e1f5c0a41e18074a85d",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.changeFileContext",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "89f06fa145d0bf8379e01f557a759c7e91380a2576358a4813ed85367a78066d",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.changeToDifference",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "2058ca793dc62ba7b4de753951cb3feb35fa77d96e83a6f8cefec0d761d06dd7",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.changeToIntersect",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "b035722976a2f305a58956eac0f475d1e74f6dcc8569e52acf77370f9fc78d76",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.changeToSubtract",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "0e8ae61ed1fae89e74c000ea0f856eadeb3636bbb45f44e7374b8da42d8600da",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.changeToUnion",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "063b0653de3b3b430d460b238a876e42e05042c6d3c8cd09b29f2d98ebaded7b",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.characterSpacing",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "7eb4c05f03008a121eed54260f7290dae9d83034f5c24603ae922c575a58718d",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.color",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "6b73191a0a4b67420e61d51c9f207c35277eaf18fbbf5beb52a320a23fe09653",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.colorBurn",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "e95f11d1407a1832d9841ed470331015b1a95fa6d057c3cc483b22fb16977746",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.colorDodge",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "68f7df0a12c5562e387193dc52cdbd7e9c2c0a2fa1e0f93872617abd690ceaff",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.connect",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "1a2303ede07493acc7caaa7c737f3c52bcc9cf04372be19ed1b0af6b9f2c791e",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.connectionTool",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "99cfdde64e203793368630972c8bab0d7eb839e77d10e2e82080230b1fb0c9e4",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.convertCodeToElyxComponent",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "d9522e42807517ed57704280f723777dc092c6c2a23c910a1ecb24557b497bcb",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.convertCodeToLayers",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "49e4b5777b7676bd81828c60310edf7834bea1f07d275f504700f0a5ed5dbe2e",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.convertSvgToLayers",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "60c0be9558d5b9fe80b28b4cb788f0300c659491eefcf5e76394cdfaa5c7fd45",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.convertToInstance",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "2ebbefac27b2c2e378dbeef7008727f0f31d5ce57806bf15622bdd771bd730ca",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.convertToVariant",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "33d84b63ec000412560e567d865d012e44c4d869bb8357444b10b0570a5e9e18",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.copy",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "e21f935f11d7e966dbbae78da9daa378fe8142a14e7c0cd7434183005faa6c5c",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.copyAsCss",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "68d6884b750e72b150186ab842d232d129c5925233fecb44b78ad827f6969ffc",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.copyAsText",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "d31e2393dc51cf9383ce52f4a5e85dfd1c8e5b2563bb91beed6b5e5b065b052e",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.copyLayerAppearance",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "0611837c5aa4d011b0fdd9f7fb645b32f4a9f56192c0edcd290a9c6424f52d55",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.cornerRadiusEllipsis",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "527c1ec73da5ffe5b39cc4c8e7f63d0c8a974400d915de015e9136bcc5a40a28",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.createInstance",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "faa7d5d2acd43dc46702d95bb242efbdb839295cb09a6b571ba05f56892f9dbd",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "commands.cpp.createVariant",
+      "surface": "commands",
+      "astRole": "command-label",
+      "logicalTarget": "main/commands/catalog/CppCommandCatalog.ts",
+      "sourceDigest": "94ef3ff69cfb2f489ba1cd59dbd55fbccbfb9a19c83269f5c2774d79e92f6d69",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.projectName",
+      "surface": "wizard",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "875ea40080d7838f3d6d5d8e27bd658a1523eb6594a79774ba44dbfb44cade5c",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.projectPath",
+      "surface": "wizard",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "f2da59baeb5a7b0a126dfcd4a0e8cc4cb37eb1825731bc792d1ebff9ecf49bd1",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "wizard.skip",
+      "surface": "wizard",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "28d03596d24eeb4eab2d6fe21ca1cb95be7cb1fa6f92933db05e2cc4f4cdfa06",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "wizard.openAgain",
+      "surface": "wizard",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "4758ab864a6a6aa9515aac6e835e79772f08910ff6c204a05f0cb10fef2aba67",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "wizard.openingProject",
+      "surface": "wizard",
+      "astRole": "jsx-prop:message",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "22a20f15da6894651aa645a16b7b5f5e24e64c9d801944af2a5f64576dfe39a9",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "wizard.tryAgain",
+      "surface": "wizard",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "df0fe9e00d354b01c502bf2d9c755a2b0d8a1ec3719a389d086ad2f8667ef8f4",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "wizard.useGitAsTeam",
+      "surface": "wizard",
+      "astRole": "jsx-prop:title",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "5f0d5cccf13d812f83491d731eab44593dc630f7421e8eb24e308dade7b60675",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "wizard.useGitAsTeamSub",
+      "surface": "wizard",
+      "astRole": "jsx-prop:subtitle",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "11aba87f5c23b2daca93f7a09ed850b79a5e8c27ae6ffeafdf38eeed7d593e88",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "wizard.questionBeforeContinue",
+      "surface": "wizard",
+      "astRole": "jsx-prop:title",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "48eacb0fc383c58a418458129eb662dc515048325ed7d25bc1984a75f86f0567",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.addElyxToProject",
+      "surface": "wizard",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "bf64bf2f6ecf02453497e162f46183be218a8f6f848e31fd453f5d26454d3d2c",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.addRepoSub",
+      "surface": "wizard",
+      "astRole": "jsx-prop:subtitle",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "f6164a3676e0e78dfc9e357e58b1ce77ea6937b81c96ae3adc90fef4a1f2c429",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.agentsRunOnOwnProvider",
+      "surface": "wizard",
+      "astRole": "jsx-prop:subtitle",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "a0d68d1e240fae76a557281f12aa01584d9cad6f2100bfc4215ddaa2924b5fc5",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.alreadyOnProTeam",
+      "surface": "wizard",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "da9efc339368bfb2c17e1671a8d2742323e842f03d85e8435ed0852fedfbf238",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.noAgentDesc",
+      "surface": "wizard",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "aff81011f6697b153f41e5ebcf51016641060eedcd65254b69e098616a09260b",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.anyAgentSpeakElyx",
+      "surface": "wizard",
+      "astRole": "jsx-prop:title",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "676e3c8d26cdc25260e31d0b00afe128a5b352fa672b90ab4c98b98bc53ebe33",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.breakdownFilesTitle",
+      "surface": "wizard",
+      "astRole": "jsx-prop:title",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "2667e623776fbdc6c1bc8c09845e7d77f54d83b8fe621eff36b1d45fa263c729",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.bringAgentsCanvasTitle",
+      "surface": "wizard",
+      "astRole": "jsx-prop:title",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "acc0f5ab36b6fec58beb6fe61b93dbc462c832c8d3acc92aba1c553543bf9f7b",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.breakdownSub",
+      "surface": "wizard",
+      "astRole": "jsx-prop:subtitle",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "1250f4646c7450ae31b4473e5ac3e35fb3e074b18fd0981fc4e4941732f42b0b",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.cancelBtn",
+      "surface": "wizard",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.cancelProp",
+      "surface": "wizard",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.chooseFolder",
+      "surface": "wizard",
+      "astRole": "jsx-prop:message",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "dbdbacffd9f6d2ffa10cb514478ecc82ddfd92507c1895a02943be959e75a6d8",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.chooseEllipsis",
+      "surface": "wizard",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "7ca41615c19be38d63b5defd85e2db57712e18014c8d9e985f449245c0fdabc4",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.cloneRepo",
+      "surface": "wizard",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "77fac7176743d3ad2a653e16fd4ecdf32c9efa15c1adcd7a674b1becb0ff2b27",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.cloningRepo",
+      "surface": "wizard",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "23a182ef0c62e845e6fea7017a283f6a9594ed88ff240b07294efb61bdc71b13",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.continue",
+      "surface": "wizard",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "31fbef162594de01bab0cd525c51f74de7bcb15063029fa1a54b2cf5944c80d8",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.continueExistingSub",
+      "surface": "wizard",
+      "astRole": "jsx-prop:subtitle",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "fa16d2bc3b3e15b4a172edb70438291835c0f031550e01e9cdc67f4cc202a4c7",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "wizard.couldntOpenProject",
+      "surface": "wizard",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/projectWizard",
+      "sourceDigest": "eb8bec3bd716640f2eef19d69d4c7110c10203c8bf7d9019f401c81dd076cd1b",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "dialogs.initFolder",
+      "surface": "dialogs",
+      "astRole": "dialog-message",
+      "logicalTarget": "main/dialogs/ProjectInitializationDialog.ts",
+      "sourceDigest": "747bc658bdbfbae101cf6a3bf04203923703e3662d1211a4d2426a123208d38d",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "dialogs.openNestedInstead",
+      "surface": "dialogs",
+      "astRole": "dialog-message",
+      "logicalTarget": "main/dialogs/ProjectInitializationDialog.ts",
+      "sourceDigest": "80a19a8a1d19913fbbb5c98edb253c5d3cc4f1c3ca9dc1a95674807bc99143b1",
+      "slotCount": 1,
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "dialogs.initFolderDetail",
+      "surface": "dialogs",
+      "astRole": "dialog-detail",
+      "logicalTarget": "main/dialogs/ProjectInitializationDialog.ts",
+      "sourceDigest": "b13deaeda68dfcf4e467fab8fe7251b3b2259eb5cd80a47fe9519c087926d342",
+      "slotCount": 1,
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "dialogs.openNestedDetail",
+      "surface": "dialogs",
+      "astRole": "dialog-detail",
+      "logicalTarget": "main/dialogs/ProjectInitializationDialog.ts",
+      "sourceDigest": "8628442a44b837759eb4ff70711633588e6b2a534c8a969fb3963033e93d5ccd",
+      "slotCount": 3,
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "dialogs.btnInitialize",
+      "surface": "dialogs",
+      "astRole": "dialog-button",
+      "logicalTarget": "main/dialogs/ProjectInitializationDialog.ts",
+      "sourceDigest": "ad5f8e737e6beecc7182d9f205c068ca0360506fd7955bebaf0b49f1f634217d",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "dialogs.btnSkip",
+      "surface": "dialogs",
+      "astRole": "dialog-button",
+      "logicalTarget": "main/dialogs/ProjectInitializationDialog.ts",
+      "sourceDigest": "28d03596d24eeb4eab2d6fe21ca1cb95be7cb1fa6f92933db05e2cc4f4cdfa06",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "dialogs.gitCancel",
+      "surface": "dialogs",
+      "astRole": "dialog-button",
+      "logicalTarget": "main/ipc/git/GitApi.ts",
+      "sourceDigest": "19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27",
+      "expectedMatches": 6
+    },
+    {
+      "messageId": "dialogs.gitDiscard",
+      "surface": "dialogs",
+      "astRole": "dialog-button",
+      "logicalTarget": "main/ipc/git/GitApi.ts",
+      "sourceDigest": "eb1a70e39274bb762b5d7c1adb5debeea2b05e12af28207f21a375b596853273",
+      "expectedMatches": 4
+    },
+    {
+      "messageId": "dialogs.gitDiscardTitle",
+      "surface": "dialogs",
+      "astRole": "dialog-title",
+      "logicalTarget": "main/ipc/git/GitApi.ts",
+      "sourceDigest": "19f91fee18821b2ced4bd5a0e4ee58568533b930116fbab23a1f457e5f0351f5",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "dialogs.gitDiscardMsg",
+      "surface": "dialogs",
+      "astRole": "dialog-message",
+      "logicalTarget": "main/ipc/git/GitApi.ts",
+      "sourceDigest": "a25707500a0447ce4b7f3b71500fef1810f62ea2fcf2b4d21b31926059a8f58b",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "dialogs.gitDiscardDetail",
+      "surface": "dialogs",
+      "astRole": "dialog-detail",
+      "logicalTarget": "main/ipc/git/GitApi.ts",
+      "sourceDigest": "016d8c8d09c57e847ea0bfd593e656921042e4854a7474d2b50a61bb0143aeb6",
+      "slotCount": 2,
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "dialogs.gitAbortMergeBtn",
+      "surface": "dialogs",
+      "astRole": "dialog-button",
+      "logicalTarget": "main/ipc/git/GitApi.ts",
+      "sourceDigest": "8821f6138a69ed1352d144ad4ab050fee210089afb5d678ebe607512ec03438f",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "dialogs.gitAbortMergeTitle",
+      "surface": "dialogs",
+      "astRole": "dialog-title",
+      "logicalTarget": "main/ipc/git/GitApi.ts",
+      "sourceDigest": "8821f6138a69ed1352d144ad4ab050fee210089afb5d678ebe607512ec03438f",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "dialogs.gitAbortMergeMsg",
+      "surface": "dialogs",
+      "astRole": "dialog-message",
+      "logicalTarget": "main/ipc/git/GitApi.ts",
+      "sourceDigest": "8ffe53bfcd439a288110b4326dac419db4e117b54e36ed6cdb4caa67ec7c50ef",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "dialogs.updateAvailable",
+      "surface": "dialogs",
+      "astRole": "dialog-message",
+      "logicalTarget": "main/commands/mainCommands/CheckForUpdatesCommand.ts",
+      "sourceDigest": "2a0d9a92c550769a40307c26450a6490ace2f4684768c550844dd3cf57974f31",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "dialogs.fileExistsTitle",
+      "surface": "dialogs",
+      "astRole": "dialog-title",
+      "logicalTarget": "main/ipc/file-explorer/FileExplorerApi.ts",
+      "sourceDigest": "13c754fa28eea0ce3eadd3e7b3493f6b669c2d5d7b8878db202005c65ea1aca5",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "dialogs.fileExistsMsg",
+      "surface": "dialogs",
+      "astRole": "dialog-message",
+      "logicalTarget": "main/ipc/file-explorer/FileExplorerApi.ts",
+      "sourceDigest": "15f7d239c35aee77b14825488b1c6ee2b8d24b4adea01664b29bd4c308672c47",
+      "slotCount": 1,
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "dialogs.fileExistsDetail",
+      "surface": "dialogs",
+      "astRole": "dialog-detail",
+      "logicalTarget": "main/ipc/file-explorer/FileExplorerApi.ts",
+      "sourceDigest": "a2eb443de8ec1ca914d2c1bde61e3910a6067fbfcb2cc696a666c57543268776",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "dialogs.fileExistsCancel",
+      "surface": "dialogs",
+      "astRole": "dialog-button",
+      "logicalTarget": "main/ipc/file-explorer/FileExplorerApi.ts",
+      "sourceDigest": "19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "dialogs.untitledExists",
+      "surface": "dialogs",
+      "astRole": "dialog-message",
+      "logicalTarget": "main/untitled-files/UntitledFiles.ts",
+      "sourceDigest": "be5ab310d20daa7e50e76ebfad32f0cd394551229b40a00ab9f462b53e6883f4",
+      "slotCount": 1,
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "dialogs.untitledCancel",
+      "surface": "dialogs",
+      "astRole": "dialog-button",
+      "logicalTarget": "main/untitled-files/UntitledFiles.ts",
+      "sourceDigest": "19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "dialogs.chooseLocationInside",
+      "surface": "dialogs",
+      "astRole": "dialog-title",
+      "logicalTarget": "main/ipc/dialog/DialogApi.ts",
+      "sourceDigest": "49423196c09e548c75a417e51da5704ddf08c7c3294e0e5f27b3545db61df969",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "dialogs.quitApp",
+      "surface": "dialogs",
+      "astRole": "dialog-button",
+      "logicalTarget": "main/app-manager/MacApplicationsFolder.ts",
+      "sourceDigest": "8898dd9c63f248b0ca58906dadb8c42011a026464cf159eaaf2e37de07a8d6f3",
+      "slotCount": 1,
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "dialogs.applyWithJet",
+      "surface": "dialogs",
+      "astRole": "dialog-button",
+      "logicalTarget": "main/ipc/code-preview/CodePreviewEditApi.ts",
+      "sourceDigest": "ed7dabd194c488d5c8eb0599a00a8ab048ff8226c5ab5a67ae169b375607c03f",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "dialogs.codePreviewCancel",
+      "surface": "dialogs",
+      "astRole": "dialog-button",
+      "logicalTarget": "main/ipc/code-preview/CodePreviewEditApi.ts",
+      "sourceDigest": "19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "settings.accountTitle",
+      "surface": "common",
+      "astRole": "jsx-prop:title",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "7e1b0d5641f2640ce9a953ec231eea2c27a2a7633f7d3c273e5735e2b30c10b7",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "settings.elyxAccount",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "6b02eedb059e2bf52e7c504ae6c2183862219bfc879ea578dc4782b31539256e",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "settings.appearanceChild",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "3907fa7f80722a6fc58cd8c1bd30abf7638095d6774f183b6e831b7093957d1b",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "settings.themeSystem",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "d8081c667c73359f755864913dd9e6be70e785e8b864d7715b5c41c2b143245b",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "settings.apiKeyLabel",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "16f0ee47f993d6270c9059450473eea493ca8ae037f8877782ae2bc176f24d18",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "settings.pasteApiKey",
+      "surface": "common",
+      "astRole": "jsx-prop:placeholder",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "99adcf1d2858ddae759d77011387c95a7fd8949e2e0d108b78a74cf0d3f7686e",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "settings.removeKey",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "aea6fda02110f4e22b817ac6a0a194ec370e8f0353babe98bd65d0d64f75448c",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "settings.signInLower",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "settings.signInTitle",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "bcc0bcc9140b0c97a6440ce56966a07a05e85bddd509ddc5e2ab98755f319af1",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "settings.signOut",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "0b184bc5d53419982a5a51e0283555322b055f14adbb6d6ea2ef1fffdbe8beb0",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "settings.createOrg",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "f11ae3cc4eae88d90cef73ee7dee04d437b05811a0d277f31355de7e2d5680a5",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "settings.personalCollectionsPh",
+      "surface": "common",
+      "astRole": "jsx-prop:placeholder",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "b4f92def63498768af1582e1d591ecd79785b3e4d673f7dd732eeb80d8c0d12d",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "settings.sharedCollectionsHint",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "6f0fdc212525501b8d52109731a04151f6e6efb58ba0be4607897b4025823e8f",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "settings.proPlanEnded",
+      "surface": "common",
+      "astRole": "ui-config:title",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "11a712ee3397107e67fcf90ea6bccfb4c76b4305f7f4691b5a2283c07de81dd8",
+      "slotCount": 1,
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "settings.unavailableItem",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "3cdfb519ef476a401759724c9c9d6f40d10ba89319a03e0d70d9ec078221b5fd",
+      "slotCount": 1,
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "inspector.propertiesTitle",
+      "surface": "common",
+      "astRole": "jsx-prop:title",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "ae43692b2a310b8ed2443d2b7d2a3e4cf0b6d73115badd72831b3d22381f235f",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "inspector.canvasTitle",
+      "surface": "common",
+      "astRole": "jsx-prop:title",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "3824a9f4dafe92c6f1b80b40656a59784c03a824c27d58125d7d0ace753e2df2",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "inspector.canvasBg",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "03fe531de4190fcbcc66a4dddfc333833dd3d93f07abb6c365a8981e872de228",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.position",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "6d031af10da7a25e554bb21247f28f0e6cef77f1471175199e7fcc571964dc3d",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.size",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "1af851907331c0ed99e7c63b4e55df808bc5fc4c990a1cf80ca8c0f76daf1f3b",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.width",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "3019947b6daf18b0534a15d8c7ac30ab587e36cc93fb45a6e7b750348006d620",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "inspector.height",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "bfe2eca401797325bc268f93c7397554551de4274d5d73ed421ee36fe9cd3ae0",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.horizontal",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "0abba441f16eff90782e7a820fd5abb05a1749cca37bff515e4cc968238a2d26",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.vertical",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "727cd3a64d792ad410e3cb6036da3eb54dbac258e87c554e3b6081c1a5efc0e6",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.auto",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "0286249762f7c94349cdc0ba3bb2255baf9a80036e2193ead1d77696f888582f",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "inspector.uniformOpt",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "6a22b156718da1a50982d1b95ad694619ac5612ee78d74b7619a96c9eeb0bc33",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "inspector.opacity",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "6062652e10dd84c67b307203a7893e865cd49232871e7ae06110ffb77cfb535f",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.radius",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "6fe0661c82d10d34d342a2db6cf48e6903215f3e296d0dc8038ab44fcb48a0ce",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.colorLabel",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "6b73191a0a4b67420e61d51c9f207c35277eaf18fbbf5beb52a320a23fe09653",
+      "expectedMatches": 4
+    },
+    {
+      "messageId": "inspector.colorTitle",
+      "surface": "common",
+      "astRole": "jsx-prop:title",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "6b73191a0a4b67420e61d51c9f207c35277eaf18fbbf5beb52a320a23fe09653",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "inspector.shadowColor",
+      "surface": "common",
+      "astRole": "jsx-prop:title",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "6946fd2382957f0655d0fd423e1699825089519d5bf4903df891d5d5f327a146",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.blendModeLabel",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "bef0de3b4ff275580a2047af5678c257479040b5f0113ea1204e5e313374dab5",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.blendModePh",
+      "surface": "common",
+      "astRole": "jsx-prop:placeholder",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "bef0de3b4ff275580a2047af5678c257479040b5f0113ea1204e5e313374dab5",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.modeLabel",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "5e23ec6a300dc60a79641769017e16e9bf042cbd8fd0a54586a048ab9da972ff",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.styleLabel",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "7e744141b40ea5501412e42c8b40fd0b05f1608aa2e4073944ccccbd82f24ee8",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.typeLabel",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+      "expectedMatches": 4
+    },
+    {
+      "messageId": "inspector.typePh",
+      "surface": "common",
+      "astRole": "jsx-prop:placeholder",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "baaddf70fb5d432b8bd948ef91d6f910124a6d138edae4d5f000c4610ddc8eae",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.valuePh",
+      "surface": "common",
+      "astRole": "jsx-prop:placeholder",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "8e37953d23daca5ff01b8282c33f4e0a2152f1d1885f94c06418617e3ee1d24e",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.multiPh",
+      "surface": "common",
+      "astRole": "jsx-prop:placeholder",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "dea894b8304550baf5f5d244b82e0e3db57381fffff65849da706a6aafd5365b",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.fontFamily",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "119ef3fa607e7c05ce8d693b7aeb64ce7ca4d18a655046c2d0f6a93d62c164f6",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.fontStyle",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "bf9a32d3cac90bedff509a1abbdb05c580764cf69e0c086ed1f9591fe9c9c6d4",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.fontFeatures",
+      "surface": "common",
+      "astRole": "jsx-prop:title",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "240e22f0116dc455522a9d15459cf413c1103ddfa5fc0e434f00fb0b62979a71",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.charSpacing",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "bf88fd414d7e5a2b5e861f5d48aa03ec7a1a075d39182dafd01fbf2db7b1b098",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.underline",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "02f843261112c2d831b19d0410d4c154234c4d7124bc3861b6348ffc4b7f770e",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.strikethrough",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "9aabbcb2c18def7b323acbf89232f99a3ffbb63f03c9e2716bd629d4135756dd",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.baseText",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "0d9fba627a213107f1d0671dc489cf21596dbaaa9b24ddf6df0a5b15f1690e83",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.editingSubrange",
+      "surface": "common",
+      "astRole": "jsx-prop:title",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "67b714565e01eefeb8432e3ace757739ff17749979f474669bc004b386bf4cd5",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.applyToken",
+      "surface": "common",
+      "astRole": "jsx-prop:title",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "f0639c058790b4012f4d4e6ae434b813e5085a1dcdd6a4a8c333ec573aa699b0",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.createToken",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "eda3d6ef8881d17ce8829a530a6224f41a23210db3f3645b5e0e2dac9437b3a2",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "inspector.detachToken",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "d477c2681d5d582c56c01eefeba9d8a13dcaba844b1972acc3f486c6841504ea",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.goToSource",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "76f7754cd4b0beadedcac4e32bd0713cea4d649761ace7ef3e43db6bfc377342",
+      "expectedMatches": 4
+    },
+    {
+      "messageId": "inspector.sourceLabel",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "0e570ca6fabe24f94e52c1833f3ffd25567022beb826fa16891f3322051bc221",
+      "expectedMatches": 4
+    },
+    {
+      "messageId": "inspector.connections",
+      "surface": "common",
+      "astRole": "jsx-prop:title",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "dc273117482b4429ada500ecd2e0c75532454194892cb901ca64cc7df369fdf6",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "inspector.contextTitle",
+      "surface": "common",
+      "astRole": "jsx-prop:title",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "a6e600a10fede40f648be37a700467776215ed2da3c271e9d02fa2987190a0a0",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "inspector.addContext",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "3041d58d93d36eb57f829095b5cb4f3b8e3acc30d58b06398739f522c884fb01",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "inspector.removeContext",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "961b0d8959eed16c8db2963354cac9aceb0ea2a58898790161f67f88e96e5112",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "signin.returnToElyx",
+      "surface": "sign-in",
+      "astRole": "jsx-child",
+      "logicalTarget": "sign-in/sign-in",
+      "sourceDigest": "ee870c317e78f8fc103b781fbcba3faa3fa269e88b298acc104b41845efc1154",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "signin.didntFinish",
+      "surface": "sign-in",
+      "astRole": "ui-config:title",
+      "logicalTarget": "sign-in/sign-in",
+      "sourceDigest": "9a6a5efcf339addb4efbd9ad7f623470350976df4bca2cdd54a304c7c6fe2bc0",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "signin.stillSigningIn",
+      "surface": "sign-in",
+      "astRole": "ui-config:title",
+      "logicalTarget": "sign-in/sign-in",
+      "sourceDigest": "e6a495156351d82c8b5304dddae00d76d3596d062fd2e924b61b8568fa097f17",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "signin.pageExpired",
+      "surface": "sign-in",
+      "astRole": "ui-config:title",
+      "logicalTarget": "sign-in/sign-in",
+      "sourceDigest": "8d00c6ab64b7a34125e6b0ba5b34deb689b702f482a52c79061752c7f9c93cf4",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "contextMenu.done",
+      "surface": "context-menu",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/DropdownMenu",
+      "sourceDigest": "11a6767d5674c7e45f7e00dc525762275b3a48491ad6045427d2609cc496c516",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "contextMenu.recommended",
+      "surface": "context-menu",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/DropdownMenu",
+      "sourceDigest": "d70604e8430461372849bbd123d85771e11423870a507e8fa4650a7e9a5a50ef",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "contextMenu.pickAny",
+      "surface": "context-menu",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/DropdownMenu",
+      "sourceDigest": "55cc3e58956cb24edfbf4d94316214ef46baf157637821d5780e9b9525435dee",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "contextMenu.somethingElse",
+      "surface": "context-menu",
+      "astRole": "jsx-prop:placeholder",
+      "logicalTarget": "renderer/DropdownMenu",
+      "sourceDigest": "b4768d66031a367906f5b7a0afdb6049db3ea469afeb55f468f3524b2977aa4a",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "contextMenu.prevQuestion",
+      "surface": "context-menu",
+      "astRole": "jsx-prop:content",
+      "logicalTarget": "renderer/DropdownMenu",
+      "sourceDigest": "07afe1d1102eeb777ee8309d4e411c591d7f7a978354b6ad509803d5c08b033c",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "contextMenu.viewLarger",
+      "surface": "context-menu",
+      "astRole": "jsx-prop:content",
+      "logicalTarget": "renderer/DropdownMenu",
+      "sourceDigest": "5a4ddec5ea7da597832ee4ac74ea6bcf97be3b3a674b1deef32ee4eef0118e7f",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "contextMenu.couldntShowPic",
+      "surface": "context-menu",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/DropdownMenu",
+      "sourceDigest": "2f669f0ff161807f4b0c36418cb4232e730fd7865a1e7b9baecbaba8efb1d80c",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "common.cancel",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27",
+      "expectedMatches": 21
+    },
+    {
+      "messageId": "common.saveChild",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "1509f561f2416598629b886ad7d3c05a7e221e4e0675c84bbff4ee6d9e03913d",
+      "expectedMatches": 4
+    },
+    {
+      "messageId": "common.saveLabel",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "1509f561f2416598629b886ad7d3c05a7e221e4e0675c84bbff4ee6d9e03913d",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.saveTo",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "1daa7df740ac086c45bd879d33f90203911de667077072a226c32ac41584ca85",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.create",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "4759498ac2a719c619e2c8cf8ee60af2d2407425e95d308eb208425b2a6d427a",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.edit",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "464c4ffd019e1e9691dcf0537c797353ef2b1c1d4833d3d463e5b74ae4547344",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.deleteChild",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "e2d0a54968ead24efc0dffa6ac78fc606dceec34a0f586177a74a54cc2272cf8",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.deleteOpt",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "e2d0a54968ead24efc0dffa6ac78fc606dceec34a0f586177a74a54cc2272cf8",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "common.remove",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "c3812fc4acb861d5182fc2b8155f327f736fbe5e5eb86a7bd7afcb6dc5497282",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.retry",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "942087cc2d41e01304b7195558d093d10c72af8e838c7556d6a02d471ee71852",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "common.continue",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "31fbef162594de01bab0cd525c51f74de7bcb15063029fa1a54b2cf5944c80d8",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.dismiss",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "48845bff334a50a59aaecf499f28a7a24c3b4b891b8b18a9f1169ad8e8a6b261",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.back",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "76900f1bfd16c8d4dd3d25e6f46638d7165aee23883ccea6bfe071c514421769",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.discard",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "eb1a70e39274bb762b5d7c1adb5debeea2b05e12af28207f21a375b596853273",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.sendAgain",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "feead925e2600648cbe1aaaa284aba30b93de840304bd63277200f4c903082e9",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.loadMore",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "3f06cd334f4811b2130b13a8f19e03425cf35c6837f0cb15b141c669408edeb3",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.search",
+      "surface": "common",
+      "astRole": "jsx-prop:placeholder",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "49c266baaaa70981ea188fa714d5c40cf13830d786a861c9943ae0d26a7f3fe9",
+      "expectedMatches": 4
+    },
+    {
+      "messageId": "common.filter",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "638e249f4a15ebb84957da130701d138a6e06d88dceeaa2e6dcd91db70cc1381",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.sort",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "bec69036aa27e7fab7d44cad3909477b76631c39ba46fd7841ea71aae7e5a735",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.all",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "a52ace420f2175d08b1577a1bea5445e36801229c074ef9ed6c55a73401fd9c2",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "common.any",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "2b505597daa736f13c2910c260e8deb1af3b20ffe375eb5e01a003e92f541db9",
+      "expectedMatches": 4
+    },
+    {
+      "messageId": "common.nameLabel",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "expectedMatches": 6
+    },
+    {
+      "messageId": "common.namePh",
+      "surface": "common",
+      "astRole": "jsx-prop:placeholder",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "expectedMatches": 4
+    },
+    {
+      "messageId": "common.nameChild",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "common.pathLabel",
+      "surface": "common",
+      "astRole": "jsx-prop:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "62fa5a5b0d3c318835a213e22a4b335c42515443d598741d0413e8c47f9ecf67",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "common.filesTitle",
+      "surface": "common",
+      "astRole": "jsx-prop:title",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "abc7e9892806b047b4d4786b3685285543f76ca314c4c76246d5f6544c7856c9",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "common.recentFiles",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "7b156e50d0431c735d9dd56ee931d0831d99c823e4ea613a12dc2e709166930b",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.newFile",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "d23b5dc621538f6e3dac847e868d61e638c742d361594bc0e804f1f0d9d9cbc8",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "common.newEllipsis",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "d16fba620e453bf4b2c54ade12c8a5acefd47f14c1489f6aaf1fe3e83d53976a",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "common.addFolder",
+      "surface": "common",
+      "astRole": "jsx-prop:addLabel",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "5bbfc5a69b25b49c3281037127900ce3f2fe9a8024c4d586fff34a1d58d89197",
+      "expectedMatches": 5
+    },
+    {
+      "messageId": "common.addGroup",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "23d7ed72b070b58108221106a006afc7efb453f7d1a8c16e259ff61cc9bbab07",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.openOpt",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "ed077f3d8125d60dca1979c7133601bd187d47c73ed9975028f677e49e709942",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "common.openAs",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "5aa06cb0aaf9e0b71cb1b1800fbdacf07a0a58ec06df293a32bce8894b8a9051",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.openRightAs",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "6e9df517265a256d32db1f15829c62bfd4d1249aa96490ccf0b868505974785b",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.import",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "2cff9baabf56ca002610e113bc94deb6ededddfc3c130365b6e88ed5195bf774",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.copy",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "e21f935f11d7e966dbbae78da9daa378fe8142a14e7c0cd7434183005faa6c5c",
+      "expectedMatches": 4
+    },
+    {
+      "messageId": "common.paste",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "f3380f7b44bd70af2a369de6026bf2ca2a7b36fde9086935efcd62a0e379cc7a",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "common.duplicate",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "02cdaabfca805d6ab75d81043998bdc733451b9ea48958ebf8098022d102ba2e",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.rename",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "3064d79a295cefe4b384b8fe5cb29fd6b06d7eb1ad94b8895f4148039d06b330",
+      "expectedMatches": 4
+    },
+    {
+      "messageId": "common.renameEllipsis",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "6fa62b3dba2f02f2fe92df35669ff8ef242051be54b1d3aaadfd798e07abbce9",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.reset",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "daee7606b339f3c339076fe2c9f372a3ff40c8ee896005d829c7481b64ca5303",
+      "expectedMatches": 4
+    },
+    {
+      "messageId": "common.copyPath",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "0e0269180969ded37668c2420f93d3d70fb60dff0bf74530633aa2fcf7c2835f",
+      "expectedMatches": 4
+    },
+    {
+      "messageId": "common.revealInFiles",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "06d8006c0df04e6975d429b6aa26a064fa3632391b52ede002768e06153b241b",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.showInFolder",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "3c4d9b8b9e617542753fa7d5dbe61afe19c26ba88c736b84886ef38287b05788",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.copyBranchName",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "387b9ef02847a0198e8f039a13bf3d440ed4cc411ee19331ab293f8c688f4c34",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "common.copyCommitSha",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "4d11a9cdc6af90ab0a24e5dc31887d30986bf57f442ac603b9554f387a59ba87",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.reviewCommit",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "8099574443cbc983782ed922d3b7b75aead6ab74cb84ffc3822b2be617b18ea5",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.discardChanges",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "a200913b3c9d1c26d1a0d22946df9bd38ec8a8e0cfb5b7b1f1e4535c1e47df25",
+      "expectedMatches": 4
+    },
+    {
+      "messageId": "common.openDiff",
+      "surface": "common",
+      "astRole": "jsx-prop:content",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "4bea8de118a819a6c707203fb56cb3ed476a75cfc04880801a6a38b7a8cc7680",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.diffNotAvailable",
+      "surface": "common",
+      "astRole": "jsx-prop:title",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "723ccc5cf3b7a10b100fc89eaaa680c8dc93adfeb99ed9ab7232cd52cc091770",
+      "expectedMatches": 3
+    },
+    {
+      "messageId": "common.fileAdded",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "54e0bac9f1cc2f5240677c0c83d25efed01bc0128143d304840d1146d7bce8d3",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.fileDeleted",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "0c1936bc69c4eda6131e118fa2adb8f5ff008a57ec8a318c5613107b2eaa35b7",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.modified",
+      "surface": "common",
+      "astRole": "ui-config:label",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "e8ce5dcaf408935ff76747226d2e8bee4319a2f593c1d7a838115e56183d1f37",
+      "expectedMatches": 1
+    },
+    {
+      "messageId": "common.mergeTitle",
+      "surface": "common",
+      "astRole": "jsx-prop:title",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "8851aaa7d08ca1ae7e5d63278037532f3222a8b746e7abdd8af3fb06d6d4f993",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.mergingLabel",
+      "surface": "common",
+      "astRole": "jsx-prop:loadingLabel",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "a975de4f960f3d4037e9c3273bdcd2417b9002eeadd75c7b76d823e0a074f234",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.askAnythingPh",
+      "surface": "common",
+      "astRole": "jsx-prop:placeholder",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "de781187cbfb16ef20d840ddc6cb4bb571c73aa51aecf0cf3f72344c5f833ca5",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.previewUnavailable",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "b99fa6c061504f0011fb2d5af1fb600b28ed177f02cf94286d5b542f2333d803",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.unavailable",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "ca184496974204a0bd3fd4925e0540bc4b0df6fcc232994d29754272b7183812",
+      "expectedMatches": 2
+    },
+    {
+      "messageId": "common.clickLayerComment",
+      "surface": "common",
+      "astRole": "jsx-child",
+      "logicalTarget": "renderer/shell",
+      "sourceDigest": "c58a2b23933cae4f09ddce7f4c2ecdf4485feee3587cf8e79c3de7914d7c6a04",
+      "expectedMatches": 2
+    }
+  ]
+}

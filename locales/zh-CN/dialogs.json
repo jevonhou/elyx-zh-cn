@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "locale": "zh-CN",
+  "domain": "dialogs",
+  "messages": {
+    "dialogs.initFolder": {
+      "text": "将此文件夹初始化为 Elyx 项目？",
+      "status": "approved"
+    },
+    "dialogs.openNestedInstead": {
+      "text": "改为打开“{0}”？",
+      "status": "approved",
+      "slots": [
+        0
+      ]
+    },
+    "dialogs.initFolderDetail": {
+      "text": "{0} 中不包含 elyx.json 文件。Elyx 可在不覆盖现有内容的前提下添加标准项目文件。",
+      "status": "approved",
+      "slots": [
+        0
+      ]
+    },
+    "dialogs.openNestedDetail": {
+      "text": "{0} 中不包含 elyx.json，但 {1} 中存在。你可以直接打开该项目，或将 {2} 初始化为新的 Elyx 项目。",
+      "status": "approved",
+      "slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    "dialogs.btnInitialize": {
+      "text": "初始化",
+      "status": "approved"
+    },
+    "dialogs.btnSkip": {
+      "text": "跳过",
+      "status": "approved"
+    },
+    "dialogs.gitCancel": {
+      "text": "取消",
+      "status": "approved"
+    },
+    "dialogs.gitDiscard": {
+      "text": "放弃更改",
+      "status": "approved"
+    },
+    "dialogs.gitDiscardTitle": {
+      "text": "放弃所选文件的更改",
+      "status": "approved"
+    },
+    "dialogs.gitDiscardMsg": {
+      "text": "确定要放弃所选文件的更改吗？",
+      "status": "approved"
+    },
+    "dialogs.gitDiscardDetail": {
+      "text": "这将放弃已选中的 {0} 个 {1} 中的更改，此操作无法撤销。",
+      "status": "approved",
+      "slots": [
+        0,
+        1
+      ]
+    },
+    "dialogs.gitAbortMergeBtn": {
+      "text": "中止合并",
+      "status": "approved"
+    },
+    "dialogs.gitAbortMergeTitle": {
+      "text": "中止合并",
+      "status": "approved"
+    },
+    "dialogs.gitAbortMergeMsg": {
+      "text": "确定要中止合并吗？",
+      "status": "approved"
+    },
+    "dialogs.updateAvailable": {
+      "text": "发现新版本可用。",
+      "status": "approved"
+    },
+    "dialogs.fileExistsTitle": {
+      "text": "已存在同名文件",
+      "status": "approved"
+    },
+    "dialogs.fileExistsMsg": {
+      "text": "此文件夹中已存在“{0}”。",
+      "status": "approved",
+      "slots": [
+        0
+      ]
+    },
+    "dialogs.fileExistsDetail": {
+      "text": "请选择替换现有文件，或同时保留两个文件。",
+      "status": "approved"
+    },
+    "dialogs.fileExistsCancel": {
+      "text": "取消",
+      "status": "approved"
+    },
+    "dialogs.untitledExists": {
+      "text": "“{0}”已存在，是否要替换？",
+      "status": "approved",
+      "slots": [
+        0
+      ]
+    },
+    "dialogs.untitledCancel": {
+      "text": "取消",
+      "status": "approved"
+    },
+    "dialogs.chooseLocationInside": {
+      "text": "请选择项目内的位置",
+      "status": "approved"
+    },
+    "dialogs.quitApp": {
+      "text": "退出 {0}",
+      "status": "approved",
+      "slots": [
+        0
+      ]
+    },
+    "dialogs.applyWithJet": {
+      "text": "通过 Jet 应用",
+      "status": "approved"
+    },
+    "dialogs.codePreviewCancel": {
+      "text": "取消",
+      "status": "approved"
+    }
+  }
+}

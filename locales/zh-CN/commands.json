@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "locale": "zh-CN",
+  "domain": "commands",
+  "messages": {
+    "commands.appSettings": {
+      "text": "应用设置",
+      "status": "approved"
+    },
+    "commands.checkForUpdates": {
+      "text": "检查更新",
+      "status": "approved"
+    },
+    "commands.cloneProject": {
+      "text": "克隆项目…",
+      "status": "approved"
+    },
+    "commands.close": {
+      "text": "关闭",
+      "status": "approved"
+    },
+    "commands.closeAllTabs": {
+      "text": "关闭所有标签页",
+      "status": "approved"
+    },
+    "commands.closeOtherTabs": {
+      "text": "关闭其他标签页",
+      "status": "approved"
+    },
+    "commands.copyDiff": {
+      "text": "复制差异",
+      "status": "approved"
+    },
+    "commands.copyPath": {
+      "text": "复制路径",
+      "status": "approved"
+    },
+    "commands.addElyxToCodebase": {
+      "text": "将 Elyx 添加到代码库…",
+      "status": "approved"
+    },
+    "commands.acceptIncomingJets": {
+      "text": "接受传入的 Jets",
+      "status": "approved"
+    },
+    "commands.shell.open": {
+      "text": "打开",
+      "status": "approved"
+    },
+    "commands.shell.insert": {
+      "text": "插入",
+      "status": "approved"
+    },
+    "commands.shell.addComment": {
+      "text": "添加评论",
+      "status": "approved"
+    },
+    "commands.shell.askAnything": {
+      "text": "随意提问",
+      "status": "approved"
+    },
+    "commands.shell.asset": {
+      "text": "资源",
+      "status": "approved"
+    },
+    "commands.shell.assign": {
+      "text": "指定",
+      "status": "approved"
+    },
+    "commands.shell.changeAppearance": {
+      "text": "切换应用外观…",
+      "status": "approved"
+    },
+    "commands.shell.checkoutCommit": {
+      "text": "检出提交",
+      "status": "approved"
+    },
+    "commands.shell.choose": {
+      "text": "选择",
+      "status": "approved"
+    },
+    "commands.shell.chooseImageForToken": {
+      "text": "为 Token 选择图片",
+      "status": "approved"
+    },
+    "commands.shell.commit": {
+      "text": "提交",
+      "status": "approved"
+    },
+    "commands.shell.commitEllipsis": {
+      "text": "提交…",
+      "status": "approved"
+    },
+    "commands.shell.component": {
+      "text": "组件",
+      "status": "approved"
+    },
+    "commands.shell.convertToElyx": {
+      "text": "转换为 Elyx",
+      "status": "approved"
+    },
+    "commands.shell.copy": {
+      "text": "复制",
+      "status": "approved"
+    },
+    "commands.shell.copyBranchName": {
+      "text": "复制分支名称",
+      "status": "approved"
+    },
+    "commands.shell.copyFilePath": {
+      "text": "复制文件路径",
+      "status": "approved"
+    },
+    "commands.shell.copySha": {
+      "text": "复制 SHA",
+      "status": "approved"
+    },
+    "commands.shell.create": {
+      "text": "创建",
+      "status": "approved"
+    },
+    "commands.shell.createBranch": {
+      "text": "新建分支…",
+      "status": "approved"
+    },
+    "commands.shell.createWorkflow": {
+      "text": "新建工作流",
+      "status": "approved"
+    },
+    "commands.cpp.center": {
+      "text": "居中",
+      "status": "approved"
+    },
+    "commands.cpp.start": {
+      "text": "起始对齐",
+      "status": "approved"
+    },
+    "commands.cpp.end": {
+      "text": "末尾对齐",
+      "status": "approved"
+    },
+    "commands.cpp.spaceAround": {
+      "text": "环绕分布",
+      "status": "approved"
+    },
+    "commands.cpp.spaceBetween": {
+      "text": "两端分布",
+      "status": "approved"
+    },
+    "commands.cpp.spaceEvenly": {
+      "text": "均匀分布",
+      "status": "approved"
+    },
+    "commands.cpp.stretch": {
+      "text": "拉伸填满",
+      "status": "approved"
+    },
+    "commands.cpp.horizontalAlignment": {
+      "text": "水平对齐…",
+      "status": "approved"
+    },
+    "commands.cpp.verticalAlignment": {
+      "text": "垂直对齐…",
+      "status": "approved"
+    },
+    "commands.cpp.insert": {
+      "text": "插入",
+      "status": "approved"
+    },
+    "commands.cpp.showVariants": {
+      "text": "显示变体",
+      "status": "approved"
+    },
+    "commands.cpp.auto": {
+      "text": "自动",
+      "status": "approved"
+    },
+    "commands.cpp.centerHorizontally": {
+      "text": "水平居中",
+      "status": "approved"
+    },
+    "commands.cpp.centerVertically": {
+      "text": "垂直居中",
+      "status": "approved"
+    },
+    "commands.cpp.difference": {
+      "text": "差集",
+      "status": "approved"
+    },
+    "commands.cpp.discardTextOverrides": {
+      "text": "还原文本覆写",
+      "status": "approved"
+    },
+    "commands.cpp.fill": {
+      "text": "填充",
+      "status": "approved"
+    },
+    "commands.cpp.hideLayer": {
+      "text": "隐藏图层",
+      "status": "approved"
+    },
+    "commands.cpp.showLayer": {
+      "text": "显示图层",
+      "status": "approved"
+    },
+    "commands.cpp.replace": {
+      "text": "替换",
+      "status": "approved"
+    },
+    "commands.cpp.resize": {
+      "text": "调整尺寸",
+      "status": "approved"
+    },
+    "commands.cpp.selectAll": {
+      "text": "全选",
+      "status": "approved"
+    },
+    "commands.cpp.sizeEllipsis": {
+      "text": "尺寸…",
+      "status": "approved"
+    },
+    "commands.cpp.adjustHorizontalGap": {
+      "text": "调整水平间距…",
+      "status": "approved"
+    },
+    "commands.cpp.adjustVerticalGap": {
+      "text": "调整垂直间距…",
+      "status": "approved"
+    },
+    "commands.cpp.adjustOpacity": {
+      "text": "调整不透明度…",
+      "status": "approved"
+    },
+    "commands.cpp.alignBottom": {
+      "text": "底对齐",
+      "status": "approved"
+    },
+    "commands.cpp.alignLeft": {
+      "text": "左对齐",
+      "status": "approved"
+    },
+    "commands.cpp.alignRight": {
+      "text": "右对齐",
+      "status": "approved"
+    },
+    "commands.cpp.alignTop": {
+      "text": "顶对齐",
+      "status": "approved"
+    },
+    "commands.cpp.appearanceEllipsis": {
+      "text": "外观…",
+      "status": "approved"
+    },
+    "commands.cpp.appendSelectionDocs": {
+      "text": "追加到选中项文档",
+      "status": "approved"
+    },
+    "commands.cpp.askJetAboutSelection": {
+      "text": "向 Jet 询问选中项",
+      "status": "approved"
+    },
+    "commands.cpp.autoPin": {
+      "text": "自动固定",
+      "status": "approved"
+    },
+    "commands.cpp.baseTextEllipsis": {
+      "text": "基础文本…",
+      "status": "approved"
+    },
+    "commands.cpp.blendModeEllipsis": {
+      "text": "混合模式…",
+      "status": "approved"
+    },
+    "commands.cpp.borderColorEllipsis": {
+      "text": "描边颜色…",
+      "status": "approved"
+    },
+    "commands.cpp.borderPositionEllipsis": {
+      "text": "描边位置…",
+      "status": "approved"
+    },
+    "commands.cpp.borderThicknessEllipsis": {
+      "text": "描边粗细…",
+      "status": "approved"
+    },
+    "commands.cpp.borderEllipsis": {
+      "text": "描边…",
+      "status": "approved"
+    },
+    "commands.cpp.bottom": {
+      "text": "底部",
+      "status": "approved"
+    },
+    "commands.cpp.bringForward": {
+      "text": "上移一层",
+      "status": "approved"
+    },
+    "commands.cpp.centerAlign": {
+      "text": "居中对齐",
+      "status": "approved"
+    },
+    "commands.cpp.changeFileContext": {
+      "text": "切换文件上下文…",
+      "status": "approved"
+    },
+    "commands.cpp.changeToDifference": {
+      "text": "改为差集",
+      "status": "approved"
+    },
+    "commands.cpp.changeToIntersect": {
+      "text": "改为交集",
+      "status": "approved"
+    },
+    "commands.cpp.changeToSubtract": {
+      "text": "改为减去顶层",
+      "status": "approved"
+    },
+    "commands.cpp.changeToUnion": {
+      "text": "改为并集",
+      "status": "approved"
+    },
+    "commands.cpp.characterSpacing": {
+      "text": "字间距…",
+      "status": "approved"
+    },
+    "commands.cpp.color": {
+      "text": "颜色",
+      "status": "approved"
+    },
+    "commands.cpp.colorBurn": {
+      "text": "颜色加深",
+      "status": "approved"
+    },
+    "commands.cpp.colorDodge": {
+      "text": "颜色减淡",
+      "status": "approved"
+    },
+    "commands.cpp.connect": {
+      "text": "连接",
+      "status": "approved"
+    },
+    "commands.cpp.connectionTool": {
+      "text": "连线工具",
+      "status": "approved"
+    },
+    "commands.cpp.convertCodeToElyxComponent": {
+      "text": "将代码组件转为 Elyx 组件",
+      "status": "approved"
+    },
+    "commands.cpp.convertCodeToLayers": {
+      "text": "将代码组件转为图层",
+      "status": "approved"
+    },
+    "commands.cpp.convertSvgToLayers": {
+      "text": "将 SVG 转为图层",
+      "status": "approved"
+    },
+    "commands.cpp.convertToInstance": {
+      "text": "转为实例",
+      "status": "approved"
+    },
+    "commands.cpp.convertToVariant": {
+      "text": "转为变体",
+      "status": "approved"
+    },
+    "commands.cpp.copy": {
+      "text": "复制",
+      "status": "approved"
+    },
+    "commands.cpp.copyAsCss": {
+      "text": "复制为 CSS",
+      "status": "approved"
+    },
+    "commands.cpp.copyAsText": {
+      "text": "复制为文本",
+      "status": "approved"
+    },
+    "commands.cpp.copyLayerAppearance": {
+      "text": "复制图层外观",
+      "status": "approved"
+    },
+    "commands.cpp.cornerRadiusEllipsis": {
+      "text": "圆角半径…",
+      "status": "approved"
+    },
+    "commands.cpp.createInstance": {
+      "text": "创建实例",
+      "status": "approved"
+    },
+    "commands.cpp.createVariant": {
+      "text": "创建变体",
+      "status": "approved"
+    }
+  }
+}

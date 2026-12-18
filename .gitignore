@@ -1,0 +1,30 @@
+# Build artifacts & dependencies
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local caches, logs & private reports (NEVER commit extracted official assets)
+.cache/
+.tmp/
+tmp/
+logs/
+*.log
+
+# Strict compliance guardrails: NEVER commit official apps, archives, fonts, backups, or dumps
+*.asar
+*.asar.unpacked/
+*.app/
+*.dmg
+*.pkg
+*.zip
+*.tar.gz
+*.woff
+*.woff2
+*.otf
+*.ttf
+*.ttc
+backups/
+snapshots/
+indexes/
+reports/
+.DS_Store

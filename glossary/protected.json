@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "category": "protected",
+  "preserveVerbatim": [
+    "Elyx",
+    "Git",
+    "GitHub",
+    "Token",
+    "Jets",
+    "Remote Jets",
+    "Agents",
+    "Worktree",
+    "CLI",
+    "MCP",
+    "API",
+    "AI",
+    "React",
+    "TypeScript",
+    "JavaScript",
+    "SVG",
+    "CSS",
+    "HTML",
+    "JSON",
+    "PNG",
+    "PDF",
+    "Markdown",
+    "Pro"
+  ]
+}

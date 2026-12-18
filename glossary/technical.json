@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "category": "technical",
+  "terms": {
+    "Code Component": { "zh": "代码组件" },
+    "Code Layer": { "zh": "代码图层" },
+    "Diagnostics": { "zh": "诊断" },
+    "Workflow": { "zh": "工作流" },
+    "Comments": { "zh": "评论" },
+    "Resolve": { "zh": "标记已解决" },
+    "Shortcuts": { "zh": "快捷键" },
+    "Account": { "zh": "账号" },
+    "Updates": { "zh": "更新" },
+    "Personal Collections": { "zh": "个人收藏集" },
+    "App Settings": { "zh": "应用设置" },
+    "System Default": { "zh": "跟随系统" },
+    "Light": { "zh": "浅色" },
+    "Dark": { "zh": "深色" },
+    "Branch": { "zh": "分支" },
+    "Commit": { "zh": "提交" },
+    "Clone Project": { "zh": "克隆项目" }
+  }
+}

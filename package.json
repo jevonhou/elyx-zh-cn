@@ -1,0 +1,34 @@
+{
+  "name": "elyx-zh-cn",
+  "version": "0.1.0",
+  "description": "Unofficial offline AST-based Simplified Chinese localization engine and dictionary for Elyx",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "elyx-zh": "./dist/src/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist/tests/**/*.test.js",
+    "test:unit": "npm run build && node --test dist/tests/unit/**/*.test.js",
+    "test:integration": "npm run build && node --test dist/tests/integration/**/*.test.js",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.26.0",
+    "@babel/traverse": "^7.26.0",
+    "@babel/types": "^7.26.0",
+    "@electron/asar": "^3.4.1",
+    "ajv": "^8.17.1",
+    "parse5": "^7.2.1"
+  },
+  "devDependencies": {
+    "@types/babel__traverse": "^7.20.6",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.2"
+  }
+}

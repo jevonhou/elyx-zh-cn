@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "locale": "zh-CN",
+  "domain": "common",
+  "messages": {
+    "signin.returnToElyx": {
+      "text": "返回 Elyx",
+      "status": "approved"
+    },
+    "signin.didntFinish": {
+      "text": "登录未完成",
+      "status": "approved"
+    },
+    "signin.stillSigningIn": {
+      "text": "正在登录中",
+      "status": "approved"
+    },
+    "signin.pageExpired": {
+      "text": "此页面已过期",
+      "status": "approved"
+    },
+    "contextMenu.done": {
+      "text": "完成",
+      "status": "approved"
+    },
+    "contextMenu.recommended": {
+      "text": "推荐",
+      "status": "approved"
+    },
+    "contextMenu.pickAny": {
+      "text": "选择所有适用项",
+      "status": "approved"
+    },
+    "contextMenu.somethingElse": {
+      "text": "其他内容…",
+      "status": "approved"
+    },
+    "contextMenu.prevQuestion": {
+      "text": "上一题",
+      "status": "approved"
+    },
+    "contextMenu.viewLarger": {
+      "text": "查看大图",
+      "status": "approved"
+    },
+    "contextMenu.couldntShowPic": {
+      "text": "无法显示此图片",
+      "status": "approved"
+    },
+    "common.cancel": {
+      "text": "取消",
+      "status": "approved"
+    },
+    "common.saveChild": {
+      "text": "保存",
+      "status": "approved"
+    },
+    "common.saveLabel": {
+      "text": "保存",
+      "status": "approved"
+    },
+    "common.saveTo": {
+      "text": "保存到",
+      "status": "approved"
+    },
+    "common.create": {
+      "text": "创建",
+      "status": "approved"
+    },
+    "common.edit": {
+      "text": "编辑",
+      "status": "approved"
+    },
+    "common.deleteChild": {
+      "text": "删除",
+      "status": "approved"
+    },
+    "common.deleteOpt": {
+      "text": "删除",
+      "status": "approved"
+    },
+    "common.remove": {
+      "text": "移除",
+      "status": "approved"
+    },
+    "common.retry": {
+      "text": "重试",
+      "status": "approved"
+    },
+    "common.continue": {
+      "text": "继续",
+      "status": "approved"
+    },
+    "common.dismiss": {
+      "text": "忽略",
+      "status": "approved"
+    },
+    "common.back": {
+      "text": "返回",
+      "status": "approved"
+    },
+    "common.discard": {
+      "text": "放弃",
+      "status": "approved"
+    },
+    "common.sendAgain": {
+      "text": "重新发送",
+      "status": "approved"
+    },
+    "common.loadMore": {
+      "text": "加载更多",
+      "status": "approved"
+    },
+    "common.search": {
+      "text": "搜索",
+      "status": "approved"
+    },
+    "common.filter": {
+      "text": "筛选",
+      "status": "approved"
+    },
+    "common.sort": {
+      "text": "排序",
+      "status": "approved"
+    },
+    "common.all": {
+      "text": "全部",
+      "status": "approved"
+    },
+    "common.any": {
+      "text": "任意",
+      "status": "approved"
+    },
+    "common.nameLabel": {
+      "text": "名称",
+      "status": "approved"
+    },
+    "common.namePh": {
+      "text": "名称",
+      "status": "approved"
+    },
+    "common.nameChild": {
+      "text": "名称",
+      "status": "approved"
+    },
+    "common.pathLabel": {
+      "text": "路径",
+      "status": "approved"
+    },
+    "common.filesTitle": {
+      "text": "文件",
+      "status": "approved"
+    },
+    "common.recentFiles": {
+      "text": "最近文件",
+      "status": "approved"
+    },
+    "common.newFile": {
+      "text": "新建文件",
+      "status": "approved"
+    },
+    "common.newEllipsis": {
+      "text": "新建…",
+      "status": "approved"
+    },
+    "common.addFolder": {
+      "text": "添加文件夹",
+      "status": "approved"
+    },
+    "common.addGroup": {
+      "text": "添加分组",
+      "status": "approved"
+    },
+    "common.openOpt": {
+      "text": "打开",
+      "status": "approved"
+    },
+    "common.openAs": {
+      "text": "打开方式",
+      "status": "approved"
+    },
+    "common.openRightAs": {
+      "text": "在右侧打开方式",
+      "status": "approved"
+    },
+    "common.import": {
+      "text": "导入",
+      "status": "approved"
+    },
+    "common.copy": {
+      "text": "复制",
+      "status": "approved"
+    },
+    "common.paste": {
+      "text": "粘贴",
+      "status": "approved"
+    },
+    "common.duplicate": {
+      "text": "创建副本",
+      "status": "approved"
+    },
+    "common.rename": {
+      "text": "重命名",
+      "status": "approved"
+    },
+    "common.renameEllipsis": {
+      "text": "重命名…",
+      "status": "approved"
+    },
+    "common.reset": {
+      "text": "重置",
+      "status": "approved"
+    },
+    "common.copyPath": {
+      "text": "复制路径",
+      "status": "approved"
+    },
+    "common.revealInFiles": {
+      "text": "在文件列表中显示",
+      "status": "approved"
+    },
+    "common.showInFolder": {
+      "text": "在文件夹中显示",
+      "status": "approved"
+    },
+    "common.copyBranchName": {
+      "text": "复制分支名称",
+      "status": "approved"
+    },
+    "common.copyCommitSha": {
+      "text": "复制提交 SHA",
+      "status": "approved"
+    },
+    "common.reviewCommit": {
+      "text": "查看提交",
+      "status": "approved"
+    },
+    "common.discardChanges": {
+      "text": "放弃更改…",
+      "status": "approved"
+    },
+    "common.openDiff": {
+      "text": "查看差异",
+      "status": "approved"
+    },
+    "common.diffNotAvailable": {
+      "text": "无法查看差异",
+      "status": "approved"
+    },
+    "common.fileAdded": {
+      "text": "新增文件",
+      "status": "approved"
+    },
+    "common.fileDeleted": {
+      "text": "已删文件",
+      "status": "approved"
+    },
+    "common.modified": {
+      "text": "已修改",
+      "status": "approved"
+    },
+    "common.mergeTitle": {
+      "text": "合并",
+      "status": "approved"
+    },
+    "common.mergingLabel": {
+      "text": "正在合并",
+      "status": "approved"
+    },
+    "common.askAnythingPh": {
+      "text": "向 AI 提问…",
+      "status": "approved"
+    },
+    "common.previewUnavailable": {
+      "text": "暂不支持预览",
+      "status": "approved"
+    },
+    "common.unavailable": {
+      "text": "不可用",
+      "status": "approved"
+    },
+    "common.clickLayerComment": {
+      "text": "然后点击图层以添加评论",
+      "status": "approved"
+    }
+  }
+}
