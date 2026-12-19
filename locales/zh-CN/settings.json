@@ -32,7 +32,7 @@
       "status": "approved"
     },
     "settings.proPlanEnded": {
-      "text": "{0} Pro 计划已结束",
+      "text": "{0} Pro 方案已结束",
       "status": "approved",
       "slots": [
         0

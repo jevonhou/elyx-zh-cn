@@ -29,7 +29,7 @@
 - **数据隔离**：
   - 仓库内：`locales/zh-CN/`、`profiles/`、`glossary/protected.json`、`schemas/`（公开只读配置，受 AJV schema 校验）；
   - 仓外运行数据：`~/Library/Application Support/ElyxZh/`（锁文件、原版快照、受管状态 `managed.json`、事务日志、提取报告）；
-  - 构建产物：`dist/`、`dist-app/`（均在 `.gitignore`）。
+  - 构建产物：`dist/`、`dist-app/`、`dist-release/`（均在 `.gitignore`）。
 - **GUI 通信与认证契约**：
   - 仅监听 `127.0.0.1` 动态端口，校验 `Host` 与 `Origin`，限制 JSON 请求体 `<= 16 KB`；
   - 浏览器模式：由 `GET /` 注入 64 字符（256 bit）随机 `sessionToken`，启用 `X-Frame-Options: DENY` 与严格 CSP；

@@ -16,9 +16,10 @@
 | 词典与指纹 | `locales/zh-CN/`、`profiles/`、`glossary/protected.json` | 已核实 |
 | 运行环境 | macOS 26+ (Apple Silicon `arm64`)、Node.js 24+、Xcode Swift SDK 26+ | 已核实 |
 | 安装依赖 | `npm install` | 已执行 |
-| 类型检查与测试 | `npm run typecheck && npm test`（29 项单元+集成测试） | 已执行 |
+| 类型检查与测试 | `npm run typecheck && npm test`（30 项单元+集成测试） | 已执行 |
 | Web GUI 启动 | `npm run gui` | 已执行 |
 | 原生桌面端打包 | `npm run build:mac-app` → `dist-app/Elyx 汉化助手.app` | 已执行 |
+| 开源发布包打包 | `npm run package:release` / `bash scripts/package-release.sh --standalone` → `dist-release/` | 已执行 |
 
 ## 项目红线与约束
 
@@ -28,7 +29,7 @@
    - 受保护术语：`glossary/protected.json`；
    - GUI 操作能力与冲突状态：`src/gui/service.ts`（`capabilities`），原生端与 Web 端统一消费；
    - 原生桌面启动经 `--native` 私有 `stdin` JSON 握手，禁止耦合网页 HTML 模板。
-4. **运行态数据隔离**：所有提取产物、快照与事务状态写入仓外 `~/Library/Application Support/ElyxZh/`；`dist/`、`dist-app/` 保持 `.gitignore` 忽略。
+4. **运行态数据隔离**：所有提取产物、快照与事务状态写入仓外 `~/Library/Application Support/ElyxZh/`；`dist/`、`dist-app/`、`dist-release/` 保持 `.gitignore` 忽略。
 5. **Apple Liquid Glass 边界**：原生 UI 严格遵循 `DESIGN.md`（纯净实底内容层 + 仅顶部导航与主页主操作使用原生 Liquid Glass，禁止全屏毛玻璃与玻璃叠玻璃）。
 
 ## 规则与检查入口

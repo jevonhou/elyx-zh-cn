@@ -105,44 +105,6 @@ final class BackendClient: @unchecked Sendable {
     return bytes.map { String(format: "%02x", $0) }.joined()
   }
 
-  private func resolveNodeAndProjectRoot() -> (String, String)? {
-    let info = Bundle.main.infoDictionary ?? [:]
-    let env = ProcessInfo.processInfo.environment
-
-    let bundledAppRoot = Bundle.main.resourcePath.map {
-      ($0 as NSString).appendingPathComponent("app")
-    }
-    let projectRoot: String
-    if let envRoot = env["ELYX_ZH_PROJECT_ROOT"], !envRoot.isEmpty {
-      projectRoot = envRoot
-    } else if let bundled = bundledAppRoot,
-              FileManager.default.fileExists(
-                atPath: (bundled as NSString).appendingPathComponent("dist/src/cli/index.js")
-              ) {
-      projectRoot = bundled
-    } else if let plistRoot = info["ElyxZhProjectRoot"] as? String, !plistRoot.isEmpty {
-      projectRoot = plistRoot
-    } else {
-      projectRoot = FileManager.default.currentDirectoryPath
-    }
-
-    var candidates: [String] = []
-    if let envNode = env["ELYX_ZH_NODE"], !envNode.isEmpty { candidates.append(envNode) }
-    if let plistNode = info["ElyxZhNodePath"] as? String, !plistNode.isEmpty {
-      candidates.append(plistNode)
-    }
-    candidates.append(contentsOf: [
-      "/opt/homebrew/bin/node",
-      "/usr/local/bin/node",
-      "/usr/bin/node",
-    ])
-
-    for candidate in candidates where FileManager.default.isExecutableFile(atPath: candidate) {
-      return (candidate, projectRoot)
-    }
-    return nil
-  }
-
   private func prepareForStart(proc: Process, outPipe: Pipe, errPipe: Pipe) {
     let oldSessions: (URLSession, URLSession) = lock.withLock {
       let prev = (self.apiSession, self.streamSession)
@@ -238,9 +200,9 @@ final class BackendClient: @unchecked Sendable {
   }
 
   func start() async throws -> BackendConnection {
-    guard let (nodePath, projectRoot) = resolveNodeAndProjectRoot() else {
-      throw BackendClientError.missingNodeRuntime
-    }
+    let (nodePath, projectRoot) = try await Task.detached(priority: .userInitiated) {
+      try NodeRuntimeResolver.resolve()
+    }.value
     let cliPath = (projectRoot as NSString).appendingPathComponent("dist/src/cli/index.js")
     guard FileManager.default.fileExists(atPath: cliPath) else {
       throw BackendClientError.missingBuildArtifacts(cliPath)

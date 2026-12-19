@@ -4,7 +4,7 @@
   "domain": "dialogs",
   "messages": {
     "dialogs.aJetWillWrite": {
-      "text": "将由 Jet 把这些更改写入组件代码。如果放弃，你的更改将会丢失。",
+      "text": "Jet 会将这些更改写入组件代码。如果放弃，更改将会丢失。",
       "status": "approved"
     },
     "dialogs.addAndRestart": {
@@ -161,14 +161,14 @@
       "status": "approved"
     },
     "dialogs.doYouWantTo": {
-      "text": "是否将你对“{0}”所做的更改应用到其代码中？",
+      "text": "是否将对“{0}”的更改应用到其代码中？",
       "slots": [
         0
       ],
       "status": "approved"
     },
     "dialogs.doYouWantTo_d2e0c6": {
-      "text": "是否保存你对“{0}”所做的更改？",
+      "text": "是否保存对“{0}”的更改？",
       "slots": [
         0
       ],
@@ -295,7 +295,7 @@
       ]
     },
     "dialogs.itSRemovedFrom": {
-      "text": "提交并推送后，它将从所有人的共享收藏集中移除。",
+      "text": "提交并推送后，该项将从所有人的共享收藏集中移除。",
       "status": "approved"
     },
     "dialogs.keep": {
@@ -423,7 +423,7 @@
       "status": "approved"
     },
     "dialogs.theProjectFolderNo": {
-      "text": "该项目文件夹已不存在：\n\n{0}\n\n它可能已被移动、重命名或删除。",
+      "text": "该项目文件夹已不存在：\n\n{0}\n\n可能已被移动、重命名或删除。",
       "slots": [
         0
       ],
@@ -441,7 +441,7 @@
       "status": "approved"
     },
     "dialogs.thisDeletesArgIt": {
-      "text": "这将删除 {0}。在你提交并推送此删除操作前，它仍会继续运行。",
+      "text": "这将删除 {0}。提交并推送前，该任务仍会继续运行。",
       "slots": [
         0
       ],
@@ -459,11 +459,11 @@
       "status": "approved"
     },
     "dialogs.thisFileWasModified": {
-      "text": "此文件已在 Elyx 外部被修改。你想如何处理你的本地更改？",
+      "text": "此文件已在 Elyx 外部被修改，要如何处理本地更改？",
       "status": "approved"
     },
     "dialogs.thisReplacesArgWith": {
-      "text": "这会将“{0}”替换为提交 {1} 中的版本。你对该文件尚未提交的更改将会丢失。",
+      "text": "这会将“{0}”替换为提交 {1} 中的版本，尚未提交的本地更改将会丢失。",
       "slots": [
         0,
         1

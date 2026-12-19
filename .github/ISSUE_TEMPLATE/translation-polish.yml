@@ -1,0 +1,44 @@
+name: 译文纠错与润色
+description: 反馈别扭的中文翻译、术语不统一、文字截断或界面漏翻
+title: "[译文] "
+labels: ["localization"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢帮助打磨中文体验！请尽量描述清楚出现位置，有截图更佳。
+  - type: dropdown
+    id: category
+    attributes:
+      label: 问题类型
+      options:
+        - 译文生硬 / 有直译感
+        - 术语不够地道（与国内设计师习惯不符）
+        - 按钮或窄栏文字截断 / 换行异常
+        - 界面漏翻（仍显示英文）
+        - 误翻了代码、快捷键或专业词
+    validations:
+      required: true
+  - type: input
+    id: current_text
+    attributes:
+      label: 当前看到的中文文案（或漏翻位置说明）
+      placeholder: 例如：「在布局中左移顺序」（如为漏翻，请描述菜单或面板位置即可，无需粘贴整句官方英文）
+    validations:
+      required: true
+  - type: input
+    id: suggested_text
+    attributes:
+      label: 建议改为
+      placeholder: 例如：「在布局中左移」
+  - type: textarea
+    id: location
+    attributes:
+      label: 出现位置与局部截图（可选）
+      description: 说明位于哪个菜单、检查器面板、设置项或弹窗。如附截图请仅截取局部并隐去个人项目名称与账号信息。
+      placeholder: 例如：右侧检查器 → 布局折叠面板
+  - type: input
+    id: elyx_version
+    attributes:
+      label: Elyx 版本
+      value: "1.0.1 (macOS arm64)"

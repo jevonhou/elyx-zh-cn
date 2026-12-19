@@ -16,7 +16,7 @@
       "status": "approved"
     },
     "wizard.agentsRunOnOwnProvider": {
-      "text": "Agents 与 Jets 运行在你自己的模型提供商上。\n请登录你常用的服务。",
+      "text": "Agents 与 Jets 通过你自己的模型服务商运行。\n请登录你常用的服务。",
       "status": "approved"
     },
     "wizard.alreadyOnProTeam": {
@@ -24,7 +24,7 @@
       "status": "approved"
     },
     "wizard.anAgentWillReview": {
-      "text": "Agent 将查看你的代码库，并在旁边完成 Elyx 配置。",
+      "text": "Agent 会分析你的代码库，并在其旁配置 Elyx。",
       "status": "approved"
     },
     "wizard.anyAgentSpeakElyx": {
@@ -64,7 +64,7 @@
       "status": "approved"
     },
     "wizard.chooseTheAgentYou": {
-      "text": "选择要用来完成剩余配置流程的 Agent。",
+      "text": "选择用于完成后续配置的 Agent。",
       "status": "approved"
     },
     "wizard.cloneRepo": {
@@ -88,7 +88,7 @@
       "status": "approved"
     },
     "wizard.continueExistingSub": {
-      "text": "继续处理已有项目",
+      "text": "继续编辑已有项目",
       "status": "approved"
     },
     "wizard.continueInElyx": {
@@ -192,7 +192,7 @@
       "status": "approved"
     },
     "wizard.gettingCheckoutReady": {
-      "text": "正在准备结账页面",
+      "text": "正在准备支付页面",
       "status": "approved"
     },
     "wizard.httpsClonesUseYour": {
@@ -212,7 +212,7 @@
       "status": "approved"
     },
     "wizard.makeYourselfAtHome": {
-      "text": "欢迎，请随意探索。",
+      "text": "欢迎使用，随意探索吧。",
       "status": "approved"
     },
     "wizard.noAgentAvailable": {
@@ -264,7 +264,7 @@
       "status": "approved"
     },
     "wizard.questionBeforeContinue": {
-      "text": "继续前的一个小问题",
+      "text": "继续前的小问题",
       "status": "approved"
     },
     "wizard.setUpAgent": {

@@ -27,15 +27,78 @@ export async function readInfoPlist(appPath: string): Promise<ParsedInfoPlist> {
   return JSON.parse(stdout) as ParsedInfoPlist;
 }
 
-export async function detectBinaryArch(executablePath: string): Promise<string> {
-  const { stdout } = await execFileAsync('lipo', ['-archs', executablePath], EXEC_OPTS);
-  const archs = stdout.trim().split(/\s+/).filter(Boolean);
-  if (archs.length === 0) {
-    throw new Error(`lipo returned empty architecture list for ${executablePath}`);
+const CPU_TYPE_X86_64 = 0x01000007;
+const CPU_TYPE_ARM64 = 0x0100000c;
+
+function cpuTypeToArch(cpuType: number): string | null {
+  if (cpuType === CPU_TYPE_ARM64) return 'arm64';
+  if (cpuType === CPU_TYPE_X86_64) return 'x86_64';
+  return null;
+}
+
+export function parseMachOArchs(header: Buffer): string[] {
+  if (header.length < 8) {
+    throw new Error('Binary header too small to be a valid Mach-O executable');
   }
-  if (archs.length === 1) return archs[0]!;
-  if (archs.includes(process.arch)) return process.arch;
-  return archs.join('+');
+  const magicBE = header.readUInt32BE(0);
+  const magicLE = header.readUInt32LE(0);
+
+  // Thin Mach-O (32-bit or 64-bit)
+  if (magicLE === 0xfeedface || magicLE === 0xfeedfacf) {
+    const arch = cpuTypeToArch(header.readUInt32LE(4));
+    if (!arch) throw new Error(`Unsupported Mach-O CPU type: 0x${header.readUInt32LE(4).toString(16)}`);
+    return [arch];
+  }
+  if (magicBE === 0xfeedface || magicBE === 0xfeedfacf) {
+    const arch = cpuTypeToArch(header.readUInt32BE(4));
+    if (!arch) throw new Error(`Unsupported Mach-O CPU type: 0x${header.readUInt32BE(4).toString(16)}`);
+    return [arch];
+  }
+
+  // Universal / Fat Mach-O (32-bit 0xcafebabe or 64-bit 0xcafebabf)
+  const isFat32BE = magicBE === 0xcafebabe;
+  const isFat32LE = magicLE === 0xcafebabe;
+  const isFat64BE = magicBE === 0xcafebabf;
+  const isFat64LE = magicLE === 0xcafebabf;
+  if (isFat32BE || isFat32LE || isFat64BE || isFat64LE) {
+    const isBE = isFat32BE || isFat64BE;
+    const entrySize = (isFat64BE || isFat64LE) ? 32 : 20;
+    const nArch = isBE ? header.readUInt32BE(4) : header.readUInt32LE(4);
+    if (nArch === 0 || nArch > 64) {
+      throw new Error(`Invalid Mach-O universal slice count: ${nArch}`);
+    }
+    const needed = 8 + nArch * entrySize;
+    if (header.length < needed) {
+      throw new Error(`Truncated Mach-O universal header (need ${needed} bytes, got ${header.length})`);
+    }
+    const archs: string[] = [];
+    for (let i = 0; i < nArch; i += 1) {
+      const offset = 8 + i * entrySize;
+      const cpuType = isBE ? header.readUInt32BE(offset) : header.readUInt32LE(offset);
+      const arch = cpuTypeToArch(cpuType);
+      if (arch && !archs.includes(arch)) archs.push(arch);
+    }
+    if (archs.length === 0) {
+      throw new Error('Universal Mach-O executable contains no supported macOS architectures');
+    }
+    return archs;
+  }
+
+  throw new Error(`Unrecognized Mach-O magic: 0x${magicBE.toString(16)}`);
+}
+
+export async function detectBinaryArch(executablePath: string): Promise<string> {
+  const fh = await fs.promises.open(executablePath, 'r');
+  try {
+    const buf = Buffer.alloc(4096);
+    const { bytesRead } = await fh.read(buf, 0, buf.length, 0);
+    const archs = parseMachOArchs(buf.subarray(0, bytesRead));
+    if (archs.length === 1) return archs[0]!;
+    if (archs.includes(process.arch)) return process.arch;
+    return archs.join('+');
+  } finally {
+    await fh.close();
+  }
 }
 
 function normalizeEntitlementsXml(xml: string): string {

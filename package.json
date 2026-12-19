@@ -18,7 +18,8 @@
     "test:integration": "npm run build && node --test dist/tests/integration/**/*.test.js",
     "gui": "npm run build && node dist/src/cli/index.js gui",
     "build:mac-app": "bash scripts/build-macos-gui-app.sh",
-    "clean": "rm -rf dist dist-app"
+    "package:release": "bash scripts/package-release.sh",
+    "clean": "rm -rf dist dist-app dist-release"
   },
   "dependencies": {
     "@babel/parser": "^7.26.0",

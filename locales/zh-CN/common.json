@@ -4,7 +4,7 @@
   "domain": "common",
   "messages": {
     "common.1CodeComponentIs": {
-      "text": "有 1 个代码组件因预览未能渲染而被隐藏。",
+      "text": "1 个代码组件因预览渲染失败而隐藏。",
       "status": "approved"
     },
     "common.1CopyChange": {
@@ -36,11 +36,11 @@
       "status": "approved"
     },
     "common.aColorTokenFrom": {
-      "text": "来自此项目的颜色 Token。选择包含浅色与深色变体的 Token 可自动跟随各文件外观；留空则使用默认值。",
+      "text": "当前项目中的颜色 Token。选择包含浅色与深色变体的 Token 可自动适配各文件外观；留空则使用默认值。",
       "status": "approved"
     },
     "common.aComponentWithA": {
-      "text": "即使未在其他位置被导入或继承，只要包含变体即视为已使用。",
+      "text": "只要组件包含变体，即使未在其他位置导入或继承，也视为已使用。",
       "status": "approved"
     },
     "common.aJetYouStart": {
@@ -56,11 +56,11 @@
       "status": "approved"
     },
     "common.aReadOnlyCopy": {
-      "text": "本地项目的只读副本。路径可以是相对于当前项目的相对路径，也可以是绝对路径。",
+      "text": "本地项目的只读副本。路径可填写绝对路径，或相对于当前项目的路径。",
       "status": "approved"
     },
     "common.aTagBranchFull": {
-      "text": "标签、分支、完整提交或版本范围（如 ^1.0.0）。版本范围使用类似 v1.2.3 的标签命名，留空则默认使用 HEAD。",
+      "text": "标签、分支、完整提交哈希或版本范围（如 ^1.0.0）。版本范围将匹配 v1.2.3 这类标签，留空则默认使用 HEAD。",
       "status": "approved"
     },
     "common.acceptTheInvitationFrom": {
@@ -120,7 +120,7 @@
       "status": "approved"
     },
     "common.addFilesToArg": {
-      "text": "添加文件到“{0}”...",
+      "text": "添加文件到“{0}”…",
       "slots": [
         0
       ],
@@ -249,7 +249,7 @@
       "status": "approved"
     },
     "common.anyoneWithTheLink": {
-      "text": "任何拥有链接的人均可查看",
+      "text": "拥有链接的任何人均可查看",
       "status": "approved"
     },
     "common.apiKey": {
@@ -265,7 +265,7 @@
       "status": "approved"
     },
     "common.applyWithAgent": {
-      "text": "使用 Agent 应用",
+      "text": "通过 Agent 应用",
       "status": "approved"
     },
     "common.approve": {
@@ -277,7 +277,7 @@
       "status": "approved"
     },
     "common.approvedOnce": {
-      "text": "已批准一次",
+      "text": "本次已批准",
       "status": "approved"
     },
     "common.argAgo": {
@@ -296,7 +296,7 @@
       "status": "approved"
     },
     "common.argCodeComponentsAre": {
-      "text": "有 {0} 个代码组件因预览未能渲染而被隐藏。",
+      "text": "{0} 个代码组件因预览渲染失败而隐藏。",
       "slots": [
         0
       ],
@@ -360,7 +360,7 @@
       "status": "approved"
     },
     "common.argPaymentDidnT": {
-      "text": "{0} 的付款未成功",
+      "text": "{0} 付款失败",
       "slots": [
         0
       ],
@@ -407,7 +407,7 @@
       "status": "approved"
     },
     "common.asItIsNow": {
-      "text": " 当前状态的链接。后续更改不会包含在内；如需发送请重新分享。",
+      "text": " 当前状态的链接。后续更改不会同步；如需发送最新内容，请重新分享。",
       "status": "approved"
     },
     "common.ascending": {
@@ -507,7 +507,7 @@
       "status": "approved"
     },
     "common.branchedFrom": {
-      "text": " 分支自 ",
+      "text": " 派生自 ",
       "status": "approved"
     },
     "common.branches": {
@@ -531,7 +531,7 @@
       "status": "approved"
     },
     "common.cancelNewName": {
-      "text": "取消新建名称",
+      "text": "取消命名",
       "status": "approved"
     },
     "common.canvasColor": {
@@ -550,11 +550,11 @@
       "status": "approved"
     },
     "common.changeFileContext": {
-      "text": "更改文件上下文",
+      "text": "切换文件上下文",
       "status": "approved"
     },
     "common.changeToken": {
-      "text": "更改 Token…",
+      "text": "更换 Token…",
       "status": "approved"
     },
     "common.changeType": {
@@ -597,7 +597,7 @@
       "status": "approved"
     },
     "common.checkoutComplete": {
-      "text": "结账已完成",
+      "text": "支付已完成",
       "status": "approved"
     },
     "common.chooseAFigFile": {
@@ -613,7 +613,7 @@
       "status": "approved"
     },
     "common.chooseANameFor": {
-      "text": "为 Token 分组选择一个名称。",
+      "text": "请输入 Token 分组名称。",
       "status": "approved"
     },
     "common.chooseAnElyxFile": {
@@ -629,7 +629,7 @@
       "status": "approved"
     },
     "common.chooseHowPropsBecome": {
-      "text": "选择 props 如何转换为 Elyx 变体。",
+      "text": "设置将 props 转换为 Elyx 变体的方式。",
       "status": "approved"
     },
     "common.chooseImage": {
@@ -641,7 +641,7 @@
       "status": "approved"
     },
     "common.chooseTheNameAnd": {
-      "text": "为新 Token 选择名称和位置。",
+      "text": "设置新 Token 的名称与保存位置。",
       "status": "approved"
     },
     "common.chooseTypeface": {
@@ -661,7 +661,7 @@
       "status": "approved"
     },
     "common.clickForAnotherVariation": {
-      "text": "点击切换其他变体，按住持续切换",
+      "text": "点击切换下一个变体，长按连续切换",
       "status": "approved"
     },
     "common.clickLayerComment": {
@@ -673,7 +673,7 @@
       "status": "approved"
     },
     "common.closeEarlierJets": {
-      "text": "关闭更早的 Jets",
+      "text": "关闭较早的 Jets",
       "status": "approved"
     },
     "common.closeTab": {
@@ -765,7 +765,7 @@
       "status": "approved"
     },
     "common.commitOrDiscardLocal": {
-      "text": "请先提交或丢弃本地更改",
+      "text": "请先提交或放弃本地更改",
       "status": "approved"
     },
     "common.commitShaCopiedTo": {
@@ -836,7 +836,7 @@
       "status": "approved"
     },
     "common.connectionLabel": {
-      "text": "连接标签",
+      "text": "连线标签",
       "status": "approved"
     },
     "common.contents": {
@@ -848,7 +848,7 @@
       "status": "approved"
     },
     "common.contextsCanBeChanged": {
-      "text": "可在文件上切换上下文以显示不同的值。",
+      "text": "可在文件中切换上下文以查看不同的值。",
       "status": "approved"
     },
     "common.continue": {
@@ -960,7 +960,7 @@
       "status": "approved"
     },
     "common.copyListTheText": {
-      "text": "文案：列出已变更的文本",
+      "text": "文案对比：列出已变更的文本",
       "status": "approved"
     },
     "common.copyPath": {
@@ -980,7 +980,7 @@
       "status": "approved"
     },
     "common.corners": {
-      "text": "边角",
+      "text": "圆角",
       "status": "approved"
     },
     "common.couldNotCopyActivity": {
@@ -1149,7 +1149,7 @@
       "status": "approved"
     },
     "common.deleteImportedFile": {
-      "text": "删除被导入的文件？",
+      "text": "删除仍被引用的文件？",
       "status": "approved"
     },
     "common.deleteOpt": {
@@ -1233,7 +1233,7 @@
       "status": "approved"
     },
     "common.discardAllChanges": {
-      "text": "丢弃所有更改",
+      "text": "放弃所有更改",
       "status": "approved"
     },
     "common.discardChanges": {
@@ -1272,7 +1272,7 @@
       "status": "approved"
     },
     "common.downloadOneInApp": {
-      "text": "请在应用设置中下载，它将在本机运行。",
+      "text": "请在应用设置中下载，模型将在本地运行。",
       "status": "approved"
     },
     "common.download_1edc3f": {
@@ -1333,7 +1333,7 @@
       "status": "approved"
     },
     "common.editConnectionLabel": {
-      "text": "编辑连接标签",
+      "text": "编辑连线标签",
       "status": "approved"
     },
     "common.editDependency": {
@@ -1380,7 +1380,7 @@
       "status": "approved"
     },
     "common.elyxAccountsAreOpen": {
-      "text": "目前 Elyx 账号仅向 @elyx.design 邮箱开放，你已被退出登录。",
+      "text": "目前 Elyx 账号仅限 @elyx.design 邮箱使用，系统已为你退出登录。",
       "status": "approved"
     },
     "common.elyxCanTConfirm": {
@@ -1408,7 +1408,7 @@
       "status": "approved"
     },
     "common.elyxLinkedToCode": {
-      "text": "已关联代码的 Elyx",
+      "text": "Elyx（已关联代码）",
       "status": "approved"
     },
     "common.elyxMenu": {
@@ -1546,7 +1546,7 @@
       "status": "approved"
     },
     "common.fileDeleted": {
-      "text": "已删文件",
+      "text": "文件已删除",
       "status": "approved"
     },
     "common.fileDocumentation": {
@@ -1590,23 +1590,23 @@
       "status": "approved"
     },
     "common.finishingTheCommitFirst": {
-      "text": "请先完成当前提交",
+      "text": "等待当前提交完成",
       "status": "approved"
     },
     "common.finishingTheDefaultBranch": {
-      "text": "请先完成默认分支拉取",
+      "text": "等待默认分支拉取完成",
       "status": "approved"
     },
     "common.finishingTheMergeFirst": {
-      "text": "请先完成当前合并",
+      "text": "等待当前合并完成",
       "status": "approved"
     },
     "common.finishingThePullFirst": {
-      "text": "请先完成当前拉取",
+      "text": "等待当前拉取完成",
       "status": "approved"
     },
     "common.finishingThePushFirst": {
-      "text": "请先完成当前推送",
+      "text": "等待当前推送完成",
       "status": "approved"
     },
     "common.firstListed": {
@@ -1630,7 +1630,7 @@
       "status": "approved"
     },
     "common.floatPanel": {
-      "text": "浮动面板",
+      "text": "悬浮面板",
       "status": "approved"
     },
     "common.folder": {
@@ -1642,7 +1642,7 @@
       "status": "approved"
     },
     "common.foldersAndFilesIn": {
-      "text": "此项目中的文件夹和文件，路径相对于此配置文件。默认值 '.' 表示整个文件夹，其余内容在文件浏览器中将显示为置灰。",
+      "text": "此项目包含的文件夹与文件，路径相对于此配置文件。默认值 '.' 表示整个目录，其余内容在文件浏览器中将置灰显示。",
       "status": "approved"
     },
     "common.foldersOrPatternsRemoved": {
@@ -1702,14 +1702,14 @@
       "status": "approved"
     },
     "common.fromTheBranchArg": {
-      "text": "来自“{0}”分支",
+      "text": "来自分支“{0}”",
       "slots": [
         0
       ],
       "status": "approved"
     },
     "common.fromTheShareLink": {
-      "text": "来自“{0}”分享链接",
+      "text": "来自分享链接“{0}”",
       "slots": [
         0
       ],
@@ -1756,7 +1756,7 @@
       "status": "approved"
     },
     "common.goToConnection": {
-      "text": "转到连接",
+      "text": "转到连线",
       "status": "approved"
     },
     "common.goToImage": {
@@ -1808,7 +1808,7 @@
       "status": "approved"
     },
     "common.hideHiddenFiles": {
-      "text": "隐藏隐藏文件",
+      "text": "不显示隐藏文件",
       "status": "approved"
     },
     "common.hideInspector": {
@@ -1868,7 +1868,7 @@
       "status": "approved"
     },
     "common.imageTokens": {
-      "text": "图片 Tokens…",
+      "text": "图片 Token…",
       "status": "approved"
     },
     "common.images": {
@@ -1943,11 +1943,11 @@
       "status": "approved"
     },
     "common.isStillImportedBy": {
-      "text": " 仍被其他文件导入。你可以打开其中一个文件查看引用，或仍旧删除此文件并将其移至废纸篓。",
+      "text": " 仍被其他文件导入。你可以打开其中一个文件查看引用，或仍然删除此文件并将其移至废纸篓。",
       "status": "approved"
     },
     "common.itShowsYouBoth": {
-      "text": "它会同时展示两个版本，并在丢弃任一版本前向你确认。",
+      "text": "会同时展示两个版本，并在放弃任一版本前向你确认。",
       "status": "approved"
     },
     "common.jetOptions": {
@@ -2075,7 +2075,7 @@
       "status": "approved"
     },
     "common.loadingTokens": {
-      "text": "正在加载 Tokens…",
+      "text": "正在加载 Token…",
       "status": "approved"
     },
     "common.localCopy": {
@@ -2274,7 +2274,7 @@
       "status": "approved"
     },
     "common.newElyxFile": {
-      "text": "新建 Elyx 文件...",
+      "text": "新建 Elyx 文件…",
       "status": "approved"
     },
     "common.newFile": {
@@ -2298,14 +2298,14 @@
       "status": "approved"
     },
     "common.newFolderWithSelection": {
-      "text": "用所选项目新建文件夹 ({0})",
+      "text": "用所选项目新建文件夹（{0}）",
       "slots": [
         0
       ],
       "status": "approved"
     },
     "common.newTokensFile": {
-      "text": "新建 Tokens 文件...",
+      "text": "新建 Token 文件…",
       "status": "approved"
     },
     "common.newWorkflow": {
@@ -2332,7 +2332,7 @@
       "status": "approved"
     },
     "common.noChangedFiles": {
-      "text": "无更改的文件",
+      "text": "无变更文件",
       "status": "approved"
     },
     "common.noChanges": {
@@ -2363,7 +2363,7 @@
       "status": "approved"
     },
     "common.noDesignChanges": {
-      "text": "无设计更改",
+      "text": "无设计变更",
       "status": "approved"
     },
     "common.noDestinationAvailable": {
@@ -2403,7 +2403,7 @@
       "status": "approved"
     },
     "common.noImporters": {
-      "text": "暂无导入方",
+      "text": "暂无引用位置",
       "status": "approved"
     },
     "common.noJetHistoryYet": {
@@ -2463,7 +2463,7 @@
       "status": "approved"
     },
     "common.noResolvedComments": {
-      "text": "暂无已解决的评论。",
+      "text": "暂无已解决的评论",
       "status": "approved"
     },
     "common.noResults": {
@@ -2577,7 +2577,7 @@
       "status": "approved"
     },
     "common.openAProject": {
-      "text": "打开一个项目",
+      "text": "打开项目",
       "status": "approved"
     },
     "common.openAgain": {
@@ -2678,7 +2678,7 @@
       "status": "approved"
     },
     "common.openRightAs": {
-      "text": "在右侧打开方式",
+      "text": "右侧打开方式",
       "status": "approved"
     },
     "common.openSettings": {
@@ -2686,7 +2686,7 @@
       "status": "approved"
     },
     "common.openWithDefaultApp": {
-      "text": "用默认应用打开...",
+      "text": "用默认应用打开…",
       "status": "approved"
     },
     "common.openWithDefaultApp_7744fe": {
@@ -2730,7 +2730,7 @@
       "status": "approved"
     },
     "common.outlinesPixelsOnEvery": {
-      "text": "当画布缩放至足够大时，显示像素轮廓线。",
+      "text": "画布放大到足够比例时，显示像素网格轮廓。",
       "status": "approved"
     },
     "common.overflow": {
@@ -2832,7 +2832,7 @@
       "status": "approved"
     },
     "common.proFeaturesAreUnavailable": {
-      "text": "在 {0} 的管理员续订方案之前，Pro 功能将不可用。你的文件保持不变。",
+      "text": "在 {0} 的管理员续订方案前，Pro 功能暂不可用。你的文件不受影响。",
       "slots": [
         0
       ],
@@ -2899,7 +2899,7 @@
       "status": "approved"
     },
     "common.queuedAnotherAgentIs": {
-      "text": "已排队，另一位 Agent 正在处理中",
+      "text": "已排队，另一个 Agent 正在处理中",
       "status": "approved"
     },
     "common.quickModel": {
@@ -3011,7 +3011,7 @@
       "status": "approved"
     },
     "common.removeConnection": {
-      "text": "移除连接",
+      "text": "移除连线",
       "status": "approved"
     },
     "common.removeDependency": {
@@ -3087,7 +3087,7 @@
       "status": "approved"
     },
     "common.renamedFrom": {
-      "text": "重命名自 ",
+      "text": "原名 ",
       "status": "approved"
     },
     "common.renderingImage": {
@@ -3099,7 +3099,7 @@
       "status": "approved"
     },
     "common.reopenForItsGuests": {
-      "text": "重新打开（同时对访客生效）",
+      "text": "重新打开（同步给访客）",
       "status": "approved"
     },
     "common.reorderSubrange": {
@@ -3167,7 +3167,7 @@
       "status": "approved"
     },
     "common.resolveForItsGuests": {
-      "text": "标记已解决（同时对访客生效）",
+      "text": "标记已解决（同步给访客）",
       "status": "approved"
     },
     "common.resolveTheConflictsTo": {
@@ -3269,27 +3269,27 @@
       "status": "approved"
     },
     "common.runOnElyxFiles": {
-      "text": "在当前分支修改的 Elyx 文件上运行",
+      "text": "对当前分支修改的 Elyx 文件运行",
       "status": "approved"
     },
     "common.runOnElyxFiles_875cd9": {
-      "text": "在最近 3 天编辑的 Elyx 文件上运行",
+      "text": "对最近 3 天编辑的 Elyx 文件运行",
       "status": "approved"
     },
     "common.runOnTheSelected": {
-      "text": "在所选 Elyx 文件上运行",
+      "text": "对所选 Elyx 文件运行",
       "status": "approved"
     },
     "common.runOnTheSelected_60505a": {
-      "text": "在所选图层上运行",
+      "text": "对所选图层运行",
       "status": "approved"
     },
     "common.runOnTheSelected_9179b8": {
-      "text": "在所选 Elyx 文件上运行",
+      "text": "对所选 Elyx 文件运行",
       "status": "approved"
     },
     "common.runOnTheSelected_921b19": {
-      "text": "在所选图层上运行",
+      "text": "对所选图层运行",
       "status": "approved"
     },
     "common.runWithoutEditorContext": {
@@ -3378,7 +3378,7 @@
       "status": "approved"
     },
     "common.searchFindsTheOnes": {
-      "text": "搜索可查找你已解决的 Jets。",
+      "text": "通过搜索可查找已解决的 Jets。",
       "status": "approved"
     },
     "common.searchJets": {
@@ -3406,7 +3406,7 @@
       "status": "approved"
     },
     "common.selectAComponentTo": {
-      "text": "选择一个组件，以查看引用它的其他组件之间的连线。",
+      "text": "选择一个组件，即可查看它与引用组件之间的连线。",
       "status": "approved"
     },
     "common.selectExactlyOneLayer": {
@@ -3418,7 +3418,7 @@
       "status": "approved"
     },
     "common.selectLayersToExtract": {
-      "text": "选择要提取到新基础中的图层。{0}",
+      "text": "选择要提取为新基础组件的图层。{0}",
       "slots": [
         0
       ],
@@ -3509,7 +3509,7 @@
       "status": "approved"
     },
     "common.shareASnapshotOf": {
-      "text": "将文件快照分享为任何人均可查看的链接。使用分享功能需要登录 Elyx 账号。",
+      "text": "生成文件快照链接，拥有链接的任何人均可查看。使用分享功能需先登录 Elyx 账号。",
       "status": "approved"
     },
     "common.shareLinksBelongTo": {
@@ -3567,14 +3567,14 @@
       "status": "approved"
     },
     "common.showArgOnBranch": {
-      "text": "在分支上显示 {0}",
+      "text": "在分支中查看 {0}",
       "slots": [
         0
       ],
       "status": "approved"
     },
     "common.showComponentsThatAren": {
-      "text": "以红色标出未被导入、继承、连接或放置于任何其他位置的组件。",
+      "text": "用红色标出未被其他位置导入、继承、关联或放置的组件。",
       "status": "approved"
     },
     "common.showContainingFolder": {
@@ -3582,7 +3582,7 @@
       "status": "approved"
     },
     "common.showFewer": {
-      "text": "收起部分",
+      "text": "显示更少",
       "status": "approved"
     },
     "common.showHiddenFiles": {
@@ -3590,7 +3590,7 @@
       "status": "approved"
     },
     "common.showHistoryOnArg": {
-      "text": "在 {0} 上显示历史记录",
+      "text": "查看 {0} 的历史记录",
       "slots": [
         0
       ],
@@ -3601,7 +3601,7 @@
       "status": "approved"
     },
     "common.showInFinder": {
-      "text": "在 Finder 中显示",
+      "text": "在访达中显示",
       "status": "approved"
     },
     "common.showInFolder": {
@@ -3649,7 +3649,7 @@
       "status": "approved"
     },
     "common.signInDidnT": {
-      "text": "未能启动登录",
+      "text": "未能发起登录",
       "status": "approved"
     },
     "common.signInFailed": {
@@ -3665,7 +3665,7 @@
       "status": "approved"
     },
     "common.signInToElyx_b978a7": {
-      "text": "登录 Elyx 以使用你的套餐功能。",
+      "text": "登录 Elyx 以使用你的方案功能。",
       "status": "approved"
     },
     "common.signInToShare": {
@@ -3729,7 +3729,7 @@
       "status": "approved"
     },
     "common.startNewCheckout": {
-      "text": "重新发起结账",
+      "text": "重新发起支付",
       "status": "approved"
     },
     "common.startRadius": {
@@ -3755,7 +3755,7 @@
       "status": "approved"
     },
     "common.suggestedAfterSettingUp": {
-      "text": "配置完成后的推荐：",
+      "text": "配置完成后推荐：",
       "status": "approved"
     },
     "common.suggestions": {
@@ -3823,15 +3823,15 @@
       "status": "approved"
     },
     "common.theEndpointListsNo": {
-      "text": "该端点未返回任何模型。",
+      "text": "该接口未返回任何模型。",
       "status": "approved"
     },
     "common.theFaceUsedFrom": {
-      "text": "该字体族下使用的字形（如 Regular 或 Bold Italic），决定文字粗细与倾斜度。",
+      "text": "该字体族下的具体样式（如 Regular 或 Bold Italic），决定字重与斜体。",
       "status": "approved"
     },
     "common.theJetsThatAsk": {
-      "text": "需要你回复的 Jet 会在上方卡片中等待。",
+      "text": "等待你回复的 Jet 会显示在上方卡片中。",
       "status": "approved"
     },
     "common.theJetsYouResolve": {
@@ -3843,7 +3843,7 @@
       "status": "approved"
     },
     "common.theModelSContext": {
-      "text": "模型的上下文窗口与最大输出（以 Tokens 计）。",
+      "text": "模型的上下文窗口与最大输出上限（单位：Token）。",
       "status": "approved"
     },
     "common.theMosaicBuildEvery": {
@@ -3851,15 +3851,15 @@
       "status": "approved"
     },
     "common.thePatternBehindThe": {
-      "text": "React 预览中组件后方的背景图案。",
+      "text": "React 预览中组件的背景图案。",
       "status": "approved"
     },
     "common.thePatternBehindYour": {
-      "text": ".elyx 文件画布内容后方的背景图案。",
+      "text": ".elyx 文件画布的背景图案。",
       "status": "approved"
     },
     "common.theRemoteHasChanges": {
-      "text": "远程存在冲突的更改，请先拉取并解决冲突。",
+      "text": "远程仓库存在冲突更改，请先拉取并解决冲突。",
       "status": "approved"
     },
     "common.theTokenDestinationIs": {
@@ -3923,14 +3923,14 @@
       "status": "approved"
     },
     "common.thisFileIsnT": {
-      "text": "此文件不在 {0} 上。",
+      "text": "{0} 中不存在此文件。",
       "slots": [
         0
       ],
       "status": "approved"
     },
     "common.thisFileIsnT_c1894b": {
-      "text": "此文件不在当前检出中。",
+      "text": "当前检出版本中不存在此文件。",
       "status": "approved"
     },
     "common.thisFileWasDeleted": {
@@ -3962,7 +3962,7 @@
       "status": "approved"
     },
     "common.thisProjectIsA": {
-      "text": "此项目属于某个工作区。成员与 Git 设置位于工作区设置中。",
+      "text": "此项目归属于工作区，成员与 Git 设置请在工作区设置中管理。",
       "status": "approved"
     },
     "common.thisRemovesEveryOverride": {
@@ -4010,7 +4010,7 @@
       "status": "approved"
     },
     "common.tryChangingYourSearch": {
-      "text": "请尝试更改搜索关键词。",
+      "text": "请尝试更换搜索关键词。",
       "status": "approved"
     },
     "common.typeAFollowUp": {
@@ -4018,7 +4018,7 @@
       "status": "approved"
     },
     "common.typeAPromptAbout": {
-      "text": "输入关于当前选中内容的提示词…",
+      "text": "针对所选内容输入提示词…",
       "status": "approved"
     },
     "common.typeface": {
@@ -4145,7 +4145,7 @@
       "status": "approved"
     },
     "common.viewFolderAsCollection": {
-      "text": "以收藏集视图查看文件夹",
+      "text": "作为收藏集查看",
       "status": "approved"
     },
     "common.viewToken": {
@@ -4208,11 +4208,11 @@
       "status": "approved"
     },
     "common.whatShouldWeDesign": {
-      "text": "我们先从哪里开始设计：",
+      "text": "想设计些什么：",
       "status": "approved"
     },
     "common.whatThisProjectS": {
-      "text": "当文件未明确指定外观时，此项目设计默认采用的外观模式。",
+      "text": "文件未单独指定外观时，此项目默认使用的外观模式。",
       "status": "approved"
     },
     "common.whereElyxLooksFor": {
@@ -4260,7 +4260,7 @@
       "status": "approved"
     },
     "common.youReNoLonger": {
-      "text": "你已不再属于 {0}",
+      "text": "你已不再是 {0} 的成员",
       "slots": [
         0
       ],
@@ -4275,7 +4275,7 @@
       "status": "approved"
     },
     "common.yourCheckoutSessionExpired": {
-      "text": "结账会话已过期。",
+      "text": "支付会话已过期。",
       "status": "approved"
     },
     "common.yourCopyHasChanged": {
@@ -4283,7 +4283,7 @@
       "status": "approved"
     },
     "common.yourElyxSourcesAssets": {
-      "text": "你的 Elyx 源文件、资源及相关内容及其行为设置。",
+      "text": "管理 Elyx 源文件、资源及相关行为设置。",
       "status": "approved"
     },
     "common.yourJet": {
@@ -4295,7 +4295,7 @@
       "status": "approved"
     },
     "common.yourProBenefitsCame": {
-      "text": "你的 Pro 权益来自 {0} 方案，因此相关附加功能已关闭，且你已无法打开 {1} 共享的文件。你自己的文件保持不变。",
+      "text": "你的 Pro 权益原由 {0} 方案提供，相关附加功能现已停用，且无法再打开 {1} 共享的文件。你自己的文件不受影响。",
       "slots": [
         0,
         1
@@ -4303,11 +4303,11 @@
       "status": "approved"
     },
     "common.yourProFeaturesAre": {
-      "text": "在重新订阅 Pro 之前，Pro 功能将不可用。你的文件保持不变。",
+      "text": "重新订阅 Pro 前，相关功能暂不可用。你的文件不受影响。",
       "status": "approved"
     },
     "common.yourProFeaturesAre_3acd3d": {
-      "text": "在方案续订之前，Pro 功能将不可用。你的文件保持不变。",
+      "text": "方案续订前，Pro 功能暂不可用。你的文件不受影响。",
       "status": "approved"
     },
     "common.yourProPlanEnded": {
@@ -4323,7 +4323,7 @@
       "status": "approved"
     },
     "contextMenu.pickAny": {
-      "text": "选择所有适用项",
+      "text": "可多选",
       "status": "approved"
     },
     "contextMenu.prevQuestion": {
@@ -4355,7 +4355,7 @@
       "status": "approved"
     },
     "signin.stillSigningIn": {
-      "text": "正在登录中",
+      "text": "正在登录",
       "status": "approved"
     }
   }
