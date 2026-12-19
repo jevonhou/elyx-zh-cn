@@ -196,6 +196,7 @@ export interface ExtractionReport {
 export interface PlatformAdapter {
   readonly os: TargetOS;
   inspect(appPath: string): Promise<AppIdentity>;
+  readBundleId?(appPath: string): Promise<string | null>;
   isAppRunning(appPath: string): Promise<boolean>;
   verifyOfficialSignature(appPath: string): Promise<{ readonly ok: boolean; readonly detail: string }>;
   verifyPatchedBundle(appPath: string): Promise<{ readonly ok: boolean; readonly detail: string }>;

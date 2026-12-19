@@ -285,7 +285,7 @@ test('MacOsPlatformAdapter refuses unmanaged existing folders, source overlaps, 
   }
 });
 
-test('restoreMacOsSnapshotIntoStaging blocks internal symlinks and protects external files', () => {
+test('restoreMacOsSnapshotIntoStaging blocks internal symlinks and protects external files', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'elyx-zh-restore-sym-'));
   try {
     // 1. Build a clean synthetic source bundle and snapshot it
@@ -307,7 +307,7 @@ test('restoreMacOsSnapshotIntoStaging blocks internal symlinks and protects exte
 
     const reader = new AsarArchiveReader(origAsar);
     const snapDir = path.join(dir, 'snapshot');
-    createMacOsSnapshot(
+    await createMacOsSnapshot(
       {
         bundleId: 'design.elyx.app',
         version: '1.0.1',
@@ -342,7 +342,7 @@ test('restoreMacOsSnapshotIntoStaging blocks internal symlinks and protects exte
     fs.symlinkSync(victimDir, path.join(tamperedDirApp, 'Contents', 'MacOS'));
 
     const stagingDir = path.join(dir, 'staging');
-    assert.throws(
+    await assert.rejects(
       () => restoreMacOsSnapshotIntoStaging(tamperedDirApp, snapDir, stagingDir, 'tx-sym-dir'),
       /internal symlink/,
     );
@@ -361,7 +361,7 @@ test('restoreMacOsSnapshotIntoStaging blocks internal symlinks and protects exte
     fs.writeFileSync(path.join(tamperedFileApp, 'Contents', 'MacOS', 'Elyx'), 'PATCHED_EXEC');
     fs.writeFileSync(path.join(tamperedFileApp, 'Contents', 'Info.plist'), '<plist>patched</plist>');
 
-    assert.throws(
+    await assert.rejects(
       () => restoreMacOsSnapshotIntoStaging(tamperedFileApp, snapDir, stagingDir, 'tx-sym-file'),
       /internal symlink/,
     );
@@ -378,7 +378,7 @@ test('restoreMacOsSnapshotIntoStaging blocks internal symlinks and protects exte
     fs.copyFileSync(origAsar, path.join(hardlinkApp, 'Contents', 'Resources', 'app.asar'));
     fs.linkSync(hardlinkVictim, path.join(hardlinkApp, 'Contents', 'MacOS', 'Elyx'));
     fs.writeFileSync(path.join(hardlinkApp, 'Contents', 'Info.plist'), '<plist>patched</plist>');
-    const restoredLayout = restoreMacOsSnapshotIntoStaging(hardlinkApp, snapDir, stagingDir, 'tx-hardlink');
+    const restoredLayout = await restoreMacOsSnapshotIntoStaging(hardlinkApp, snapDir, stagingDir, 'tx-hardlink');
     assert.equal(fs.readFileSync(hardlinkVictim, 'utf8'), 'PROTECTED_HARDLINK_BYTES');
     assert.equal(
       fs.readFileSync(path.join(restoredLayout.stagingAppPath, 'Contents', 'MacOS', 'Elyx'), 'utf8'),

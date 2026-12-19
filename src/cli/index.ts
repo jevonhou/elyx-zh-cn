@@ -1,17 +1,21 @@
 #!/usr/bin/env node
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { LocalizationApplication } from '../application/index.js';
+import { startGuiServer } from '../gui/server.js';
+import { GuiService } from '../gui/service.js';
 import { MacOsPlatformAdapter } from '../platform/macos/index.js';
 import { formatSurfaceTable } from '../reporting/index.js';
 
 function printHelp(): void {
-  console.log(`elyx-zh — Elyx 离线 AST 简体中文汉化工具 (MVP)
+  console.log(`elyx-zh — Elyx 离线 AST 简体中文汉化工具
 
 用法:
+  elyx-zh gui     [--port <端口>] [--no-open]
   elyx-zh inspect --app /Applications/Elyx.app
   elyx-zh extract --app /Applications/Elyx.app
   elyx-zh diff    --app /Applications/Elyx.app --profile macos-arm64-1.0.1
@@ -187,6 +191,93 @@ export async function runCli(
         console.log('未发现需要恢复的中断事务。');
       } else {
         for (const line of logs) console.log(`- ${line}`);
+      }
+      break;
+    }
+    case 'gui': {
+      const { values } = parseArgs({
+        args: [...rest],
+        strict: true,
+        options: {
+          port: { type: 'string', default: '0' },
+          'no-open': { type: 'boolean', default: false },
+          native: { type: 'boolean', default: false },
+        },
+      });
+      const port = Number(values.port);
+      if (!Number.isInteger(port) || port < 0 || port > 65535) {
+        throw new Error(`无效端口号: ${values.port}`);
+      }
+
+      let nativeSessionToken: string | undefined;
+      if (values.native) {
+        const chunks: Buffer[] = [];
+        let total = 0;
+        for await (const chunk of process.stdin) {
+          const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk), 'utf8');
+          total += buf.length;
+          if (total > 4096) {
+            throw new Error('原生握手数据过长');
+          }
+          chunks.push(buf);
+        }
+        const handshakeRaw = Buffer.concat(chunks).toString('utf8').trim();
+        let parsed: unknown;
+        try {
+          parsed = JSON.parse(handshakeRaw);
+        } catch {
+          throw new Error('无效的原生握手 JSON');
+        }
+        const token =
+          parsed && typeof parsed === 'object' && 'sessionToken' in parsed
+            ? (parsed as { sessionToken?: unknown }).sessionToken
+            : undefined;
+        if (typeof token !== 'string' || !/^[0-9a-f]{64}$/.test(token)) {
+          throw new Error('原生握手缺少有效的 64 位十六进制 sessionToken');
+        }
+        nativeSessionToken = token;
+      }
+
+      const service = new GuiService({ app });
+      let resolveStop!: () => void;
+      const stopPromise = new Promise<void>((resolve) => {
+        resolveStop = resolve;
+      });
+      const running = await startGuiServer({
+        service,
+        port,
+        ...(nativeSessionToken !== undefined ? { sessionToken: nativeSessionToken } : {}),
+        serveWebAssets: !values.native,
+        onShutdownRequested: () => resolveStop(),
+      });
+      if (values.native) {
+        console.log(`ELYX_ZH_NATIVE_READY=${JSON.stringify({ url: running.url, port: running.port })}`);
+      } else {
+        console.log(`ELYX_ZH_GUI_URL=${running.url}`);
+        if (!values['no-open']) {
+          try {
+            execFileSync('open', [running.url], { stdio: 'ignore' });
+          } catch {
+            console.log(`请在浏览器中打开: ${running.url}`);
+          }
+        }
+      }
+      let shutdownTriggered = false;
+      const onSignal = () => {
+        // Keep listener attached throughout draining so repeated SIGINT/SIGTERM never terminates mid-transaction
+        if (shutdownTriggered) return;
+        shutdownTriggered = true;
+        void service.beginShutdown().finally(() => resolveStop());
+      };
+      process.on('SIGINT', onSignal);
+      process.on('SIGTERM', onSignal);
+      try {
+        await stopPromise;
+        await service.beginShutdown();
+        await running.close();
+      } finally {
+        process.off('SIGINT', onSignal);
+        process.off('SIGTERM', onSignal);
       }
       break;
     }

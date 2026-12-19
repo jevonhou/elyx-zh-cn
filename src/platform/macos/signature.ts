@@ -1,8 +1,12 @@
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { promisify } from 'node:util';
 import type { StagingBundleLayout } from '../../core/contracts/index.js';
+
+const execFileAsync = promisify(execFile);
+const EXEC_OPTS = { encoding: 'utf8' as const, maxBuffer: 16 * 1024 * 1024 };
 
 export interface PlistIntegrityEntry {
   algorithm?: string;
@@ -17,20 +21,15 @@ export interface ParsedInfoPlist {
   ElectronAsarIntegrity?: Record<string, PlistIntegrityEntry>;
 }
 
-export function readInfoPlist(appPath: string): ParsedInfoPlist {
+export async function readInfoPlist(appPath: string): Promise<ParsedInfoPlist> {
   const plistPath = path.join(appPath, 'Contents', 'Info.plist');
-  const raw = execFileSync('plutil', ['-convert', 'json', '-o', '-', plistPath], {
-    encoding: 'utf8',
-  });
-  return JSON.parse(raw) as ParsedInfoPlist;
+  const { stdout } = await execFileAsync('plutil', ['-convert', 'json', '-o', '-', plistPath], EXEC_OPTS);
+  return JSON.parse(stdout) as ParsedInfoPlist;
 }
 
-export function detectBinaryArch(executablePath: string): string {
-  const out = execFileSync('lipo', ['-archs', executablePath], {
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'pipe'],
-  }).trim();
-  const archs = out.split(/\s+/).filter(Boolean);
+export async function detectBinaryArch(executablePath: string): Promise<string> {
+  const { stdout } = await execFileAsync('lipo', ['-archs', executablePath], EXEC_OPTS);
+  const archs = stdout.trim().split(/\s+/).filter(Boolean);
   if (archs.length === 0) {
     throw new Error(`lipo returned empty architecture list for ${executablePath}`);
   }
@@ -43,12 +42,9 @@ function normalizeEntitlementsXml(xml: string): string {
   return xml.replace(/\r\n/g, '\n').replace(/>\s+</g, '><').trim();
 }
 
-export function readEntitlementsXmlStrict(appPath: string): string | null {
-  const xml = execFileSync('codesign', ['-d', '--entitlements', '-', '--xml', appPath], {
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'pipe'],
-  });
-  const trimmed = xml.trim();
+export async function readEntitlementsXmlStrict(appPath: string): Promise<string | null> {
+  const { stdout } = await execFileAsync('codesign', ['-d', '--entitlements', '-', '--xml', appPath], EXEC_OPTS);
+  const trimmed = stdout.trim();
   if (trimmed.length === 0) return null;
   if (!trimmed.includes('<plist') || !trimmed.includes('</plist>')) {
     throw new Error(`Malformed entitlements XML returned for ${appPath}`);
@@ -56,16 +52,13 @@ export function readEntitlementsXmlStrict(appPath: string): string | null {
   return trimmed;
 }
 
-export function verifyOfficialBundleSignature(
+export async function verifyOfficialBundleSignature(
   appPath: string,
-): { readonly ok: boolean; readonly detail: string } {
+): Promise<{ readonly ok: boolean; readonly detail: string }> {
   try {
-    execFileSync('codesign', ['--verify', '--deep', '--strict', '--verbose=2', appPath], {
-      stdio: 'pipe',
-    });
-    const infoOut = execFileSync('/bin/sh', ['-c', 'codesign -dvv "$1" 2>&1', '_', appPath], {
-      encoding: 'utf8',
-    });
+    await execFileAsync('codesign', ['--verify', '--deep', '--strict', '--verbose=2', appPath], EXEC_OPTS);
+    const { stdout, stderr } = await execFileAsync('codesign', ['-dvv', appPath], EXEC_OPTS);
+    const infoOut = `${stdout}\n${stderr}`;
     if (/^Signature=adhoc$/im.test(infoOut) || !/^Authority=Developer ID Application:/m.test(infoOut)) {
       return { ok: false, detail: 'Source bundle is not signed with an official Developer ID Application certificate' };
     }
@@ -81,34 +74,31 @@ export function verifyOfficialBundleSignature(
   }
 }
 
-export function verifyPatchedBundleSignature(
+export async function verifyPatchedBundleSignature(
   appPath: string,
-): { readonly ok: boolean; readonly detail: string } {
+): Promise<{ readonly ok: boolean; readonly detail: string }> {
   try {
-    execFileSync('codesign', ['--verify', '--deep', '--strict', appPath], {
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'pipe'],
-    });
+    await execFileAsync('codesign', ['--verify', '--deep', '--strict', appPath], EXEC_OPTS);
     return { ok: true, detail: 'codesign --verify --deep --strict passed' };
   } catch (err) {
     return { ok: false, detail: err instanceof Error ? err.message : String(err) };
   }
 }
 
-export function syncPlistAsarIntegrity(layout: StagingBundleLayout, newHeaderSha256: string): void {
+export async function syncPlistAsarIntegrity(layout: StagingBundleLayout, newHeaderSha256: string): Promise<void> {
   const plistPath = path.join(layout.stagingAppPath, 'Contents', 'Info.plist');
-  const current = readInfoPlist(layout.stagingAppPath);
+  const current = await readInfoPlist(layout.stagingAppPath);
   if (!current.ElectronAsarIntegrity?.['Resources/app.asar']) {
     return;
   }
 
-  execFileSync(
+  await execFileAsync(
     '/usr/libexec/PlistBuddy',
     ['-c', `Set :ElectronAsarIntegrity:Resources/app.asar:hash ${newHeaderSha256}`, plistPath],
-    { stdio: 'pipe' },
+    EXEC_OPTS,
   );
 
-  const verified = readInfoPlist(layout.stagingAppPath);
+  const verified = await readInfoPlist(layout.stagingAppPath);
   const actual = verified.ElectronAsarIntegrity?.['Resources/app.asar']?.hash;
   if (actual !== newHeaderSha256) {
     throw new Error(
@@ -117,9 +107,9 @@ export function syncPlistAsarIntegrity(layout: StagingBundleLayout, newHeaderSha
   }
 }
 
-export function resignOuterBundlePreservingEntitlements(layout: StagingBundleLayout): void {
+export async function resignOuterBundlePreservingEntitlements(layout: StagingBundleLayout): Promise<void> {
   // Read original entitlements directly from the frozen staging bundle BEFORE re-signing it
-  const originalXml = readEntitlementsXmlStrict(layout.stagingAppPath);
+  const originalXml = await readEntitlementsXmlStrict(layout.stagingAppPath);
   const tmpEntPath = path.join(os.tmpdir(), `elyx-zh-ent-${process.pid}-${Date.now()}.plist`);
   try {
     const args = ['--force', '--sign', '-'];
@@ -128,9 +118,9 @@ export function resignOuterBundlePreservingEntitlements(layout: StagingBundleLay
       args.push('--entitlements', tmpEntPath);
     }
     args.push(layout.stagingAppPath);
-    execFileSync('codesign', args, { stdio: 'pipe' });
+    await execFileAsync('codesign', args, EXEC_OPTS);
 
-    const signedXml = readEntitlementsXmlStrict(layout.stagingAppPath);
+    const signedXml = await readEntitlementsXmlStrict(layout.stagingAppPath);
     const beforeNorm = originalXml ? normalizeEntitlementsXml(originalXml) : '';
     const afterNorm = signedXml ? normalizeEntitlementsXml(signedXml) : '';
     if (beforeNorm !== afterNorm) {

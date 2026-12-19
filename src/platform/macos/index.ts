@@ -1,6 +1,7 @@
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { promisify } from 'node:util';
 import type {
   AppIdentity,
   DestinationCheckResult,
@@ -24,6 +25,8 @@ import {
   restoreMacOsSnapshotIntoStaging,
   verifyMacOsSnapshot,
 } from './snapshot.js';
+
+const execFileAsync = promisify(execFile);
 
 function lstatIfExists(targetPath: string): fs.Stats | null {
   try {
@@ -106,6 +109,26 @@ function isAncestorOrDescendant(pathA: string, pathB: string): boolean {
   return isSubpath(a, b) || isSubpath(b, a);
 }
 
+const MACOS_PATH_MAX_BYTES = 1023; // macOS PATH_MAX is 1024 including trailing NUL byte
+const MACOS_NAME_MAX_BYTES = 255; // macOS APFS NAME_MAX
+const MACOS_BUNDLE_SUBPATH_RESERVE_BYTES = 160; // covers /Contents/Resources/app.asar, _CodeSignature & Electron unpacked modules (115B+)
+const MACOS_MAX_BUNDLE_ROOT_BYTES = MACOS_PATH_MAX_BYTES - MACOS_BUNDLE_SUBPATH_RESERVE_BYTES;
+
+function validateMacOsBundlePathLength(candidatePath: string): string | null {
+  if (candidatePath.includes('\0')) {
+    return 'Destination path contains invalid NUL byte';
+  }
+  if (candidatePath.split(path.sep).some((seg) => Buffer.byteLength(seg, 'utf8') > MACOS_NAME_MAX_BYTES)) {
+    return 'Destination path or filename component exceeds macOS filesystem length limit';
+  }
+  const rootBytes = Buffer.byteLength(candidatePath, 'utf8');
+  const asarBytes = Buffer.byteLength(path.join(candidatePath, 'Contents', 'Resources', 'app.asar'), 'utf8');
+  if (rootBytes > MACOS_MAX_BUNDLE_ROOT_BYTES || asarBytes > MACOS_PATH_MAX_BYTES) {
+    return 'Destination path or filename component exceeds macOS filesystem length limit';
+  }
+  return null;
+}
+
 export class MacOsPlatformAdapter implements PlatformAdapter {
   readonly os = 'darwin' as const;
 
@@ -119,7 +142,7 @@ export class MacOsPlatformAdapter implements PlatformAdapter {
       throw new Error(`app.asar not found inside bundle: ${asarPath}`);
     }
     const plistPath = path.join(resolvedApp, 'Contents', 'Info.plist');
-    const plist = readInfoPlist(resolvedApp);
+    const plist = await readInfoPlist(resolvedApp);
     const executableName = plist.CFBundleExecutable ?? 'Elyx';
     if (!isSafeSingleFilename(executableName)) {
       throw new Error(`Invalid CFBundleExecutable in Info.plist: ${executableName}`);
@@ -131,13 +154,14 @@ export class MacOsPlatformAdapter implements PlatformAdapter {
 
     const reader = new AsarArchiveReader(asarPath);
     const plistIntegrityHash = plist.ElectronAsarIntegrity?.['Resources/app.asar']?.hash;
+    const arch = await detectBinaryArch(executablePath);
 
     return {
       bundleId: plist.CFBundleIdentifier ?? 'unknown',
       version: plist.CFBundleShortVersionString ?? 'unknown',
       build: plist.CFBundleVersion ?? 'unknown',
       os: 'darwin',
-      arch: detectBinaryArch(executablePath),
+      arch,
       appPath: resolvedApp,
       asarPath,
       executablePath,
@@ -149,13 +173,24 @@ export class MacOsPlatformAdapter implements PlatformAdapter {
     };
   }
 
+  async readBundleId(appPath: string): Promise<string | null> {
+    try {
+      const plist = await readInfoPlist(canonicalizePath(appPath));
+      return typeof plist.CFBundleIdentifier === 'string' && plist.CFBundleIdentifier.length > 0
+        ? plist.CFBundleIdentifier
+        : null;
+    } catch {
+      return null;
+    }
+  }
+
   async isAppRunning(appPath: string): Promise<boolean> {
     const bundleContentsPrefix = `${canonicalizePath(appPath)}/Contents/`;
-    const out = execFileSync('ps', ['-ax', '-o', 'command='], {
+    const { stdout } = await execFileAsync('ps', ['-ax', '-o', 'command='], {
       encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
+      maxBuffer: 16 * 1024 * 1024,
     });
-    return out
+    return stdout
       .split(/\r?\n/)
       .some((line) => line.trimStart().startsWith(bundleContentsPrefix));
   }
@@ -173,7 +208,17 @@ export class MacOsPlatformAdapter implements PlatformAdapter {
     destinationAppPath: string,
     managed: ManagedInstallRef | null,
   ): Promise<DestinationCheckResult> {
+    const rawLengthError = destinationAppPath.includes('\0')
+      ? 'Destination path contains invalid NUL byte'
+      : null;
+    if (rawLengthError) {
+      return { ok: false, existingManaged: false, reason: rawLengthError };
+    }
     const lexicalDst = path.resolve(destinationAppPath);
+    const lexicalLengthError = validateMacOsBundlePathLength(lexicalDst);
+    if (lexicalLengthError) {
+      return { ok: false, existingManaged: false, reason: lexicalLengthError };
+    }
     const danglingAncestor = findDanglingAncestorSymlink(lexicalDst);
     if (danglingAncestor) {
       return {
@@ -191,6 +236,10 @@ export class MacOsPlatformAdapter implements PlatformAdapter {
     }
 
     const canonDst = canonicalizePath(destinationAppPath);
+    const canonLengthError = validateMacOsBundlePathLength(canonDst);
+    if (canonLengthError) {
+      return { ok: false, existingManaged: false, reason: canonLengthError };
+    }
     if (isSymlinkPath(canonDst)) {
       return {
         ok: false,
@@ -331,7 +380,7 @@ export class MacOsPlatformAdapter implements PlatformAdapter {
   }
 
   async createSnapshot(identity: AppIdentity, snapshotDir: string): Promise<void> {
-    createMacOsSnapshot(identity, snapshotDir);
+    await createMacOsSnapshot(identity, snapshotDir);
   }
 
   async createStagingCopy(
@@ -343,7 +392,7 @@ export class MacOsPlatformAdapter implements PlatformAdapter {
     const stagingAppPath = path.join(stagingDir, `${txId}.app`);
     fs.rmSync(stagingAppPath, { recursive: true, force: true });
     try {
-      copyTreeApfsAware(realSrc, stagingAppPath);
+      await copyTreeApfsAware(realSrc, stagingAppPath);
       const srcAsar = path.join(realSrc, 'Contents', 'Resources', 'app.asar');
       const stgAsar = path.join(stagingAppPath, 'Contents', 'Resources', 'app.asar');
       if (fs.existsSync(srcAsar) && fs.existsSync(stgAsar)) {
@@ -370,11 +419,11 @@ export class MacOsPlatformAdapter implements PlatformAdapter {
   }
 
   async syncIntegrity(layout: StagingBundleLayout, newHeaderSha256: string): Promise<void> {
-    syncPlistAsarIntegrity(layout, newHeaderSha256);
+    await syncPlistAsarIntegrity(layout, newHeaderSha256);
   }
 
   async finalizeSignature(layout: StagingBundleLayout): Promise<void> {
-    resignOuterBundlePreservingEntitlements(layout);
+    await resignOuterBundlePreservingEntitlements(layout);
   }
 
   async movePath(fromPath: string, toPath: string): Promise<void> {

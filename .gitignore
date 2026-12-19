@@ -1,6 +1,7 @@
 # Build artifacts & dependencies
 node_modules/
 dist/
+dist-app/
 *.tsbuildinfo
 
 # Local caches, logs & private reports (NEVER commit extracted official assets)

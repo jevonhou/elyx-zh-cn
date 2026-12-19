@@ -12,7 +12,20 @@
 - **事务化快照恢复**：对原版 `app.asar`、主可执行文件、`Info.plist` 与 `_CodeSignature` 全文件建立带 SHA-256 校验的快照；`restore` 先在独立暂存副本恢复并验签，再事务交换回受管副本。
 - **跨版本增量维护**：通过 HTML 入口与 AST 模块图动态发现渲染分包（不绑定构建哈希文件名），支持 `extract` / `diff` 两遍精确比对。
 
-## 快速使用（macOS）
+## 图形界面（推荐普通用户）
+
+```bash
+npm install
+
+# 方式 A：直接启动本地极简 Web GUI（macOS，自动在浏览器打开）
+npm run gui
+
+# 方式 B：一键编译原生 macOS 26+ (Apple Silicon arm64) SwiftUI Liquid Glass 桌面助手（需本机 Node.js 24+）
+npm run build:mac-app
+open "dist-app/Elyx 汉化助手.app"
+```
+
+## 命令行快速使用（macOS）
 
 环境要求：Node.js 24+，本机已安装官方正版 `/Applications/Elyx.app`。
 

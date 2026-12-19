@@ -64,6 +64,17 @@ export class LocalizationApplication {
     this.repoRoot = options.repoRoot ?? resolveRepoRoot();
   }
 
+  private yieldEventLoop(): Promise<void> {
+    return new Promise((resolve) => setImmediate(resolve));
+  }
+
+  private async assertManagedBundleIntegrity(targetPath: string, actionLabel: string): Promise<void> {
+    const sig = await this.platform.verifyPatchedBundle(targetPath);
+    if (!sig.ok) {
+      throw new Error(`受管副本完整性或签名校验未通过，拒绝${actionLabel}：${sig.detail}`);
+    }
+  }
+
   private async verifyIdentityAndPlan(
     identity: AppIdentity,
     locale: string,
@@ -89,6 +100,7 @@ export class LocalizationApplication {
       return { ok: false, identity, errors, warnings };
     }
 
+    await this.yieldEventLoop();
     const report = extractFromIdentity(identity, this.repoRoot);
     const planResult = buildPatchPlanResult(report.candidates, profile, catalog, {
       strictExpectedMatches: true,
@@ -99,6 +111,7 @@ export class LocalizationApplication {
       return { ok: false, identity, errors, warnings };
     }
 
+    await this.yieldEventLoop();
     try {
       const reader = new AsarArchiveReader(identity.asarPath);
       buildVerifiedOverrides(reader, planResult.plan);
@@ -178,6 +191,29 @@ export class LocalizationApplication {
     return this.verifyIdentityAndPlan(identity, locale, profileId, true);
   }
 
+  async checkAppRunning(appPath: string): Promise<boolean> {
+    return this.platform.isAppRunning(appPath);
+  }
+
+  currentManagedTransactionId(): string | null {
+    return this.txManager.loadManagedState()?.lastTransactionId ?? null;
+  }
+
+  async probeAppBundleIdentity(appPath: string): Promise<{
+    readonly kind: 'elyx' | 'other' | 'unknown';
+    readonly bundleId?: string;
+  }> {
+    const bundleId = this.platform.readBundleId ? await this.platform.readBundleId(appPath) : null;
+    if (!bundleId) return { kind: 'unknown' };
+    return bundleId === 'design.elyx.app'
+      ? { kind: 'elyx', bundleId }
+      : { kind: 'other', bundleId };
+  }
+
+  listIncompleteTransactions(): readonly string[] {
+    return this.txManager.listIncompleteTransactionIds();
+  }
+
   async apply(options: {
     readonly appPath: string;
     readonly destinationAppPath: string;
@@ -185,7 +221,9 @@ export class LocalizationApplication {
     readonly profileId: string;
     readonly mode?: 'copy';
     readonly dryRun?: boolean;
+    readonly onProgress?: (step: number, total: number, label: string, detail?: string) => void;
   }): Promise<ApplyOutcome> {
+    const emit = options.onProgress;
     const mode = options.mode ?? 'copy';
     if (mode !== 'copy') {
       throw new Error(`Unsupported apply mode "${String(mode)}"; MVP only supports "copy"`);
@@ -258,6 +296,9 @@ export class LocalizationApplication {
           `Managed copy is currently running; quit it before updating: ${dstCheck.canonicalDestination}`,
         );
       }
+      if (dstCheck.existingManaged) {
+        await this.assertManagedBundleIntegrity(dstCheck.canonicalDestination, '覆盖更新');
+      }
 
       // Create durable transaction record BEFORE creating staging so partial copies are always tracked
       let tx = this.txManager.createTransaction({
@@ -271,6 +312,7 @@ export class LocalizationApplication {
       });
       txId = tx.id;
 
+      emit?.(1, 5, '准备独立工作副本', dstCheck.canonicalDestination);
       const layout = await this.platform.createStagingCopy(
         options.appPath,
         this.txManager.stagingDir,
@@ -288,6 +330,7 @@ export class LocalizationApplication {
         sourceAsarSha256: frozenIdentity.asarSha256,
       });
 
+      emit?.(2, 5, '校验官方签名与规则匹配', `Elyx ${frozenIdentity.version}`);
       const verified = await this.verifyIdentityAndPlan(
         frozenIdentity,
         options.locale,
@@ -298,16 +341,20 @@ export class LocalizationApplication {
         throw new Error(`Frozen staging copy verification failed:\n- ${verified.errors.join('\n- ')}`);
       }
 
+      emit?.(3, 5, '备份原版快照并执行离线 AST 汉化', `${verified.plan.totalEdits} 处界面文案`);
       await this.platform.createSnapshot(frozenIdentity, snapshotDir);
       tx = this.txManager.updatePhase(tx, 'SNAPSHOT_VERIFIED');
 
+      await this.yieldEventLoop();
       const reader = new AsarArchiveReader(layout.asarPath);
       const overrides = buildVerifiedOverrides(reader, verified.plan);
       tx = this.txManager.updatePhase(tx, 'PATCHED');
 
+      await this.yieldEventLoop();
       const rebuilt = rebuildAsarArchive(layout.asarPath, layout.asarPath, overrides);
       tx = this.txManager.updatePhase(tx, 'ARCHIVE_VERIFIED');
 
+      emit?.(4, 5, '更新完整性校验并重签副本', '保留内置原生组件原签');
       await this.platform.syncIntegrity(layout, rebuilt.newHeaderSha256);
       tx = this.txManager.updatePhase(tx, 'INTEGRITY_UPDATED');
 
@@ -319,6 +366,8 @@ export class LocalizationApplication {
         throw new Error(`Staged bundle signature verification failed: ${sigCheck.detail}`);
       }
       tx = this.txManager.updatePhase(tx, 'VERIFIED');
+
+      emit?.(5, 5, '原子切换至目标副本', dstCheck.canonicalDestination);
 
       const nextManaged: ManagedInstallState = {
         schemaVersion: 1,
@@ -345,6 +394,9 @@ export class LocalizationApplication {
         expectedFinalAsarSha256: rebuilt.newAsarSha256,
         nextManagedState: nextManaged,
         preSwapCheck: async () => {
+          if (dstCheck.existingManaged) {
+            await this.assertManagedBundleIntegrity(dstCheck.canonicalDestination!, '覆盖更新');
+          }
           const finalCheck = await this.platform.validateDestinationPath(
             options.appPath,
             dstCheck.canonicalDestination!,
@@ -355,6 +407,11 @@ export class LocalizationApplication {
           }
           if (finalCheck.existingManaged !== dstCheck.existingManaged) {
             throw new Error('Destination existence state changed between preflight and commit');
+          }
+          if (await this.platform.isAppRunning(dstCheck.canonicalDestination!)) {
+            throw new Error(
+              `Destination app started running before final swap; quit it and retry: ${dstCheck.canonicalDestination}`,
+            );
           }
         },
       });
@@ -380,7 +437,11 @@ export class LocalizationApplication {
     }
   }
 
-  async restore(targetAppPath?: string): Promise<{
+  async restore(
+    targetAppPath?: string,
+    onProgress?: (step: number, total: number, label: string, detail?: string) => void,
+    expectedTransactionId?: string,
+  ): Promise<{
     readonly restoredPath: string;
     readonly signatureVerified: boolean;
   }> {
@@ -388,6 +449,7 @@ export class LocalizationApplication {
     let txId: string | undefined;
 
     try {
+      onProgress?.(1, 3, '校验受管副本与原版快照');
       const incomplete = this.txManager.listIncompleteTransactionIds();
       if (incomplete.length > 0) {
         throw new Error(
@@ -399,6 +461,11 @@ export class LocalizationApplication {
       if (!managed) {
         throw new Error('No managed localization state found to restore');
       }
+      if (expectedTransactionId && managed.lastTransactionId !== expectedTransactionId) {
+        throw new Error(
+          `受管副本状态已变更（预期事务 ${expectedTransactionId}，当前 ${managed.lastTransactionId}），请刷新后重新确认恢复。`,
+        );
+      }
 
       const check = await this.platform.validateRestoreTarget(targetAppPath, managed);
       if (!check.ok || !check.canonicalDestination) {
@@ -409,6 +476,7 @@ export class LocalizationApplication {
           `Managed copy is currently running; quit it before restoring: ${check.canonicalDestination}`,
         );
       }
+      await this.assertManagedBundleIntegrity(check.canonicalDestination, '还原');
 
       let tx = this.txManager.createTransaction({
         kind: 'restore',
@@ -422,6 +490,7 @@ export class LocalizationApplication {
       txId = tx.id;
       tx = this.txManager.updatePhase(tx, 'PREFLIGHT_PASSED');
 
+      onProgress?.(2, 3, '回填原版快照并校验 Apple 官方签名');
       const layout = await this.platform.restoreSnapshotIntoStaging(
         check.canonicalDestination,
         managed.snapshotDir,
@@ -436,6 +505,8 @@ export class LocalizationApplication {
       }
       tx = this.txManager.updatePhase(tx, 'VERIFIED');
 
+      onProgress?.(3, 3, '事务切换回原版应用', check.canonicalDestination);
+
       await this.txManager.commitBundleSwap({
         tx,
         platform: this.platform,
@@ -445,12 +516,19 @@ export class LocalizationApplication {
         expectedFinalAsarSha256: managed.sourceAsarSha256,
         nextManagedState: null,
         preSwapCheck: async () => {
+          const canonicalRestorePath = check.canonicalDestination!;
+          await this.assertManagedBundleIntegrity(canonicalRestorePath, '还原');
           const finalCheck = await this.platform.validateRestoreTarget(
-            check.canonicalDestination,
+            canonicalRestorePath,
             managed,
           );
           if (!finalCheck.ok) {
             throw new Error(finalCheck.reason ?? 'Restore target changed before swap');
+          }
+          if (await this.platform.isAppRunning(canonicalRestorePath)) {
+            throw new Error(
+              `Managed copy started running before final restore swap; quit it and retry: ${canonicalRestorePath}`,
+            );
           }
         },
       });
@@ -465,6 +543,11 @@ export class LocalizationApplication {
     } finally {
       releaseLock();
     }
+  }
+
+  async validateDestinationPath(sourceAppPath: string, destinationAppPath: string) {
+    const managed = this.txManager.loadManagedState();
+    return this.platform.validateDestinationPath(sourceAppPath, destinationAppPath, managed);
   }
 
   async status(): Promise<LiveStatusReport> {
@@ -489,19 +572,28 @@ export class LocalizationApplication {
 
     try {
       const live = await this.platform.inspect(managed.destinationAppPath);
-      if (live.asarSha256 === managed.patchedAsarSha256) {
+      if (live.asarSha256 !== managed.patchedAsarSha256) {
         return {
           dataRoot: this.txManager.rootDir,
           managed,
-          liveState: 'ok',
-          detail: '汉化副本完整且与记录一致',
+          liveState: 'modified',
+          detail: `受管副本 ASAR 已变化（当前 ${live.asarSha256.slice(0, 12)}，记录 ${managed.patchedAsarSha256.slice(0, 12)}）`,
+        };
+      }
+      const sig = await this.platform.verifyPatchedBundle(managed.destinationAppPath);
+      if (!sig.ok) {
+        return {
+          dataRoot: this.txManager.rootDir,
+          managed,
+          liveState: 'modified',
+          detail: `受管副本完整性或签名校验未通过: ${sig.detail}`,
         };
       }
       return {
         dataRoot: this.txManager.rootDir,
         managed,
-        liveState: 'modified',
-        detail: `受管副本 ASAR 已变化（当前 ${live.asarSha256.slice(0, 12)}，记录 ${managed.patchedAsarSha256.slice(0, 12)}）`,
+        liveState: 'ok',
+        detail: '汉化副本完整且与记录一致',
       };
     } catch (err) {
       return {

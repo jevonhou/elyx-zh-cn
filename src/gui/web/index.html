@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="elyx-zh-token" content="__ELYX_ZH_TOKEN__" />
+    <title>Elyx 汉化助手</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header id="titlebar">
+      <span class="bar-title" aria-hidden="true">Elyx 汉化助手</span>
+      <button id="refreshBtn" aria-label="刷新状态" title="刷新状态">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+          <path d="M16.7 9a6.7 6.7 0 1 0-1.4 5.2M16.7 4.4V9h-4.6" />
+        </svg>
+      </button>
+    </header>
+    <main>
+      <section id="overview" aria-labelledby="headline">
+        <div id="sourceNotice" hidden>
+          <span>官方英文原版正在运行</span>
+          <button id="quitSourceBtn">退出原版</button>
+        </div>
+        <div class="hero">
+          <img class="mark" src="/icon.png" width="64" height="64" alt="Elyx 汉化助手图标" />
+          <h1 id="headline" aria-live="polite">正在检测 Elyx 状态</h1>
+          <p id="subtitle">简体中文</p>
+        </div>
+        <dl class="status">
+          <div><dt>官方原版</dt><dd id="sourceStatus">检测中</dd></div>
+          <div><dt>中文副本</dt><dd id="managedStatus">检测中</dd></div>
+        </dl>
+        <div class="actions">
+          <div id="primarySlot" aria-live="polite">
+            <button id="primaryBtn" disabled>正在检测…</button>
+            <div id="progress" hidden>
+              <span id="phase"></span>
+              <div id="track" role="progressbar" aria-labelledby="phase" aria-valuemin="0" aria-valuemax="100">
+                <div id="fill"></div>
+              </div>
+            </div>
+          </div>
+          <div id="secondaryRow" hidden>
+            <button id="secondaryBtn"></button>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <div id="more">
+              <button id="moreBtn" aria-expanded="false" aria-controls="options">更多</button>
+              <div id="options" role="group" aria-label="更多操作" hidden>
+                <button id="revealBtn">在 Finder 中显示</button>
+                <button id="restoreBtn">恢复原版</button>
+              </div>
+            </div>
+          </div>
+          <div id="restoreConfirm" role="group" aria-labelledby="question" hidden>
+            <p id="question">将中文副本恢复为英文版？官方原版不受影响。</p>
+            <div class="confirm-actions">
+              <button id="cancelRestoreBtn">取消</button>
+              <button id="confirmRestoreBtn">确认恢复原版</button>
+            </div>
+          </div>
+          <p id="feedback" role="status"></p>
+        </div>
+      </section>
+
+      <section class="advanced" id="advancedSection">
+        <button id="advancedBtn" class="disclosure" aria-expanded="false" aria-controls="drawer">
+          <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M2 6h3m4 0h9M2 14h9m4 0h3" />
+            <circle cx="7" cy="6" r="2" /><circle cx="13" cy="14" r="2" />
+          </svg>
+          <span>高级设置</span>
+          <svg class="chevron" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m6 4 4 4-4 4" />
+          </svg>
+        </button>
+        <div id="drawer" inert>
+          <div class="clip">
+            <dl class="preferences">
+              <div class="path-row">
+                <dt>原版位置</dt>
+                <dd class="path-cell">
+                  <button class="path" id="sourcePath" aria-label="查看原版完整路径" aria-expanded="false">默认位置</button>
+                </dd>
+                <dd class="btn-cell">
+                  <button class="pill-btn" id="browseSourceBtn">编辑</button>
+                </dd>
+              </div>
+              <div class="path-row">
+                <dt>副本位置</dt>
+                <dd class="path-cell">
+                  <button class="path" id="destPath" aria-label="查看副本完整路径" aria-expanded="false">默认位置</button>
+                </dd>
+                <dd class="btn-cell">
+                  <button class="pill-btn" id="browseDestBtn">编辑</button>
+                </dd>
+              </div>
+              <div><dt>原版信息</dt><dd id="sourceMeta">待检测</dd></div>
+              <div><dt>副本更新</dt><dd id="managedMeta">待检测</dd></div>
+              <div><dt>内置词典</dt><dd id="catalogSummary">待检测</dd></div>
+            </dl>
+
+            <form id="pathEditor" hidden>
+              <label for="pathInput" id="pathLabel"></label>
+              <input id="pathInput" type="text" spellcheck="false" autocomplete="off" placeholder="留空使用默认位置" />
+              <div class="editor-actions">
+                <button type="button" id="cancelEditBtn">取消</button>
+                <button type="submit" id="saveBtn">完成</button>
+              </div>
+            </form>
+
+            <div class="tools-card">
+              <button class="tool-row" id="verifyBtn">
+                <span>检查汉化兼容性</span>
+                <svg class="row-icon" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="m6 4 4 4-4 4" />
+                </svg>
+              </button>
+              <button class="tool-row" id="checkBtn">
+                <span>检查未完成的操作</span>
+                <svg class="row-icon" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="m6 4 4 4-4 4" />
+                </svg>
+              </button>
+              <div class="log-block">
+                <div class="log-head">
+                  <button class="tool-row log-toggle" id="logBtn" aria-expanded="false" aria-controls="logs">
+                    <span>运行日志</span>
+                    <svg class="chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="m6 4 4 4-4 4" />
+                    </svg>
+                  </button>
+                  <button id="clearLogBtn" hidden>清空</button>
+                </div>
+                <div id="logs" hidden>
+                  <p id="emptyLog">暂无运行记录</p>
+                  <ol id="logList" aria-label="运行记录"></ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

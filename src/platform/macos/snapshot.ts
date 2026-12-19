@@ -1,8 +1,11 @@
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { promisify } from 'node:util';
 import type { AppIdentity, StagingBundleLayout } from '../../core/contracts/index.js';
 import { hashFileSha256 } from '../../archive/asar.js';
+
+const execFileAsync = promisify(execFile);
 
 export interface SnapshotManifest {
   readonly schemaVersion: 1;
@@ -30,7 +33,7 @@ function isSafeSingleFilename(name: unknown): name is string {
   );
 }
 
-export function copyTreeApfsAware(src: string, dst: string): void {
+export async function copyTreeApfsAware(src: string, dst: string): Promise<void> {
   // Always dereference the root source path so a symlinked .app is copied as a real independent bundle
   const realSrc = fs.realpathSync(src);
   if (fs.lstatSync(realSrc).isSymbolicLink()) {
@@ -38,10 +41,10 @@ export function copyTreeApfsAware(src: string, dst: string): void {
   }
   fs.mkdirSync(path.dirname(dst), { recursive: true });
   try {
-    execFileSync('cp', ['-c', '-R', realSrc, dst], { stdio: 'pipe' });
+    await execFileAsync('cp', ['-c', '-R', realSrc, dst], { maxBuffer: 16 * 1024 * 1024 });
   } catch {
     fs.rmSync(dst, { recursive: true, force: true });
-    execFileSync('cp', ['-R', realSrc, dst], { stdio: 'pipe' });
+    await execFileAsync('cp', ['-R', realSrc, dst], { maxBuffer: 16 * 1024 * 1024 });
   }
   if (fs.lstatSync(dst).isSymbolicLink()) {
     fs.rmSync(dst, { recursive: true, force: true });
@@ -149,7 +152,7 @@ export function verifyMacOsSnapshot(snapshotDir: string): { readonly ok: boolean
   return { ok: true, detail: 'Snapshot verified' };
 }
 
-export function createMacOsSnapshot(identity: AppIdentity, snapshotDir: string): void {
+export async function createMacOsSnapshot(identity: AppIdentity, snapshotDir: string): Promise<void> {
   const manifestPath = path.join(snapshotDir, 'manifest.json');
   if (fs.existsSync(manifestPath)) {
     const check = verifyMacOsSnapshot(snapshotDir);
@@ -189,11 +192,11 @@ export function createMacOsSnapshot(identity: AppIdentity, snapshotDir: string):
     const dstPlist = path.join(tmpSnapDir, 'Info.plist');
     const dstSig = path.join(tmpSnapDir, '_CodeSignature');
 
-    copyTreeApfsAware(identity.asarPath, dstAsar);
+    await copyTreeApfsAware(identity.asarPath, dstAsar);
     fs.copyFileSync(identity.executablePath, dstExec);
     fs.chmodSync(dstExec, fs.statSync(identity.executablePath).mode);
     fs.copyFileSync(plistSrc, dstPlist);
-    copyTreeApfsAware(sigSrc, dstSig);
+    await copyTreeApfsAware(sigSrc, dstSig);
 
     const copiedAsarHash = hashFileSha256(dstAsar);
     const copiedExecHash = hashFileSha256(dstExec);
@@ -291,12 +294,12 @@ function assertContainedNonSymlinkPath(
   }
 }
 
-export function restoreMacOsSnapshotIntoStaging(
+export async function restoreMacOsSnapshotIntoStaging(
   targetAppPath: string,
   snapshotDir: string,
   stagingDir: string,
   txId: string,
-): StagingBundleLayout {
+): Promise<StagingBundleLayout> {
   const snapCheck = verifyMacOsSnapshot(snapshotDir);
   if (!snapCheck.ok) {
     throw new Error(`Snapshot integrity verification failed: ${snapCheck.detail}`);
@@ -304,7 +307,7 @@ export function restoreMacOsSnapshotIntoStaging(
   const stagingAppPath = path.join(stagingDir, `${txId}.app`);
   fs.rmSync(stagingAppPath, { recursive: true, force: true });
   try {
-    copyTreeApfsAware(targetAppPath, stagingAppPath);
+    await copyTreeApfsAware(targetAppPath, stagingAppPath);
 
     const manifest = JSON.parse(
       fs.readFileSync(path.join(snapshotDir, 'manifest.json'), 'utf8'),
@@ -341,7 +344,7 @@ export function restoreMacOsSnapshotIntoStaging(
     fs.copyFileSync(snapPlist, dstPlist, fs.constants.COPYFILE_EXCL);
 
     fs.rmSync(dstSig, { recursive: true, force: true });
-    copyTreeApfsAware(snapSig, dstSig);
+    await copyTreeApfsAware(snapSig, dstSig);
 
     return { stagingAppPath, asarPath: path.join(stagingAppPath, 'Contents', 'Resources', 'app.asar') };
   } catch (err) {
