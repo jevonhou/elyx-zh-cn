@@ -7,7 +7,7 @@
   <img src="docs/images/helper-settings-light.png" alt="Elyx 汉化助手设置页" width="360" />
 </p>
 
-> **合规与免责声明**：本项目为独立社区开源工具（MIT 协议），与 Elyx B.V. 无关联。仓库**仅包含自主编写的本地化引擎、术语表、原创桌面助手与纯中文语义词典**，不分发任何 Elyx 官方安装包、`app.asar`、商业字体、官方图标或官方源码片段；绝不触碰授权校验、Pro 计划限制或任何安全保护机制。
+> **合规与免责声明**：本项目为独立社区开源工具（GPL-3.0 开源协议），与 Elyx B.V. 无关联。仓库**仅包含自主编写的本地化引擎、术语表、原创桌面助手与纯中文语义词典**，不分发任何 Elyx 官方安装包、`app.asar`、商业字体、官方图标或官方源码片段；绝不触碰授权校验、Pro 计划限制或任何安全保护机制。
 
 ---
 
@@ -123,4 +123,4 @@ npm test
 - 产品规格与验收边界：[PRODUCT.md](PRODUCT.md)
 - 架构与数据隔离说明：[ARCHITECTURE.md](ARCHITECTURE.md)
 - macOS 26+ Liquid Glass 设计契约：[DESIGN.md](DESIGN.md)
-- 许可证：[MIT License](LICENSE)
+- 许可证：[GNU GPL v3.0](LICENSE)

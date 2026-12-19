@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Unofficial offline AST-based Simplified Chinese localization engine and dictionary for Elyx",
   "type": "module",
-  "license": "MIT",
+  "license": "GPL-3.0-only",
   "engines": {
     "node": ">=24.0.0"
   },
