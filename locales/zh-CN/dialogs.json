@@ -3,32 +3,74 @@
   "locale": "zh-CN",
   "domain": "dialogs",
   "messages": {
-    "dialogs.initFolder": {
-      "text": "将此文件夹初始化为 Elyx 项目？",
+    "dialogs.aJetWillWrite": {
+      "text": "将由 Jet 把这些更改写入组件代码。如果放弃，你的更改将会丢失。",
       "status": "approved"
     },
-    "dialogs.openNestedInstead": {
-      "text": "改为打开“{0}”？",
-      "status": "approved",
+    "dialogs.addAndRestart": {
+      "text": "添加并重启",
+      "status": "approved"
+    },
+    "dialogs.addArgToApplications": {
+      "text": "将 {0} 添加到应用程序？",
       "slots": [
         0
-      ]
+      ],
+      "status": "approved"
     },
-    "dialogs.initFolderDetail": {
-      "text": "{0} 中不包含 elyx.json 文件。Elyx 可在不覆盖现有内容的前提下添加标准项目文件。",
-      "status": "approved",
+    "dialogs.applyWithJet": {
+      "text": "通过 Jet 应用",
+      "status": "approved"
+    },
+    "dialogs.argBuildExpired": {
+      "text": "{0} 构建版本已过期",
       "slots": [
         0
-      ]
+      ],
+      "status": "approved"
     },
-    "dialogs.openNestedDetail": {
-      "text": "{0} 中不包含 elyx.json，但 {1} 中存在。你可以直接打开该项目，或将 {2} 初始化为新的 Elyx 项目。",
-      "status": "approved",
+    "dialogs.argCanTRun": {
+      "text": "{0} 无法在只读卷中运行",
+      "slots": [
+        0
+      ],
+      "status": "approved"
+    },
+    "dialogs.argCanTRun_a68f4d": {
+      "text": "{0} 无法从当前位置运行",
+      "slots": [
+        0
+      ],
+      "status": "approved"
+    },
+    "dialogs.argCouldNotMove": {
+      "text": "无法将 {0} 移至“应用程序”",
+      "slots": [
+        0
+      ],
+      "status": "approved"
+    },
+    "dialogs.argHasExpired": {
+      "text": "{0} 已过期。",
+      "slots": [
+        0
+      ],
+      "status": "approved"
+    },
+    "dialogs.argIsOnA": {
+      "text": "{0} 位于只读磁盘上（例如已锁定的外置磁盘或网络驱动器）。{1}",
       "slots": [
         0,
-        1,
-        2
-      ]
+        1
+      ],
+      "status": "approved"
+    },
+    "dialogs.argIsRunningFrom": {
+      "text": "{0} 当前未在“应用程序”文件夹中运行（例如位于“下载”文件夹或磁盘映像中），因此无法自动更新。请将其移至“应用程序”文件夹以继续。",
+      "slots": [
+        0
+      ],
+      "status": "approved"
     },
     "dialogs.btnInitialize": {
       "text": "初始化",
@@ -36,6 +78,166 @@
     },
     "dialogs.btnSkip": {
       "text": "跳过",
+      "status": "approved"
+    },
+    "dialogs.chooseLocationInside": {
+      "text": "请选择项目内的位置",
+      "status": "approved"
+    },
+    "dialogs.code": {
+      "text": "验证码",
+      "status": "approved"
+    },
+    "dialogs.codePreviewCancel": {
+      "text": "取消",
+      "status": "approved"
+    },
+    "dialogs.copyALinkSuch": {
+      "text": "请复制类似 design.elyx.app://open 的链接后重试。",
+      "status": "approved"
+    },
+    "dialogs.copyError": {
+      "text": "复制错误",
+      "status": "approved"
+    },
+    "dialogs.couldNotAddArg": {
+      "text": "无法将 {0} 添加到应用程序",
+      "slots": [
+        0
+      ],
+      "status": "approved"
+    },
+    "dialogs.couldNotRemoveWorktree": {
+      "text": "无法移除 Worktree",
+      "status": "approved"
+    },
+    "dialogs.couldnTStartAccepting": {
+      "text": "无法开始接收 Jets。",
+      "status": "approved"
+    },
+    "dialogs.deleteArg": {
+      "text": "删除“{0}”？",
+      "slots": [
+        0
+      ],
+      "status": "approved"
+    },
+    "dialogs.deleteBranch": {
+      "text": "删除分支",
+      "status": "approved"
+    },
+    "dialogs.deleteCollection": {
+      "text": "删除收藏集",
+      "status": "approved"
+    },
+    "dialogs.deleteSchedule": {
+      "text": "删除定时任务",
+      "status": "approved"
+    },
+    "dialogs.deleteWorkflow": {
+      "text": "删除工作流",
+      "status": "approved"
+    },
+    "dialogs.deviceIdArg": {
+      "text": "设备 ID：{0}",
+      "slots": [
+        0
+      ],
+      "status": "approved"
+    },
+    "dialogs.discardAllChanges": {
+      "text": "确定要放弃所有更改吗？",
+      "status": "approved"
+    },
+    "dialogs.dismissArg": {
+      "text": "舍弃 {0}？",
+      "slots": [
+        0
+      ],
+      "status": "approved"
+    },
+    "dialogs.dismissResult": {
+      "text": "舍弃结果",
+      "status": "approved"
+    },
+    "dialogs.doYouWantTo": {
+      "text": "是否将你对“{0}”所做的更改应用到其代码中？",
+      "slots": [
+        0
+      ],
+      "status": "approved"
+    },
+    "dialogs.doYouWantTo_d2e0c6": {
+      "text": "是否保存你对“{0}”所做的更改？",
+      "slots": [
+        0
+      ],
+      "status": "approved"
+    },
+    "dialogs.donTAskAgain": {
+      "text": "不再询问",
+      "status": "approved"
+    },
+    "dialogs.donTSave": {
+      "text": "不保存",
+      "status": "approved"
+    },
+    "dialogs.elyxAddsArgTo": {
+      "text": "Elyx 会将“{0}”添加到 {1} 中的 workflows.hidden。如需重新显示该工作流，请从中移除。",
+      "slots": [
+        0,
+        1
+      ],
+      "status": "approved"
+    },
+    "dialogs.elyxArgIsUp": {
+      "text": "Elyx {0} 已是最新版本。",
+      "slots": [
+        0
+      ],
+      "status": "approved"
+    },
+    "dialogs.elyxCanSampleColors": {
+      "text": "Elyx 目前仅可在应用内取色。如需在屏幕任意位置取色，请在“系统设置”中允许“屏幕录制”，然后退出并重新打开 Elyx。",
+      "status": "approved"
+    },
+    "dialogs.errorReported": {
+      "text": "错误已报告",
+      "status": "approved"
+    },
+    "dialogs.fileChangedExternally": {
+      "text": "文件已被外部修改",
+      "status": "approved"
+    },
+    "dialogs.fileExistsCancel": {
+      "text": "取消",
+      "status": "approved"
+    },
+    "dialogs.fileExistsDetail": {
+      "text": "请选择替换现有文件，或同时保留两个文件。",
+      "status": "approved"
+    },
+    "dialogs.fileExistsMsg": {
+      "text": "此文件夹中已存在“{0}”。",
+      "status": "approved",
+      "slots": [
+        0
+      ]
+    },
+    "dialogs.fileExistsTitle": {
+      "text": "已存在同名文件",
+      "status": "approved"
+    },
+    "dialogs.gitAbortMergeBtn": {
+      "text": "中止合并",
+      "status": "approved"
+    },
+    "dialogs.gitAbortMergeMsg": {
+      "text": "确定要中止合并吗？",
+      "status": "approved"
+    },
+    "dialogs.gitAbortMergeTitle": {
+      "text": "中止合并",
       "status": "approved"
     },
     "dialogs.gitCancel": {
@@ -46,14 +248,6 @@
       "text": "放弃更改",
       "status": "approved"
     },
-    "dialogs.gitDiscardTitle": {
-      "text": "放弃所选文件的更改",
-      "status": "approved"
-    },
-    "dialogs.gitDiscardMsg": {
-      "text": "确定要放弃所选文件的更改吗？",
-      "status": "approved"
-    },
     "dialogs.gitDiscardDetail": {
       "text": "这将放弃已选中的 {0} 个 {1} 中的更改，此操作无法撤销。",
       "status": "approved",
@@ -62,38 +256,237 @@
         1
       ]
     },
-    "dialogs.gitAbortMergeBtn": {
-      "text": "中止合并",
+    "dialogs.gitDiscardMsg": {
+      "text": "确定要放弃所选文件的更改吗？",
       "status": "approved"
     },
-    "dialogs.gitAbortMergeTitle": {
-      "text": "中止合并",
+    "dialogs.gitDiscardTitle": {
+      "text": "放弃所选文件的更改",
       "status": "approved"
     },
-    "dialogs.gitAbortMergeMsg": {
-      "text": "确定要中止合并吗？",
+    "dialogs.hide": {
+      "text": "隐藏",
       "status": "approved"
     },
-    "dialogs.updateAvailable": {
-      "text": "发现新版本可用。",
+    "dialogs.hideArg": {
+      "text": "隐藏“{0}”？",
+      "slots": [
+        0
+      ],
       "status": "approved"
     },
-    "dialogs.fileExistsTitle": {
-      "text": "已存在同名文件",
+    "dialogs.hideDetails": {
+      "text": "隐藏详情",
       "status": "approved"
     },
-    "dialogs.fileExistsMsg": {
-      "text": "此文件夹中已存在“{0}”。",
+    "dialogs.hideWorkflow": {
+      "text": "隐藏工作流",
+      "status": "approved"
+    },
+    "dialogs.initFolder": {
+      "text": "将此文件夹初始化为 Elyx 项目？",
+      "status": "approved"
+    },
+    "dialogs.initFolderDetail": {
+      "text": "{0} 中不包含 elyx.json 文件。Elyx 可在不覆盖现有内容的前提下添加标准项目文件。",
       "status": "approved",
       "slots": [
         0
       ]
     },
-    "dialogs.fileExistsDetail": {
-      "text": "请选择替换现有文件，或同时保留两个文件。",
+    "dialogs.itSRemovedFrom": {
+      "text": "提交并推送后，它将从所有人的共享收藏集中移除。",
       "status": "approved"
     },
-    "dialogs.fileExistsCancel": {
+    "dialogs.keep": {
+      "text": "保留",
+      "status": "approved"
+    },
+    "dialogs.keepBoth": {
+      "text": "保留两者",
+      "status": "approved"
+    },
+    "dialogs.moveToApplications": {
+      "text": "移至“应用程序”",
+      "status": "approved"
+    },
+    "dialogs.notNow": {
+      "text": "暂不",
+      "status": "approved"
+    },
+    "dialogs.openArg": {
+      "text": "打开“{0}”",
+      "slots": [
+        0
+      ],
+      "status": "approved"
+    },
+    "dialogs.openNestedDetail": {
+      "text": "{0} 中不包含 elyx.json，但 {1} 中存在。你可以直接打开该项目，或将 {2} 初始化为新的 Elyx 项目。",
+      "status": "approved",
+      "slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    "dialogs.openNestedInstead": {
+      "text": "改为打开“{0}”？",
+      "status": "approved",
+      "slots": [
+        0
+      ]
+    },
+    "dialogs.openSystemSettings": {
+      "text": "打开系统设置",
+      "status": "approved"
+    },
+    "dialogs.quit": {
+      "text": "退出",
+      "status": "approved"
+    },
+    "dialogs.quitApp": {
+      "text": "退出 {0}",
+      "status": "approved",
+      "slots": [
+        0
+      ]
+    },
+    "dialogs.removeArgFromApplications": {
+      "text": "从应用程序中移除 {0}？",
+      "slots": [
+        0
+      ],
+      "status": "approved"
+    },
+    "dialogs.replaceTheArgIn": {
+      "text": "替换“应用程序”中的 {0}？",
+      "slots": [
+        0
+      ],
+      "status": "approved"
+    },
+    "dialogs.report": {
+      "text": "提交报告",
+      "status": "approved"
+    },
+    "dialogs.reportFailed": {
+      "text": "报告失败",
+      "status": "approved"
+    },
+    "dialogs.reportsIncludeErrorDetails": {
+      "text": "报告包含错误详情，并可能附带文件夹路径等系统信息。",
+      "status": "approved"
+    },
+    "dialogs.restartToUpdate": {
+      "text": "重启并更新",
+      "status": "approved"
+    },
+    "dialogs.restore": {
+      "text": "恢复",
+      "status": "approved"
+    },
+    "dialogs.restoreArgToArg": {
+      "text": "将“{0}”恢复到 {1}？",
+      "slots": [
+        0,
+        1
+      ],
+      "status": "approved"
+    },
+    "dialogs.restoreFile": {
+      "text": "恢复文件",
+      "status": "approved"
+    },
+    "dialogs.revealLogs": {
+      "text": "显示日志",
+      "status": "approved"
+    },
+    "dialogs.screenRecordingPermissionRequired": {
+      "text": "需要屏幕录制权限",
+      "status": "approved"
+    },
+    "dialogs.showDetails": {
+      "text": "显示详情",
+      "status": "approved"
+    },
+    "dialogs.theCopyThereWill": {
+      "text": "原有副本将被移到废纸篓。",
+      "status": "approved"
+    },
+    "dialogs.theDownloadWillStart": {
+      "text": "将在后台开始下载。准备就绪后，Elyx 会通知你安装。",
+      "status": "approved"
+    },
+    "dialogs.theFileCouldnT": {
+      "text": "无法保存该文件",
+      "status": "approved"
+    },
+    "dialogs.theProjectFolderNo": {
+      "text": "该项目文件夹已不存在：\n\n{0}\n\n它可能已被移动、重命名或删除。",
+      "slots": [
+        0
+      ],
+      "status": "approved"
+    },
+    "dialogs.thereSNoElyx": {
+      "text": "剪贴板中没有 Elyx 链接",
+      "status": "approved"
+    },
+    "dialogs.thisDeletesArg": {
+      "text": "这将删除 {0}。",
+      "slots": [
+        0
+      ],
+      "status": "approved"
+    },
+    "dialogs.thisDeletesArgIt": {
+      "text": "这将删除 {0}。在你提交并推送此删除操作前，它仍会继续运行。",
+      "slots": [
+        0
+      ],
+      "status": "approved"
+    },
+    "dialogs.thisDeletesTheBranch": {
+      "text": "这将删除远程仓库 origin 上的分支“{0}”。除非你已合并其更改，否则这些更改将丢失。",
+      "slots": [
+        0
+      ],
+      "status": "approved"
+    },
+    "dialogs.thisFileMustStay": {
+      "text": "此文件必须位于当前项目根目录内。",
+      "status": "approved"
+    },
+    "dialogs.thisFileWasModified": {
+      "text": "此文件已在 Elyx 外部被修改。你想如何处理你的本地更改？",
+      "status": "approved"
+    },
+    "dialogs.thisReplacesArgWith": {
+      "text": "这会将“{0}”替换为提交 {1} 中的版本。你对该文件尚未提交的更改将会丢失。",
+      "slots": [
+        0,
+        1
+      ],
+      "status": "approved"
+    },
+    "dialogs.thisReplacesArgWith_3e0504": {
+      "text": "这会将“{0}”替换为提交 {1} 中的版本。此更改尚未提交，你可以先查看或放弃。",
+      "slots": [
+        0,
+        1
+      ],
+      "status": "approved"
+    },
+    "dialogs.thisWillDiscardChanges": {
+      "text": "这将放弃所有文件中的更改，并删除未跟踪的文件。此操作无法撤销。",
+      "status": "approved"
+    },
+    "dialogs.thisWillStopThe": {
+      "text": "这将中止合并，并将你的分支恢复到合并开始前的状态。",
+      "status": "approved"
+    },
+    "dialogs.untitledCancel": {
       "text": "取消",
       "status": "approved"
     },
@@ -104,27 +497,24 @@
         0
       ]
     },
-    "dialogs.untitledCancel": {
-      "text": "取消",
+    "dialogs.updateAvailable": {
+      "text": "发现新版本可用。",
       "status": "approved"
     },
-    "dialogs.chooseLocationInside": {
-      "text": "请选择项目内的位置",
+    "dialogs.updateChecksAreDisabled": {
+      "text": "开发版本已禁用更新检查。",
       "status": "approved"
     },
-    "dialogs.quitApp": {
-      "text": "退出 {0}",
-      "status": "approved",
-      "slots": [
-        0
-      ]
-    },
-    "dialogs.applyWithJet": {
-      "text": "通过 Jet 应用",
+    "dialogs.youCanNowSend": {
+      "text": "现在可以向此设备发送 Jets 了。",
       "status": "approved"
     },
-    "dialogs.codePreviewCancel": {
-      "text": "取消",
+    "dialogs.youCanTUndo": {
+      "text": "此操作无法撤销。",
+      "status": "approved"
+    },
+    "dialogs.yourChangesWillBe": {
+      "text": "如果不保存，你的更改将会丢失。",
       "status": "approved"
     }
   }

@@ -7,28 +7,43 @@
       "text": "账号",
       "status": "approved"
     },
-    "settings.elyxAccount": {
-      "text": "Elyx 账号",
+    "settings.apiKeyLabel": {
+      "text": "API 密钥",
       "status": "approved"
     },
     "settings.appearanceChild": {
       "text": "外观",
       "status": "approved"
     },
-    "settings.themeSystem": {
-      "text": "跟随系统",
+    "settings.createOrg": {
+      "text": "创建组织…",
       "status": "approved"
     },
-    "settings.apiKeyLabel": {
-      "text": "API 密钥",
+    "settings.elyxAccount": {
+      "text": "Elyx 账号",
       "status": "approved"
     },
     "settings.pasteApiKey": {
       "text": "粘贴 API 密钥…",
       "status": "approved"
     },
+    "settings.personalCollectionsPh": {
+      "text": "个人收藏集",
+      "status": "approved"
+    },
+    "settings.proPlanEnded": {
+      "text": "{0} Pro 计划已结束",
+      "status": "approved",
+      "slots": [
+        0
+      ]
+    },
     "settings.removeKey": {
       "text": "移除密钥",
+      "status": "approved"
+    },
+    "settings.sharedCollectionsHint": {
+      "text": "共享收藏集需要在 Elyx 项目中使用。",
       "status": "approved"
     },
     "settings.signInLower": {
@@ -43,24 +58,9 @@
       "text": "退出登录",
       "status": "approved"
     },
-    "settings.createOrg": {
-      "text": "创建组织…",
+    "settings.themeSystem": {
+      "text": "跟随系统",
       "status": "approved"
-    },
-    "settings.personalCollectionsPh": {
-      "text": "个人收藏集",
-      "status": "approved"
-    },
-    "settings.sharedCollectionsHint": {
-      "text": "共享收藏集需要在 Elyx 项目中使用。",
-      "status": "approved"
-    },
-    "settings.proPlanEnded": {
-      "text": "{0} Pro 计划已结束",
-      "status": "approved",
-      "slots": [
-        0
-      ]
     },
     "settings.unavailableItem": {
       "text": "{0}（不可用）",

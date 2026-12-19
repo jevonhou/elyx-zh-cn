@@ -309,13 +309,91 @@ test('analyzeRendererHtml extracts only <head><title>, ignoring <svg><title>', (
   assert.equal(cands[0]!.sourceText, 'Project Setup');
 });
 
+test('rendererAnalyzer extracts ui-map, switch-label, ui-option array, default-prop, and React Compiler hoisted bindings safely', () => {
+  const sample = `
+    var tabs = { projectGraph: \`Project Graph\`, appSettings: \`App Settings\` };
+    var modes = [{ label: \`Stack\`, value: 1 }, { label: \`Grid\`, value: 2 }];
+    function getTab(k) { switch (k) { case 'tokens': return \`Tokens\`; case 'settings': return \`Settings\`; } }
+    function Panel(e) { var n = e.title; var a = n === void 0 ? \`Layout\` : n; return a; }
+    function getHeading(x) { return x === 'm' ? \`Workspace Settings\` : \`Project Settings\`; }
+    var q9 = \`Search…\`;
+    var cmdState = { commandBarPlaceholder: q9 };
+    function View(e) {
+      let l, u, opt, opts;
+      l = \`Model Providers\`;
+      u = \`Sign in to use models.\`;
+      opt = { label: \`System Default\`, value: 0 };
+      opts = [opt];
+      return (0, Z.jsx)(Card, { title: getHeading(e), intro: u, label: l, values: opts });
+    }
+    var badMap = { a: \`ERROR\`, b: \`OK\` };
+  `;
+  const cands = analyzeRendererModule('out/renderer/assets/shell-Test1234.js', 'renderer/shell', sample, classifyText);
+  const pairs = cands.map((c) => `${c.astRole}:${c.sourceText}`);
+  assert.ok(pairs.includes('ui-map:value:Project Graph'));
+  assert.ok(pairs.includes('ui-map:value:App Settings'));
+  assert.ok(pairs.includes('ui-config:label:Stack'));
+  assert.ok(pairs.includes('ui-config:label:Grid'));
+  assert.ok(pairs.includes('switch-label:Tokens'));
+  assert.ok(pairs.includes('switch-label:Settings'));
+  assert.ok(pairs.includes('default-prop:Layout'));
+  assert.ok(pairs.includes('jsx-prop:title:Workspace Settings'));
+  assert.ok(pairs.includes('jsx-prop:title:Project Settings'));
+  assert.ok(pairs.includes('jsx-prop:label:Model Providers'));
+  assert.ok(pairs.includes('jsx-prop:intro:Sign in to use models.'));
+  assert.ok(pairs.includes('ui-config:label:System Default'));
+  assert.ok(pairs.includes('ui-config:commandBarPlaceholder:Search…'));
+  assert.ok(!pairs.some((p) => p.includes('ERROR')));
+});
+
+test('rendererAnalyzer blocks cyclic bindings, destructuring, trailing forbidden keys, exported/shared bindings, PascalCase internals, and bare id/label arrays', () => {
+  const sample = `
+    export const EXPORTED_TITLE = \`Exported Label\`;
+    const SHARED_KEY = \`Active\`;
+    function Guarded(state) {
+      let cycA, cycB;
+      cycA = cycB;
+      cycB = cycA;
+      let internalKey, displayLbl;
+      [internalKey, displayLbl] = [\`InternalSecret\`, \`VisibleLabel\`];
+      if (state === SHARED_KEY) { console.log(SHARED_KEY); }
+      const nestedBad = { items: [{ label: \`LeakOption\`, value: 1 }], schema: { type: 'object' } };
+      return (0, Z.jsxs)(Box, {
+        title: EXPORTED_TITLE,
+        label: SHARED_KEY,
+        placeholder: cycA,
+        description: displayLbl,
+        options: nestedBad,
+      });
+    }
+    var pascalMap = { a: \`AbortError\`, b: \`MouseEvent\`, c: \`ArrowLeft\` };
+    var reactSwitch = function(t) { switch (t) { case 1: return \`Fragment\`; case 2: return \`StrictMode\`; } };
+    var bareBusinessArr = [{ id: 'layer-1', label: \`Business Item A\` }, { id: 'layer-2', label: \`Business Item B\` }];
+    function DefComp(e) { var x = e.err; var y = x === void 0 ? \`TypeError\` : x; return y; }
+  `;
+  const cands = analyzeRendererModule('out/renderer/assets/shell-NegTest1.js', 'renderer/shell', sample, classifyText);
+  const texts = cands.map((c) => c.sourceText);
+  assert.ok(!texts.includes('Exported Label'));
+  assert.ok(!texts.includes('Active'));
+  assert.ok(!texts.includes('InternalSecret'));
+  assert.ok(!texts.includes('LeakOption'));
+  assert.ok(!texts.includes('AbortError'));
+  assert.ok(!texts.includes('MouseEvent'));
+  assert.ok(!texts.includes('ArrowLeft'));
+  assert.ok(!texts.includes('Fragment'));
+  assert.ok(!texts.includes('StrictMode'));
+  assert.ok(!texts.includes('Business Item A'));
+  assert.ok(!texts.includes('Business Item B'));
+  assert.ok(!texts.includes('TypeError'));
+});
+
 test('repository zh-CN locales and 1.0.1 profile pass exact count and schema checks', () => {
   const catalog = loadLocaleCatalog('zh-CN');
   const profile = loadVersionProfile('macos-arm64-1.0.1');
   const errors = validateProfileRulesAgainstCatalog(profile, catalog);
   assert.deepEqual(errors, []);
-  assert.equal(catalog.messages.size, 304);
-  assert.equal(profile.rules.length, 304);
+  assert.equal(catalog.messages.size, 1642);
+  assert.equal(profile.rules.length, 1959);
   const totalExpected = profile.rules.reduce((sum, r) => sum + (r.expectedMatches ?? 0), 0);
-  assert.equal(totalExpected, 580);
+  assert.equal(totalExpected, 2331);
 });

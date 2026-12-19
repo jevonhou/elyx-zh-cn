@@ -3,72 +3,112 @@
   "locale": "zh-CN",
   "domain": "menu",
   "messages": {
-    "menu.file": {
-      "text": "文件",
+    "menu.align": {
+      "text": "对齐",
       "status": "approved"
     },
-    "menu.edit": {
-      "text": "编辑",
+    "menu.buildMode": {
+      "text": "构建模式",
       "status": "approved"
     },
-    "menu.insert": {
-      "text": "插入",
+    "menu.clearMenu": {
+      "text": "清除菜单",
       "status": "approved"
     },
-    "menu.object": {
-      "text": "对象",
+    "menu.component": {
+      "text": "组件",
+      "status": "approved"
+    },
+    "menu.developer": {
+      "text": "开发者",
       "status": "approved"
     },
     "menu.display": {
       "text": "显示",
       "status": "approved"
     },
-    "menu.layout": {
-      "text": "布局",
+    "menu.edit": {
+      "text": "编辑",
       "status": "approved"
     },
-    "menu.stack": {
-      "text": "堆叠",
+    "menu.environment": {
+      "text": "运行环境",
       "status": "approved"
     },
-    "menu.horizontal": {
-      "text": "水平",
+    "menu.featureFlags": {
+      "text": "实验性开关",
       "status": "approved"
     },
-    "menu.vertical": {
-      "text": "垂直",
-      "status": "approved"
-    },
-    "menu.grid": {
-      "text": "网格",
+    "menu.file": {
+      "text": "文件",
       "status": "approved"
     },
     "menu.fillOrder": {
       "text": "填充顺序",
       "status": "approved"
     },
+    "menu.grid": {
+      "text": "网格",
+      "status": "approved"
+    },
+    "menu.help": {
+      "text": "帮助",
+      "status": "approved"
+    },
+    "menu.horizontal": {
+      "text": "水平",
+      "status": "approved"
+    },
+    "menu.insert": {
+      "text": "插入",
+      "status": "approved"
+    },
     "menu.itemsInCells": {
       "text": "单元格排列",
       "status": "approved"
     },
-    "menu.align": {
-      "text": "对齐",
+    "menu.layout": {
+      "text": "布局",
       "status": "approved"
     },
-    "menu.transform": {
-      "text": "变换",
+    "menu.object": {
+      "text": "对象",
+      "status": "approved"
+    },
+    "menu.openRecentProject": {
+      "text": "打开最近项目",
+      "status": "approved"
+    },
+    "menu.persistedData": {
+      "text": "持久化数据",
       "status": "approved"
     },
     "menu.select": {
       "text": "选择",
       "status": "approved"
     },
+    "menu.simulateErrors": {
+      "text": "模拟错误",
+      "status": "approved"
+    },
+    "menu.stack": {
+      "text": "堆叠",
+      "status": "approved"
+    },
     "menu.text": {
       "text": "文本",
       "status": "approved"
     },
-    "menu.component": {
-      "text": "组件",
+    "menu.theme": {
+      "text": "主题",
+      "status": "approved"
+    },
+    "menu.transform": {
+      "text": "变换",
+      "status": "approved"
+    },
+    "menu.vertical": {
+      "text": "垂直",
       "status": "approved"
     },
     "menu.view": {
@@ -77,46 +117,6 @@
     },
     "menu.window": {
       "text": "窗口",
-      "status": "approved"
-    },
-    "menu.theme": {
-      "text": "主题",
-      "status": "approved"
-    },
-    "menu.help": {
-      "text": "帮助",
-      "status": "approved"
-    },
-    "menu.developer": {
-      "text": "开发者",
-      "status": "approved"
-    },
-    "menu.simulateErrors": {
-      "text": "模拟错误",
-      "status": "approved"
-    },
-    "menu.persistedData": {
-      "text": "持久化数据",
-      "status": "approved"
-    },
-    "menu.environment": {
-      "text": "运行环境",
-      "status": "approved"
-    },
-    "menu.buildMode": {
-      "text": "构建模式",
-      "status": "approved"
-    },
-    "menu.featureFlags": {
-      "text": "实验性开关",
-      "status": "approved"
-    },
-    "menu.openRecentProject": {
-      "text": "打开最近项目",
-      "status": "approved"
-    },
-    "menu.clearMenu": {
-      "text": "清除菜单",
       "status": "approved"
     }
   }

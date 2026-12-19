@@ -3,40 +3,8 @@
   "locale": "zh-CN",
   "domain": "wizard",
   "messages": {
-    "wizard.projectName": {
-      "text": "项目名称",
-      "status": "approved"
-    },
-    "wizard.projectPath": {
-      "text": "项目路径",
-      "status": "approved"
-    },
-    "wizard.skip": {
-      "text": "跳过",
-      "status": "approved"
-    },
-    "wizard.openAgain": {
-      "text": "重新打开",
-      "status": "approved"
-    },
-    "wizard.openingProject": {
-      "text": "正在打开项目…",
-      "status": "approved"
-    },
-    "wizard.tryAgain": {
-      "text": "重试",
-      "status": "approved"
-    },
-    "wizard.useGitAsTeam": {
-      "text": "以团队方式使用 Git",
-      "status": "approved"
-    },
-    "wizard.useGitAsTeamSub": {
-      "text": "Elyx 会提示你创建分支，而不是直接提交到默认分支。",
-      "status": "approved"
-    },
-    "wizard.questionBeforeContinue": {
-      "text": "继续前的一个小问题",
+    "wizard.20Month": {
+      "text": "€20 / 月",
       "status": "approved"
     },
     "wizard.addElyxToProject": {
@@ -55,24 +23,28 @@
       "text": "已在 Pro 团队中？",
       "status": "approved"
     },
-    "wizard.noAgentDesc": {
-      "text": "Agent 会按你的代码库自动配置 Elyx；若不启用，Elyx 将创建一个空白项目供你手动配置。",
+    "wizard.anAgentWillReview": {
+      "text": "Agent 将查看你的代码库，并在旁边完成 Elyx 配置。",
       "status": "approved"
     },
     "wizard.anyAgentSpeakElyx": {
       "text": "任何 Agent 都能读懂 Elyx",
       "status": "approved"
     },
+    "wizard.apply": {
+      "text": "适用。",
+      "status": "approved"
+    },
     "wizard.breakdownFilesTitle": {
       "text": "拆分文件，沉淀上下文",
       "status": "approved"
     },
-    "wizard.bringAgentsCanvasTitle": {
-      "text": "把你的 Agents 带到画布上",
-      "status": "approved"
-    },
     "wizard.breakdownSub": {
       "text": "将设计拆分为独立组件并复用，能让协作中的 Agents 输出更稳定一致的结果。",
+      "status": "approved"
+    },
+    "wizard.bringAgentsCanvasTitle": {
+      "text": "把你的 Agents 带到画布上",
       "status": "approved"
     },
     "wizard.cancelBtn": {
@@ -83,20 +55,32 @@
       "text": "取消",
       "status": "approved"
     },
+    "wizard.chooseEllipsis": {
+      "text": "选择…",
+      "status": "approved"
+    },
     "wizard.chooseFolder": {
       "text": "选择文件夹…",
       "status": "approved"
     },
-    "wizard.chooseEllipsis": {
-      "text": "选择…",
+    "wizard.chooseTheAgentYou": {
+      "text": "选择要用来完成剩余配置流程的 Agent。",
       "status": "approved"
     },
     "wizard.cloneRepo": {
       "text": "克隆仓库…",
       "status": "approved"
     },
+    "wizard.cloneRepository": {
+      "text": "克隆仓库",
+      "status": "approved"
+    },
     "wizard.cloningRepo": {
       "text": "正在克隆仓库…",
+      "status": "approved"
+    },
+    "wizard.code": {
+      "text": "授权码 ",
       "status": "approved"
     },
     "wizard.continue": {
@@ -107,8 +91,284 @@
       "text": "继续处理已有项目",
       "status": "approved"
     },
+    "wizard.continueInElyx": {
+      "text": "在 Elyx 中继续",
+      "status": "approved"
+    },
+    "wizard.couldnTCreateThe": {
+      "text": "无法在该文件夹中创建项目文件。",
+      "status": "approved"
+    },
+    "wizard.couldnTInitializeA": {
+      "text": "无法为该项目初始化 Git 仓库。",
+      "status": "approved"
+    },
+    "wizard.couldnTReadThe": {
+      "text": "无法读取该文件夹中的项目配置。",
+      "status": "approved"
+    },
+    "wizard.couldnTSetUp": {
+      "text": "无法配置 Elyx",
+      "status": "approved"
+    },
     "wizard.couldntOpenProject": {
       "text": "无法打开项目",
+      "status": "approved"
+    },
+    "wizard.createANewProject": {
+      "text": "创建新项目",
+      "status": "approved"
+    },
+    "wizard.createEmptyProject": {
+      "text": "创建空白项目",
+      "status": "approved"
+    },
+    "wizard.createLocalGitRepository": {
+      "text": "创建本地 Git 仓库",
+      "status": "approved"
+    },
+    "wizard.createProject": {
+      "text": "创建项目",
+      "status": "approved"
+    },
+    "wizard.creatingProject": {
+      "text": "正在创建项目…",
+      "status": "approved"
+    },
+    "wizard.designWithYourAgents": {
+      "text": "在代码所在之处，与你的 Agents 协同设计",
+      "status": "approved"
+    },
+    "wizard.didnTGetIt": {
+      "text": "没有收到？",
+      "status": "approved"
+    },
+    "wizard.elyxCliAndSkills": {
+      "text": "Elyx CLI 与技能",
+      "status": "approved"
+    },
+    "wizard.elyxIsSetUp": {
+      "text": "Elyx 已配置完成",
+      "status": "approved"
+    },
+    "wizard.enterCode": {
+      "text": "输入验证码",
+      "status": "approved"
+    },
+    "wizard.enterProjectName": {
+      "text": "输入项目名称",
+      "status": "approved"
+    },
+    "wizard.enterTheUrlOf": {
+      "text": "输入你的 Git 仓库地址",
+      "status": "approved"
+    },
+    "wizard.enterYourEmail": {
+      "text": "输入你的邮箱",
+      "status": "approved"
+    },
+    "wizard.exploreASampleProject": {
+      "text": "探索示例项目，或立即创建属于你的项目。",
+      "status": "approved"
+    },
+    "wizard.exploreASampleProject_7c179d": {
+      "text": "探索示例项目",
+      "status": "approved"
+    },
+    "wizard.getNewsAboutNew": {
+      "text": "通过邮件获取 Elyx 新版本动态。\n随时可以退订。",
+      "status": "approved"
+    },
+    "wizard.getPro": {
+      "text": "升级 Pro",
+      "status": "approved"
+    },
+    "wizard.getStarted": {
+      "text": "开始使用",
+      "status": "approved"
+    },
+    "wizard.getToKnowElyx": {
+      "text": "通过实际示例快速上手 Elyx",
+      "status": "approved"
+    },
+    "wizard.gettingCheckoutReady": {
+      "text": "正在准备结账页面",
+      "status": "approved"
+    },
+    "wizard.httpsClonesUseYour": {
+      "text": "HTTPS 克隆会使用你现有的 Git 凭据配置。对于私有仓库，请确保 Git 已可正常认证（例如已配置凭据助手）。",
+      "status": "approved"
+    },
+    "wizard.inElyxDesignFiles": {
+      "text": "在 Elyx 中，设计文件与代码并存。团队共享同一事实来源，设计稿也会成为 Agents 的最佳上下文。",
+      "status": "approved"
+    },
+    "wizard.letAgentDecide": {
+      "text": "交由 Agent 决定",
+      "status": "approved"
+    },
+    "wizard.local": {
+      "text": "本地…",
+      "status": "approved"
+    },
+    "wizard.makeYourselfAtHome": {
+      "text": "欢迎，请随意探索。",
+      "status": "approved"
+    },
+    "wizard.noAgentAvailable": {
+      "text": "暂无可用 Agent",
+      "status": "approved"
+    },
+    "wizard.noAgentDesc": {
+      "text": "Agent 会按你的代码库自动配置 Elyx；若不启用，Elyx 将创建一个空白项目供你手动配置。",
+      "status": "approved"
+    },
+    "wizard.noMcpServerNeeded": {
+      "text": "无需 MCP 服务器：你的设计稿本身就是本地文件。",
+      "status": "approved"
+    },
+    "wizard.oneProjectHoldsYour": {
+      "text": "一个项目即可承载整个产品，从单个 Token 到完整页面。你可以引入代码库中的资源，甚至真实的 React 组件。",
+      "status": "approved"
+    },
+    "wizard.openAgain": {
+      "text": "重新打开",
+      "status": "approved"
+    },
+    "wizard.openAnElyxProject": {
+      "text": "打开 Elyx 项目",
+      "status": "approved"
+    },
+    "wizard.openProject": {
+      "text": "打开项目",
+      "status": "approved"
+    },
+    "wizard.openingProject": {
+      "text": "正在打开项目…",
+      "status": "approved"
+    },
+    "wizard.openingSampleProject": {
+      "text": "正在打开示例项目…",
+      "status": "approved"
+    },
+    "wizard.preparingProject": {
+      "text": "正在准备项目…",
+      "status": "approved"
+    },
+    "wizard.projectName": {
+      "text": "项目名称",
+      "status": "approved"
+    },
+    "wizard.projectPath": {
+      "text": "项目路径",
+      "status": "approved"
+    },
+    "wizard.questionBeforeContinue": {
+      "text": "继续前的一个小问题",
+      "status": "approved"
+    },
+    "wizard.setUpAgent": {
+      "text": "配置 Agent",
+      "status": "approved"
+    },
+    "wizard.setUpElyx": {
+      "text": "配置 Elyx",
+      "status": "approved"
+    },
+    "wizard.setUpElyxIn": {
+      "text": "在你的代码库中配置 Elyx",
+      "status": "approved"
+    },
+    "wizard.setUpElyxIn_5f4cea": {
+      "text": "在已有代码库中配置 Elyx",
+      "status": "approved"
+    },
+    "wizard.settingUpElyx": {
+      "text": "正在配置 Elyx…",
+      "status": "approved"
+    },
+    "wizard.signInFailed": {
+      "text": "登录失败",
+      "status": "approved"
+    },
+    "wizard.signedIn": {
+      "text": "已登录",
+      "status": "approved"
+    },
+    "wizard.signingIn": {
+      "text": "正在登录…",
+      "status": "approved"
+    },
+    "wizard.skip": {
+      "text": "跳过",
+      "status": "approved"
+    },
+    "wizard.sshClonesUseYour": {
+      "text": "SSH 克隆会使用你现有的 SSH 配置。对于私有仓库，请确保你的 SSH 密钥已具备访问权限。",
+      "status": "approved"
+    },
+    "wizard.startWithAnEmpty": {
+      "text": "从空白 Elyx 项目开始",
+      "status": "approved"
+    },
+    "wizard.stayInTheLoop": {
+      "text": "订阅最新动态",
+      "status": "approved"
+    },
+    "wizard.stop": {
+      "text": "停止",
+      "status": "approved"
+    },
+    "wizard.subscribe": {
+      "text": "订阅",
+      "status": "approved"
+    },
+    "wizard.subscribed": {
+      "text": "已订阅",
+      "status": "approved"
+    },
+    "wizard.termsAndConditions": {
+      "text": "服务条款",
+      "status": "approved"
+    },
+    "wizard.theAgentStoppedDuring": {
+      "text": "Agent 在配置过程中已停止，可能已写入部分文件。",
+      "status": "approved"
+    },
+    "wizard.tryAgain": {
+      "text": "重试",
+      "status": "approved"
+    },
+    "wizard.useGitAsTeam": {
+      "text": "以团队方式使用 Git",
+      "status": "approved"
+    },
+    "wizard.useGitAsTeamSub": {
+      "text": "Elyx 会提示你创建分支，而不是直接提交到默认分支。",
+      "status": "approved"
+    },
+    "wizard.verifyCode": {
+      "text": "确认验证码",
+      "status": "approved"
+    },
+    "wizard.welcomeTo": {
+      "text": "欢迎使用 ",
+      "status": "approved"
+    },
+    "wizard.withTheCliAnd": {
+      "text": "借助 CLI 和技能，任何 Agent 都能直接在你的仓库中读取、编辑并渲染设计稿。",
+      "status": "approved"
+    },
+    "wizard.yourAnswerDecidesHow": {
+      "text": "你的回答将决定 Elyx 的配置方式。",
+      "status": "approved"
+    },
+    "wizard.yourBrowserOpensIt": {
+      "text": "稍后将在浏览器中打开。",
+      "status": "approved"
+    },
+    "wizard.yourProjectIsWhere": {
+      "text": "一切尽在你的项目中",
       "status": "approved"
     }
   }

@@ -3,68 +3,20 @@
   "locale": "zh-CN",
   "domain": "inspector",
   "messages": {
-    "inspector.propertiesTitle": {
-      "text": "属性",
+    "inspector.addContext": {
+      "text": "添加上下文",
       "status": "approved"
     },
-    "inspector.canvasTitle": {
-      "text": "画布",
-      "status": "approved"
-    },
-    "inspector.canvasBg": {
-      "text": "画布背景",
-      "status": "approved"
-    },
-    "inspector.position": {
-      "text": "位置",
-      "status": "approved"
-    },
-    "inspector.size": {
-      "text": "尺寸",
-      "status": "approved"
-    },
-    "inspector.width": {
-      "text": "宽度",
-      "status": "approved"
-    },
-    "inspector.height": {
-      "text": "高度",
-      "status": "approved"
-    },
-    "inspector.horizontal": {
-      "text": "水平",
-      "status": "approved"
-    },
-    "inspector.vertical": {
-      "text": "垂直",
+    "inspector.applyToken": {
+      "text": "应用 Token",
       "status": "approved"
     },
     "inspector.auto": {
       "text": "自动",
       "status": "approved"
     },
-    "inspector.uniformOpt": {
-      "text": "统一",
-      "status": "approved"
-    },
-    "inspector.opacity": {
-      "text": "不透明度",
-      "status": "approved"
-    },
-    "inspector.radius": {
-      "text": "圆角",
-      "status": "approved"
-    },
-    "inspector.colorLabel": {
-      "text": "颜色",
-      "status": "approved"
-    },
-    "inspector.colorTitle": {
-      "text": "颜色",
-      "status": "approved"
-    },
-    "inspector.shadowColor": {
-      "text": "阴影颜色",
+    "inspector.baseText": {
+      "text": "基础文本",
       "status": "approved"
     },
     "inspector.blendModeLabel": {
@@ -75,8 +27,120 @@
       "text": "混合模式",
       "status": "approved"
     },
+    "inspector.canvasBg": {
+      "text": "画布背景",
+      "status": "approved"
+    },
+    "inspector.canvasTitle": {
+      "text": "画布",
+      "status": "approved"
+    },
+    "inspector.charSpacing": {
+      "text": "字间距",
+      "status": "approved"
+    },
+    "inspector.colorLabel": {
+      "text": "颜色",
+      "status": "approved"
+    },
+    "inspector.colorTitle": {
+      "text": "颜色",
+      "status": "approved"
+    },
+    "inspector.connections": {
+      "text": "连线",
+      "status": "approved"
+    },
+    "inspector.contextTitle": {
+      "text": "上下文",
+      "status": "approved"
+    },
+    "inspector.createToken": {
+      "text": "新建 Token",
+      "status": "approved"
+    },
+    "inspector.detachToken": {
+      "text": "分离 Token",
+      "status": "approved"
+    },
+    "inspector.editingSubrange": {
+      "text": "编辑局部文本",
+      "status": "approved"
+    },
+    "inspector.fill": {
+      "text": "填满",
+      "status": "approved"
+    },
+    "inspector.fontFamily": {
+      "text": "字体族",
+      "status": "approved"
+    },
+    "inspector.fontFeatures": {
+      "text": "字体特性",
+      "status": "approved"
+    },
+    "inspector.fontStyle": {
+      "text": "字重样式",
+      "status": "approved"
+    },
+    "inspector.goToSource": {
+      "text": "转到源组件",
+      "status": "approved"
+    },
+    "inspector.height": {
+      "text": "高度",
+      "status": "approved"
+    },
+    "inspector.horizontal": {
+      "text": "水平",
+      "status": "approved"
+    },
     "inspector.modeLabel": {
       "text": "模式",
+      "status": "approved"
+    },
+    "inspector.multiPh": {
+      "text": "多值",
+      "status": "approved"
+    },
+    "inspector.opacity": {
+      "text": "不透明度",
+      "status": "approved"
+    },
+    "inspector.position": {
+      "text": "位置",
+      "status": "approved"
+    },
+    "inspector.propertiesTitle": {
+      "text": "属性",
+      "status": "approved"
+    },
+    "inspector.radius": {
+      "text": "圆角",
+      "status": "approved"
+    },
+    "inspector.removeContext": {
+      "text": "移除上下文",
+      "status": "approved"
+    },
+    "inspector.screen": {
+      "text": "滤色",
+      "status": "approved"
+    },
+    "inspector.shadowColor": {
+      "text": "阴影颜色",
+      "status": "approved"
+    },
+    "inspector.size": {
+      "text": "尺寸",
+      "status": "approved"
+    },
+    "inspector.sourceLabel": {
+      "text": "源组件",
+      "status": "approved"
+    },
+    "inspector.strikethrough": {
+      "text": "删除线",
       "status": "approved"
     },
     "inspector.styleLabel": {
@@ -91,80 +155,24 @@
       "text": "类型",
       "status": "approved"
     },
-    "inspector.valuePh": {
-      "text": "数值",
-      "status": "approved"
-    },
-    "inspector.multiPh": {
-      "text": "多值",
-      "status": "approved"
-    },
-    "inspector.fontFamily": {
-      "text": "字体族",
-      "status": "approved"
-    },
-    "inspector.fontStyle": {
-      "text": "字重样式",
-      "status": "approved"
-    },
-    "inspector.fontFeatures": {
-      "text": "字体特性",
-      "status": "approved"
-    },
-    "inspector.charSpacing": {
-      "text": "字间距",
-      "status": "approved"
-    },
     "inspector.underline": {
       "text": "下划线",
       "status": "approved"
     },
-    "inspector.strikethrough": {
-      "text": "删除线",
+    "inspector.uniformOpt": {
+      "text": "统一",
       "status": "approved"
     },
-    "inspector.baseText": {
-      "text": "基础文本",
+    "inspector.valuePh": {
+      "text": "数值",
       "status": "approved"
     },
-    "inspector.editingSubrange": {
-      "text": "编辑局部文本",
+    "inspector.vertical": {
+      "text": "垂直",
       "status": "approved"
     },
-    "inspector.applyToken": {
-      "text": "应用 Token",
-      "status": "approved"
-    },
-    "inspector.createToken": {
-      "text": "新建 Token",
-      "status": "approved"
-    },
-    "inspector.detachToken": {
-      "text": "分离 Token",
-      "status": "approved"
-    },
-    "inspector.goToSource": {
-      "text": "转到源组件",
-      "status": "approved"
-    },
-    "inspector.sourceLabel": {
-      "text": "源组件",
-      "status": "approved"
-    },
-    "inspector.connections": {
-      "text": "连线",
-      "status": "approved"
-    },
-    "inspector.contextTitle": {
-      "text": "上下文",
-      "status": "approved"
-    },
-    "inspector.addContext": {
-      "text": "添加上下文",
-      "status": "approved"
-    },
-    "inspector.removeContext": {
-      "text": "移除上下文",
+    "inspector.width": {
+      "text": "宽度",
       "status": "approved"
     }
   }

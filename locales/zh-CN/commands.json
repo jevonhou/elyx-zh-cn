@@ -3,12 +3,44 @@
   "locale": "zh-CN",
   "domain": "commands",
   "messages": {
+    "commands.acceptIncomingJets": {
+      "text": "接受传入的 Jets",
+      "status": "approved"
+    },
+    "commands.addElyxToCodebase": {
+      "text": "将 Elyx 添加到代码库…",
+      "status": "approved"
+    },
     "commands.appSettings": {
       "text": "应用设置",
       "status": "approved"
     },
+    "commands.bottom": {
+      "text": "底部…",
+      "status": "approved"
+    },
+    "commands.branchesCommits": {
+      "text": "分支与提交…",
+      "status": "approved"
+    },
     "commands.checkForUpdates": {
       "text": "检查更新",
+      "status": "approved"
+    },
+    "commands.chooseConnectionDestination": {
+      "text": "选择连线目标…",
+      "status": "approved"
+    },
+    "commands.chooseRangeSource": {
+      "text": "选择范围源…",
+      "status": "approved"
+    },
+    "commands.chooseSource": {
+      "text": "选择源…",
+      "status": "approved"
+    },
+    "commands.chooseTextSource": {
+      "text": "选择文本源…",
       "status": "approved"
     },
     "commands.cloneProject": {
@@ -27,6 +59,10 @@
       "text": "关闭其他标签页",
       "status": "approved"
     },
+    "commands.convertToLayers": {
+      "text": "转为图层",
+      "status": "approved"
+    },
     "commands.copyDiff": {
       "text": "复制差异",
       "status": "approved"
@@ -35,200 +71,16 @@
       "text": "复制路径",
       "status": "approved"
     },
-    "commands.addElyxToCodebase": {
-      "text": "将 Elyx 添加到代码库…",
-      "status": "approved"
-    },
-    "commands.acceptIncomingJets": {
-      "text": "接受传入的 Jets",
-      "status": "approved"
-    },
-    "commands.shell.open": {
-      "text": "打开",
-      "status": "approved"
-    },
-    "commands.shell.insert": {
-      "text": "插入",
-      "status": "approved"
-    },
-    "commands.shell.addComment": {
-      "text": "添加评论",
-      "status": "approved"
-    },
-    "commands.shell.askAnything": {
-      "text": "随意提问",
-      "status": "approved"
-    },
-    "commands.shell.asset": {
-      "text": "资源",
-      "status": "approved"
-    },
-    "commands.shell.assign": {
-      "text": "指定",
-      "status": "approved"
-    },
-    "commands.shell.changeAppearance": {
-      "text": "切换应用外观…",
-      "status": "approved"
-    },
-    "commands.shell.checkoutCommit": {
-      "text": "检出提交",
-      "status": "approved"
-    },
-    "commands.shell.choose": {
-      "text": "选择",
-      "status": "approved"
-    },
-    "commands.shell.chooseImageForToken": {
-      "text": "为 Token 选择图片",
-      "status": "approved"
-    },
-    "commands.shell.commit": {
-      "text": "提交",
-      "status": "approved"
-    },
-    "commands.shell.commitEllipsis": {
-      "text": "提交…",
-      "status": "approved"
-    },
-    "commands.shell.component": {
-      "text": "组件",
-      "status": "approved"
-    },
-    "commands.shell.convertToElyx": {
-      "text": "转换为 Elyx",
-      "status": "approved"
-    },
-    "commands.shell.copy": {
-      "text": "复制",
-      "status": "approved"
-    },
-    "commands.shell.copyBranchName": {
-      "text": "复制分支名称",
-      "status": "approved"
-    },
-    "commands.shell.copyFilePath": {
-      "text": "复制文件路径",
-      "status": "approved"
-    },
-    "commands.shell.copySha": {
-      "text": "复制 SHA",
-      "status": "approved"
-    },
-    "commands.shell.create": {
-      "text": "创建",
-      "status": "approved"
-    },
-    "commands.shell.createBranch": {
-      "text": "新建分支…",
-      "status": "approved"
-    },
-    "commands.shell.createWorkflow": {
-      "text": "新建工作流",
-      "status": "approved"
-    },
-    "commands.cpp.center": {
-      "text": "居中",
-      "status": "approved"
-    },
-    "commands.cpp.start": {
-      "text": "起始对齐",
-      "status": "approved"
-    },
-    "commands.cpp.end": {
-      "text": "末尾对齐",
-      "status": "approved"
-    },
-    "commands.cpp.spaceAround": {
-      "text": "环绕分布",
-      "status": "approved"
-    },
-    "commands.cpp.spaceBetween": {
-      "text": "两端分布",
-      "status": "approved"
-    },
-    "commands.cpp.spaceEvenly": {
-      "text": "均匀分布",
-      "status": "approved"
-    },
-    "commands.cpp.stretch": {
-      "text": "拉伸填满",
-      "status": "approved"
-    },
-    "commands.cpp.horizontalAlignment": {
-      "text": "水平对齐…",
-      "status": "approved"
-    },
-    "commands.cpp.verticalAlignment": {
-      "text": "垂直对齐…",
-      "status": "approved"
-    },
-    "commands.cpp.insert": {
-      "text": "插入",
-      "status": "approved"
-    },
-    "commands.cpp.showVariants": {
-      "text": "显示变体",
-      "status": "approved"
-    },
-    "commands.cpp.auto": {
-      "text": "自动",
-      "status": "approved"
-    },
-    "commands.cpp.centerHorizontally": {
-      "text": "水平居中",
-      "status": "approved"
-    },
-    "commands.cpp.centerVertically": {
-      "text": "垂直居中",
-      "status": "approved"
-    },
-    "commands.cpp.difference": {
-      "text": "差集",
-      "status": "approved"
-    },
-    "commands.cpp.discardTextOverrides": {
-      "text": "还原文本覆写",
-      "status": "approved"
-    },
-    "commands.cpp.fill": {
-      "text": "填充",
-      "status": "approved"
-    },
-    "commands.cpp.hideLayer": {
-      "text": "隐藏图层",
-      "status": "approved"
-    },
-    "commands.cpp.showLayer": {
-      "text": "显示图层",
-      "status": "approved"
-    },
-    "commands.cpp.replace": {
-      "text": "替换",
-      "status": "approved"
-    },
-    "commands.cpp.resize": {
-      "text": "调整尺寸",
-      "status": "approved"
-    },
-    "commands.cpp.selectAll": {
-      "text": "全选",
-      "status": "approved"
-    },
-    "commands.cpp.sizeEllipsis": {
-      "text": "尺寸…",
-      "status": "approved"
-    },
     "commands.cpp.adjustHorizontalGap": {
       "text": "调整水平间距…",
       "status": "approved"
     },
-    "commands.cpp.adjustVerticalGap": {
-      "text": "调整垂直间距…",
-      "status": "approved"
-    },
     "commands.cpp.adjustOpacity": {
       "text": "调整不透明度…",
+      "status": "approved"
+    },
+    "commands.cpp.adjustVerticalGap": {
+      "text": "调整垂直间距…",
       "status": "approved"
     },
     "commands.cpp.alignBottom": {
@@ -259,6 +111,10 @@
       "text": "向 Jet 询问选中项",
       "status": "approved"
     },
+    "commands.cpp.auto": {
+      "text": "自动",
+      "status": "approved"
+    },
     "commands.cpp.autoPin": {
       "text": "自动固定",
       "status": "approved"
@@ -275,16 +131,16 @@
       "text": "描边颜色…",
       "status": "approved"
     },
+    "commands.cpp.borderEllipsis": {
+      "text": "描边…",
+      "status": "approved"
+    },
     "commands.cpp.borderPositionEllipsis": {
       "text": "描边位置…",
       "status": "approved"
     },
     "commands.cpp.borderThicknessEllipsis": {
       "text": "描边粗细…",
-      "status": "approved"
-    },
-    "commands.cpp.borderEllipsis": {
-      "text": "描边…",
       "status": "approved"
     },
     "commands.cpp.bottom": {
@@ -295,8 +151,20 @@
       "text": "上移一层",
       "status": "approved"
     },
+    "commands.cpp.center": {
+      "text": "居中",
+      "status": "approved"
+    },
     "commands.cpp.centerAlign": {
       "text": "居中对齐",
+      "status": "approved"
+    },
+    "commands.cpp.centerHorizontally": {
+      "text": "水平居中",
+      "status": "approved"
+    },
+    "commands.cpp.centerVertically": {
+      "text": "垂直居中",
       "status": "approved"
     },
     "commands.cpp.changeFileContext": {
@@ -389,6 +257,1062 @@
     },
     "commands.cpp.createVariant": {
       "text": "创建变体",
+      "status": "approved"
+    },
+    "commands.cpp.difference": {
+      "text": "差集",
+      "status": "approved"
+    },
+    "commands.cpp.discardTextOverrides": {
+      "text": "还原文本覆写",
+      "status": "approved"
+    },
+    "commands.cpp.end": {
+      "text": "末尾对齐",
+      "status": "approved"
+    },
+    "commands.cpp.fill": {
+      "text": "填充",
+      "status": "approved"
+    },
+    "commands.cpp.hideLayer": {
+      "text": "隐藏图层",
+      "status": "approved"
+    },
+    "commands.cpp.horizontalAlignment": {
+      "text": "水平对齐…",
+      "status": "approved"
+    },
+    "commands.cpp.insert": {
+      "text": "插入",
+      "status": "approved"
+    },
+    "commands.cpp.replace": {
+      "text": "替换",
+      "status": "approved"
+    },
+    "commands.cpp.resize": {
+      "text": "调整尺寸",
+      "status": "approved"
+    },
+    "commands.cpp.selectAll": {
+      "text": "全选",
+      "status": "approved"
+    },
+    "commands.cpp.showLayer": {
+      "text": "显示图层",
+      "status": "approved"
+    },
+    "commands.cpp.showVariants": {
+      "text": "显示变体",
+      "status": "approved"
+    },
+    "commands.cpp.sizeEllipsis": {
+      "text": "尺寸…",
+      "status": "approved"
+    },
+    "commands.cpp.spaceAround": {
+      "text": "环绕分布",
+      "status": "approved"
+    },
+    "commands.cpp.spaceBetween": {
+      "text": "两端分布",
+      "status": "approved"
+    },
+    "commands.cpp.spaceEvenly": {
+      "text": "均匀分布",
+      "status": "approved"
+    },
+    "commands.cpp.start": {
+      "text": "起始对齐",
+      "status": "approved"
+    },
+    "commands.cpp.stretch": {
+      "text": "拉伸填满",
+      "status": "approved"
+    },
+    "commands.cpp.verticalAlignment": {
+      "text": "垂直对齐…",
+      "status": "approved"
+    },
+    "commands.cut": {
+      "text": "剪切",
+      "status": "approved"
+    },
+    "commands.decreaseFontSize": {
+      "text": "减小字号",
+      "status": "approved"
+    },
+    "commands.decreaseHeight": {
+      "text": "减小高度",
+      "status": "approved"
+    },
+    "commands.decreaseHeightLarge": {
+      "text": "减小高度（大幅）",
+      "status": "approved"
+    },
+    "commands.decreaseWidth": {
+      "text": "减小宽度",
+      "status": "approved"
+    },
+    "commands.decreaseWidthLarge": {
+      "text": "减小宽度（大幅）",
+      "status": "approved"
+    },
+    "commands.detach": {
+      "text": "分离实例…",
+      "status": "approved"
+    },
+    "commands.detachAll": {
+      "text": "分离所有实例…",
+      "status": "approved"
+    },
+    "commands.disableBorder": {
+      "text": "禁用描边",
+      "status": "approved"
+    },
+    "commands.editDocs": {
+      "text": "编辑文档",
+      "status": "approved"
+    },
+    "commands.editLayer": {
+      "text": "编辑图层",
+      "status": "approved"
+    },
+    "commands.elyxAccount": {
+      "text": "Elyx 账号…",
+      "status": "approved"
+    },
+    "commands.elyxHelp": {
+      "text": "Elyx 帮助",
+      "status": "approved"
+    },
+    "commands.enableBorder": {
+      "text": "启用描边",
+      "status": "approved"
+    },
+    "commands.export": {
+      "text": "导出…",
+      "status": "approved"
+    },
+    "commands.exportLayer": {
+      "text": "导出图层…",
+      "status": "approved"
+    },
+    "commands.extract": {
+      "text": "提取…",
+      "status": "approved"
+    },
+    "commands.extractWithLayers": {
+      "text": "连同图层提取…",
+      "status": "approved"
+    },
+    "commands.eyedropper": {
+      "text": "吸管工具",
+      "status": "approved"
+    },
+    "commands.fetchDependencies": {
+      "text": "获取依赖",
+      "status": "approved"
+    },
+    "commands.fillColor": {
+      "text": "填充颜色…",
+      "status": "approved"
+    },
+    "commands.fillColumnsFirst": {
+      "text": "按列优先填充",
+      "status": "approved"
+    },
+    "commands.fillHeightTo100": {
+      "text": "高度填满至 100%",
+      "status": "approved"
+    },
+    "commands.fillRowsFirst": {
+      "text": "按行优先填充",
+      "status": "approved"
+    },
+    "commands.fillSize": {
+      "text": "填满尺寸…",
+      "status": "approved"
+    },
+    "commands.fillWidthTo100": {
+      "text": "宽度填满至 100%",
+      "status": "approved"
+    },
+    "commands.find": {
+      "text": "查找",
+      "status": "approved"
+    },
+    "commands.flipHorizontally": {
+      "text": "水平翻转",
+      "status": "approved"
+    },
+    "commands.flipVertically": {
+      "text": "垂直翻转",
+      "status": "approved"
+    },
+    "commands.floatingInspector": {
+      "text": "浮动属性检查器",
+      "status": "approved"
+    },
+    "commands.fontSize": {
+      "text": "字号…",
+      "status": "approved"
+    },
+    "commands.gitReview": {
+      "text": "Git 审查…",
+      "status": "approved"
+    },
+    "commands.goToElyxSource": {
+      "text": "转到 Elyx 源",
+      "status": "approved"
+    },
+    "commands.groupAsFrame": {
+      "text": "编组为画框",
+      "status": "approved"
+    },
+    "commands.groupAsStack": {
+      "text": "编组为堆叠",
+      "status": "approved"
+    },
+    "commands.horizontalDistribution": {
+      "text": "水平分布…",
+      "status": "approved"
+    },
+    "commands.horizontalItemAlignment": {
+      "text": "水平子项对齐…",
+      "status": "approved"
+    },
+    "commands.image": {
+      "text": "图片…",
+      "status": "approved"
+    },
+    "commands.imageTokens": {
+      "text": "图片 Tokens",
+      "status": "approved"
+    },
+    "commands.implicitlyCreateRanges": {
+      "text": "隐式创建范围",
+      "status": "approved"
+    },
+    "commands.importFigmaFile": {
+      "text": "导入 Figma 文件…",
+      "status": "approved"
+    },
+    "commands.importFromDroppedFile": {
+      "text": "从拖入的文件导入…",
+      "status": "approved"
+    },
+    "commands.importedBy": {
+      "text": "导入方…",
+      "status": "approved"
+    },
+    "commands.increaseFontSize": {
+      "text": "增大字号",
+      "status": "approved"
+    },
+    "commands.increaseHeight": {
+      "text": "增大高度",
+      "status": "approved"
+    },
+    "commands.increaseHeightLarge": {
+      "text": "增大高度（大幅）",
+      "status": "approved"
+    },
+    "commands.increaseWidth": {
+      "text": "增大宽度",
+      "status": "approved"
+    },
+    "commands.increaseWidthLarge": {
+      "text": "增大宽度（大幅）",
+      "status": "approved"
+    },
+    "commands.individualPadding": {
+      "text": "独立内边距",
+      "status": "approved"
+    },
+    "commands.initializeGitRepository": {
+      "text": "初始化 Git 仓库",
+      "status": "approved"
+    },
+    "commands.insert": {
+      "text": "插入…",
+      "status": "approved"
+    },
+    "commands.inside": {
+      "text": "内部",
+      "status": "approved"
+    },
+    "commands.inspector": {
+      "text": "属性检查器",
+      "status": "approved"
+    },
+    "commands.intersect": {
+      "text": "交集",
+      "status": "approved"
+    },
+    "commands.justify": {
+      "text": "两端对齐",
+      "status": "approved"
+    },
+    "commands.layout": {
+      "text": "布局…",
+      "status": "approved"
+    },
+    "commands.leaveBranchPreview": {
+      "text": "退出分支预览",
+      "status": "approved"
+    },
+    "commands.left": {
+      "text": "左侧…",
+      "status": "approved"
+    },
+    "commands.leftAlign": {
+      "text": "左对齐",
+      "status": "approved"
+    },
+    "commands.lineHeight": {
+      "text": "行高…",
+      "status": "approved"
+    },
+    "commands.local": {
+      "text": "本地环境",
+      "status": "approved"
+    },
+    "commands.missionControl": {
+      "text": "调度中心",
+      "status": "approved"
+    },
+    "commands.modelProviders": {
+      "text": "模型提供商…",
+      "status": "approved"
+    },
+    "commands.move": {
+      "text": "移动…",
+      "status": "approved"
+    },
+    "commands.moveLayerToExisting": {
+      "text": "将图层移至现有文件…",
+      "status": "approved"
+    },
+    "commands.moveLayerToNew": {
+      "text": "将图层移至新文件…",
+      "status": "approved"
+    },
+    "commands.newBrowserTab": {
+      "text": "新建浏览器标签页",
+      "status": "approved"
+    },
+    "commands.newCodeComponent": {
+      "text": "新建代码组件",
+      "status": "approved"
+    },
+    "commands.newElyxFile": {
+      "text": "新建 Elyx 文件…",
+      "status": "approved"
+    },
+    "commands.newElyxFileIn": {
+      "text": "新建 Elyx 文件至…",
+      "status": "approved"
+    },
+    "commands.newFile": {
+      "text": "新建文件…",
+      "status": "approved"
+    },
+    "commands.newJet": {
+      "text": "新建 Jet",
+      "status": "approved"
+    },
+    "commands.newPlaceholderCodeComponent": {
+      "text": "新建占位代码组件",
+      "status": "approved"
+    },
+    "commands.newProject": {
+      "text": "新建项目…",
+      "status": "approved"
+    },
+    "commands.newTab": {
+      "text": "新建标签页",
+      "status": "approved"
+    },
+    "commands.newTokensFile": {
+      "text": "新建 Tokens 文件…",
+      "status": "approved"
+    },
+    "commands.newUntitledElyxFile": {
+      "text": "新建未命名 Elyx 文件",
+      "status": "approved"
+    },
+    "commands.noLayout": {
+      "text": "无布局",
+      "status": "approved"
+    },
+    "commands.nudgeDown": {
+      "text": "向下微调",
+      "status": "approved"
+    },
+    "commands.nudgeDownLarge": {
+      "text": "向下微调（大幅）",
+      "status": "approved"
+    },
+    "commands.nudgeHorizontally": {
+      "text": "水平微调…",
+      "status": "approved"
+    },
+    "commands.nudgeLeft": {
+      "text": "向左微调",
+      "status": "approved"
+    },
+    "commands.nudgeLeftLarge": {
+      "text": "向左微调（大幅）",
+      "status": "approved"
+    },
+    "commands.nudgeRight": {
+      "text": "向右微调",
+      "status": "approved"
+    },
+    "commands.nudgeRightLarge": {
+      "text": "向右微调（大幅）",
+      "status": "approved"
+    },
+    "commands.nudgeUp": {
+      "text": "向上微调",
+      "status": "approved"
+    },
+    "commands.nudgeUpLarge": {
+      "text": "向上微调（大幅）",
+      "status": "approved"
+    },
+    "commands.nudgeVertically": {
+      "text": "垂直微调…",
+      "status": "approved"
+    },
+    "commands.open": {
+      "text": "打开…",
+      "status": "approved"
+    },
+    "commands.openCollection": {
+      "text": "打开收藏集…",
+      "status": "approved"
+    },
+    "commands.openCurrentFileAs": {
+      "text": "以文本方式打开当前文件",
+      "status": "approved"
+    },
+    "commands.openFolderAsCollection": {
+      "text": "将文件夹作为收藏集打开…",
+      "status": "approved"
+    },
+    "commands.openInSplit": {
+      "text": "在分屏中打开",
+      "status": "approved"
+    },
+    "commands.openLinkFromClipboard": {
+      "text": "打开剪贴板中的链接",
+      "status": "approved"
+    },
+    "commands.openProjectByPath": {
+      "text": "按路径打开项目",
+      "status": "approved"
+    },
+    "commands.openProjectFolder": {
+      "text": "打开项目文件夹…",
+      "status": "approved"
+    },
+    "commands.openPullRequest": {
+      "text": "打开 Pull Request",
+      "status": "approved"
+    },
+    "commands.openRecentProject": {
+      "text": "打开最近项目…",
+      "status": "approved"
+    },
+    "commands.otherBranchActivity": {
+      "text": "其他分支动态",
+      "status": "approved"
+    },
+    "commands.outside": {
+      "text": "外部",
+      "status": "approved"
+    },
+    "commands.paddingMode": {
+      "text": "内边距模式",
+      "status": "approved"
+    },
+    "commands.pairedPadding": {
+      "text": "成对内边距",
+      "status": "approved"
+    },
+    "commands.pasteAndReplace": {
+      "text": "粘贴并替换",
+      "status": "approved"
+    },
+    "commands.pasteHere": {
+      "text": "粘贴到此处",
+      "status": "approved"
+    },
+    "commands.pasteLayerAppearance": {
+      "text": "粘贴图层外观",
+      "status": "approved"
+    },
+    "commands.pasteOver": {
+      "text": "覆盖粘贴",
+      "status": "approved"
+    },
+    "commands.position": {
+      "text": "位置…",
+      "status": "approved"
+    },
+    "commands.production": {
+      "text": "生产环境",
+      "status": "approved"
+    },
+    "commands.projectImages": {
+      "text": "项目图片",
+      "status": "approved"
+    },
+    "commands.projectsForNewElyx": {
+      "text": "新建 Elyx 文件的目标项目",
+      "status": "approved"
+    },
+    "commands.pull": {
+      "text": "拉取",
+      "status": "approved"
+    },
+    "commands.purgeAllDataAnd": {
+      "text": "清除所有数据并重启",
+      "status": "approved"
+    },
+    "commands.push": {
+      "text": "推送",
+      "status": "approved"
+    },
+    "commands.rebase": {
+      "text": "重设基准",
+      "status": "approved"
+    },
+    "commands.rebaseOn": {
+      "text": "重设基准为…",
+      "status": "approved"
+    },
+    "commands.redo": {
+      "text": "重做",
+      "status": "approved"
+    },
+    "commands.reloadWindow": {
+      "text": "重新加载窗口",
+      "status": "approved"
+    },
+    "commands.reloadWorkflows": {
+      "text": "重新加载工作流",
+      "status": "approved"
+    },
+    "commands.reloadWorkspace": {
+      "text": "重新加载工作区",
+      "status": "approved"
+    },
+    "commands.removeUnusedStyles": {
+      "text": "移除未使用的样式",
+      "status": "approved"
+    },
+    "commands.renameLayer": {
+      "text": "重命名图层…",
+      "status": "approved"
+    },
+    "commands.reorderDownInLayout": {
+      "text": "在布局中下移顺序",
+      "status": "approved"
+    },
+    "commands.reorderLeftInLayout": {
+      "text": "在布局中左移顺序",
+      "status": "approved"
+    },
+    "commands.reorderRightInLayout": {
+      "text": "在布局中右移顺序",
+      "status": "approved"
+    },
+    "commands.reorderUpInLayout": {
+      "text": "在布局中上移顺序",
+      "status": "approved"
+    },
+    "commands.replace": {
+      "text": "替换…",
+      "status": "approved"
+    },
+    "commands.replaceCodeComponentInstances": {
+      "text": "用新 Elyx 组件替换代码组件实例",
+      "status": "approved"
+    },
+    "commands.resizeHeight": {
+      "text": "调整高度…",
+      "status": "approved"
+    },
+    "commands.resizeWidth": {
+      "text": "调整宽度…",
+      "status": "approved"
+    },
+    "commands.restartApp": {
+      "text": "重启应用",
+      "status": "approved"
+    },
+    "commands.restoreFileToThis": {
+      "text": "将文件还原到此版本…",
+      "status": "approved"
+    },
+    "commands.revealCacheFolder": {
+      "text": "显示缓存文件夹",
+      "status": "approved"
+    },
+    "commands.revealInCode": {
+      "text": "在代码中显示",
+      "status": "approved"
+    },
+    "commands.revealInFinder": {
+      "text": "在 Finder 中显示",
+      "status": "approved"
+    },
+    "commands.revealLogFolder": {
+      "text": "显示日志文件夹",
+      "status": "approved"
+    },
+    "commands.revealUserDataFolder": {
+      "text": "显示用户数据文件夹",
+      "status": "approved"
+    },
+    "commands.review": {
+      "text": "审查…",
+      "status": "approved"
+    },
+    "commands.right": {
+      "text": "右侧…",
+      "status": "approved"
+    },
+    "commands.rightAlign": {
+      "text": "右对齐",
+      "status": "approved"
+    },
+    "commands.rotate": {
+      "text": "旋转…",
+      "status": "approved"
+    },
+    "commands.roundPosition": {
+      "text": "位置取整",
+      "status": "approved"
+    },
+    "commands.roundPositionAndSize": {
+      "text": "位置与尺寸取整",
+      "status": "approved"
+    },
+    "commands.save": {
+      "text": "保存…",
+      "status": "approved"
+    },
+    "commands.saveCollection": {
+      "text": "保存收藏集…",
+      "status": "approved"
+    },
+    "commands.scale": {
+      "text": "缩放…",
+      "status": "approved"
+    },
+    "commands.scaleByPercentage": {
+      "text": "按百分比缩放…",
+      "status": "approved"
+    },
+    "commands.scaleToHeight": {
+      "text": "按高度缩放…",
+      "status": "approved"
+    },
+    "commands.scaleToWidth": {
+      "text": "按宽度缩放…",
+      "status": "approved"
+    },
+    "commands.scale_c9a275": {
+      "text": "缩放",
+      "status": "approved"
+    },
+    "commands.schedules": {
+      "text": "定时任务",
+      "status": "approved"
+    },
+    "commands.selectChild": {
+      "text": "选择子级",
+      "status": "approved"
+    },
+    "commands.selectNextLayer": {
+      "text": "选择下一个图层",
+      "status": "approved"
+    },
+    "commands.selectParent": {
+      "text": "选择父级",
+      "status": "approved"
+    },
+    "commands.selectPreviousLayer": {
+      "text": "选择上一个图层",
+      "status": "approved"
+    },
+    "commands.selectTab": {
+      "text": "选择标签页…",
+      "status": "approved"
+    },
+    "commands.selectTool": {
+      "text": "选择工具",
+      "status": "approved"
+    },
+    "commands.sendBackward": {
+      "text": "下移一层",
+      "status": "approved"
+    },
+    "commands.setGridTrack": {
+      "text": "设置网格轨道",
+      "status": "approved"
+    },
+    "commands.setLayerToNone": {
+      "text": "将图层设为无",
+      "status": "approved"
+    },
+    "commands.setLayoutPadding": {
+      "text": "设置布局内边距…",
+      "status": "approved"
+    },
+    "commands.shareSnapshot": {
+      "text": "分享快照…",
+      "status": "approved"
+    },
+    "commands.shell.addComment": {
+      "text": "添加评论",
+      "status": "approved"
+    },
+    "commands.shell.askAnything": {
+      "text": "随意提问",
+      "status": "approved"
+    },
+    "commands.shell.asset": {
+      "text": "资源",
+      "status": "approved"
+    },
+    "commands.shell.assign": {
+      "text": "指定",
+      "status": "approved"
+    },
+    "commands.shell.changeAppearance": {
+      "text": "切换应用外观…",
+      "status": "approved"
+    },
+    "commands.shell.checkoutCommit": {
+      "text": "检出提交",
+      "status": "approved"
+    },
+    "commands.shell.choose": {
+      "text": "选择",
+      "status": "approved"
+    },
+    "commands.shell.chooseImageForToken": {
+      "text": "为 Token 选择图片",
+      "status": "approved"
+    },
+    "commands.shell.commit": {
+      "text": "提交",
+      "status": "approved"
+    },
+    "commands.shell.commitEllipsis": {
+      "text": "提交…",
+      "status": "approved"
+    },
+    "commands.shell.component": {
+      "text": "组件",
+      "status": "approved"
+    },
+    "commands.shell.convertToElyx": {
+      "text": "转换为 Elyx",
+      "status": "approved"
+    },
+    "commands.shell.copy": {
+      "text": "复制",
+      "status": "approved"
+    },
+    "commands.shell.copyBranchName": {
+      "text": "复制分支名称",
+      "status": "approved"
+    },
+    "commands.shell.copyFilePath": {
+      "text": "复制文件路径",
+      "status": "approved"
+    },
+    "commands.shell.copySha": {
+      "text": "复制 SHA",
+      "status": "approved"
+    },
+    "commands.shell.create": {
+      "text": "创建",
+      "status": "approved"
+    },
+    "commands.shell.createBranch": {
+      "text": "新建分支…",
+      "status": "approved"
+    },
+    "commands.shell.createWorkflow": {
+      "text": "新建工作流",
+      "status": "approved"
+    },
+    "commands.shell.insert": {
+      "text": "插入",
+      "status": "approved"
+    },
+    "commands.shell.open": {
+      "text": "打开",
+      "status": "approved"
+    },
+    "commands.showAllFiles": {
+      "text": "显示所有文件",
+      "status": "approved"
+    },
+    "commands.showBoardLevelPosition": {
+      "text": "显示画板级位置区块",
+      "status": "approved"
+    },
+    "commands.showCode": {
+      "text": "显示代码",
+      "status": "approved"
+    },
+    "commands.showCommandBar": {
+      "text": "显示命令栏",
+      "status": "approved"
+    },
+    "commands.showCompactInspector": {
+      "text": "显示精简属性检查器",
+      "status": "approved"
+    },
+    "commands.showFileHistory": {
+      "text": "显示文件历史…",
+      "status": "approved"
+    },
+    "commands.showLayersBesideSelection": {
+      "text": "在选中项旁显示图层",
+      "status": "approved"
+    },
+    "commands.showNextTab": {
+      "text": "显示下一个标签页",
+      "status": "approved"
+    },
+    "commands.showOnboarding": {
+      "text": "显示新手引导",
+      "status": "approved"
+    },
+    "commands.showPreviousTab": {
+      "text": "显示上一个标签页",
+      "status": "approved"
+    },
+    "commands.showProjectGraph": {
+      "text": "显示项目图谱",
+      "status": "approved"
+    },
+    "commands.showTab1": {
+      "text": "显示标签页 1",
+      "status": "approved"
+    },
+    "commands.showTab2": {
+      "text": "显示标签页 2",
+      "status": "approved"
+    },
+    "commands.showTab3": {
+      "text": "显示标签页 3",
+      "status": "approved"
+    },
+    "commands.showTab4": {
+      "text": "显示标签页 4",
+      "status": "approved"
+    },
+    "commands.showTab5": {
+      "text": "显示标签页 5",
+      "status": "approved"
+    },
+    "commands.showTab6": {
+      "text": "显示标签页 6",
+      "status": "approved"
+    },
+    "commands.showTab7": {
+      "text": "显示标签页 7",
+      "status": "approved"
+    },
+    "commands.showUsage": {
+      "text": "查看使用位置…",
+      "status": "approved"
+    },
+    "commands.sidebar": {
+      "text": "侧边栏",
+      "status": "approved"
+    },
+    "commands.smartFileFilter": {
+      "text": "智能文件筛选",
+      "status": "approved"
+    },
+    "commands.stackLayout": {
+      "text": "堆叠布局",
+      "status": "approved"
+    },
+    "commands.staging": {
+      "text": "预发环境",
+      "status": "approved"
+    },
+    "commands.subtract": {
+      "text": "减去顶层",
+      "status": "approved"
+    },
+    "commands.switchVariant": {
+      "text": "切换变体",
+      "status": "approved"
+    },
+    "commands.toggleBold": {
+      "text": "切换粗体",
+      "status": "approved"
+    },
+    "commands.toggleBorders": {
+      "text": "切换描边",
+      "status": "approved"
+    },
+    "commands.toggleComponent": {
+      "text": "切换组件状态",
+      "status": "approved"
+    },
+    "commands.toggleConnectionArrows": {
+      "text": "切换连线箭头",
+      "status": "approved"
+    },
+    "commands.toggleDirection": {
+      "text": "切换方向",
+      "status": "approved"
+    },
+    "commands.toggleFileAppearanceContext": {
+      "text": "切换文件外观上下文",
+      "status": "approved"
+    },
+    "commands.toggleFiles": {
+      "text": "切换文件面板",
+      "status": "approved"
+    },
+    "commands.toggleFills": {
+      "text": "切换填充",
+      "status": "approved"
+    },
+    "commands.toggleInspector": {
+      "text": "切换属性检查器",
+      "status": "approved"
+    },
+    "commands.toggleItalic": {
+      "text": "切换斜体",
+      "status": "approved"
+    },
+    "commands.toggleLayers": {
+      "text": "切换图层面板",
+      "status": "approved"
+    },
+    "commands.toggleMissionControl": {
+      "text": "切换调度中心",
+      "status": "approved"
+    },
+    "commands.toggleShadows": {
+      "text": "切换阴影",
+      "status": "approved"
+    },
+    "commands.toggleSidebar": {
+      "text": "切换侧边栏",
+      "status": "approved"
+    },
+    "commands.toggleStrikethrough": {
+      "text": "切换删除线",
+      "status": "approved"
+    },
+    "commands.toggleUnderline": {
+      "text": "切换下划线",
+      "status": "approved"
+    },
+    "commands.toggleWorkbenchSplit": {
+      "text": "切换工作台分屏",
+      "status": "approved"
+    },
+    "commands.top": {
+      "text": "顶部…",
+      "status": "approved"
+    },
+    "commands.transformToLowercase": {
+      "text": "转为小写",
+      "status": "approved"
+    },
+    "commands.transformToUppercase": {
+      "text": "转为大写",
+      "status": "approved"
+    },
+    "commands.undo": {
+      "text": "撤销",
+      "status": "approved"
+    },
+    "commands.ungroup": {
+      "text": "取消编组",
+      "status": "approved"
+    },
+    "commands.ungroupPanes": {
+      "text": "取消窗格分组",
+      "status": "approved"
+    },
+    "commands.union": {
+      "text": "并集",
+      "status": "approved"
+    },
+    "commands.updateFromDefaultBranch": {
+      "text": "从默认分支更新",
+      "status": "approved"
+    },
+    "commands.updateSource": {
+      "text": "更新源",
+      "status": "approved"
+    },
+    "commands.verticalDistribution": {
+      "text": "垂直分布…",
+      "status": "approved"
+    },
+    "commands.verticalItemAlignment": {
+      "text": "垂直子项对齐…",
+      "status": "approved"
+    },
+    "commands.viewCanvas": {
+      "text": "查看画布",
+      "status": "approved"
+    },
+    "commands.viewCode": {
+      "text": "查看代码",
+      "status": "approved"
+    },
+    "commands.viewTokens": {
+      "text": "查看 Tokens",
+      "status": "approved"
+    },
+    "commands.workflows": {
+      "text": "工作流…",
+      "status": "approved"
+    },
+    "commands.wrapContents": {
+      "text": "内容换行",
+      "status": "approved"
+    },
+    "commands.zoomIn": {
+      "text": "放大",
+      "status": "approved"
+    },
+    "commands.zoomOut": {
+      "text": "缩小",
+      "status": "approved"
+    },
+    "commands.zoomTo100": {
+      "text": "缩放到 100%",
+      "status": "approved"
+    },
+    "commands.zoomToFit": {
+      "text": "缩放至适应",
+      "status": "approved"
+    },
+    "commands.zoomToSelection": {
+      "text": "缩放到选中项",
       "status": "approved"
     }
   }
