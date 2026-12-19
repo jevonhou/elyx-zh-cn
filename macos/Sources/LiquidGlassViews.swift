@@ -107,6 +107,10 @@ private struct OverviewPageView: View {
         SourceRunningNotice(store: store)
           .padding(.top, 10)
           .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+      } else if let update = store.updateChecker.visibleBannerUpdate {
+        UpdateAvailableNotice(update: update, store: store)
+          .padding(.top, 10)
+          .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
       }
 
       Spacer(minLength: 14)
@@ -146,6 +150,7 @@ private struct OverviewPageView: View {
     }
     .padding(.horizontal, 34)
     .animation(HelperMotion.stateSpring(reduceMotion: reduceMotion), value: store.sourceRunningConflict)
+    .animation(HelperMotion.stateSpring(reduceMotion: reduceMotion), value: store.updateChecker.visibleBannerUpdate)
     .animation(HelperMotion.stateSpring(reduceMotion: reduceMotion), value: store.isBusy)
     .animation(HelperMotion.stateSpring(reduceMotion: reduceMotion), value: store.showingRestoreConfirm)
     .animation(.easeOut(duration: 0.2), value: store.feedback?.id)
@@ -206,6 +211,56 @@ private struct SourceRunningNotice: View {
     .overlay(
       RoundedRectangle(cornerRadius: 12, style: .continuous)
         .strokeBorder(Color.orange.opacity(0.24), lineWidth: 0.75)
+    )
+  }
+}
+
+private struct UpdateAvailableNotice: View {
+  let update: AvailableUpdate
+  @Bindable var store: HelperStore
+
+  var body: some View {
+    HStack(spacing: 8) {
+      Image(systemName: "arrow.down.circle.fill")
+        .font(.system(size: 12))
+        .foregroundStyle(Color.accentColor)
+      Text("发现新版本 v\(update.version)")
+        .font(.system(size: 12.5, weight: .medium))
+        .monospacedDigit()
+      Spacer(minLength: 0)
+      Button("前往下载") {
+        if !store.updateChecker.openDownloadPage() {
+          store.feedback = FeedbackMessage(
+            text: "无法打开浏览器，请稍后重试。",
+            isWarning: true,
+            scopeTab: .overview
+          )
+        }
+      }
+      .buttonStyle(.bordered)
+      .controlSize(.small)
+      .disabled(store.isShuttingDown || store.fatalError != nil)
+      Button {
+        store.updateChecker.dismissBanner()
+      } label: {
+        Image(systemName: "xmark")
+          .font(.system(size: 10, weight: .semibold))
+          .foregroundStyle(.secondary)
+          .frame(width: 20, height: 20)
+      }
+      .buttonStyle(.plain)
+      .accessibilityLabel("暂时忽略更新提示")
+    }
+    .padding(.leading, 14)
+    .padding(.trailing, 8)
+    .padding(.vertical, 7)
+    .background(
+      RoundedRectangle(cornerRadius: 12, style: .continuous)
+        .fill(Color.accentColor.opacity(0.1))
+    )
+    .overlay(
+      RoundedRectangle(cornerRadius: 12, style: .continuous)
+        .strokeBorder(Color.accentColor.opacity(0.22), lineWidth: 0.75)
     )
   }
 }

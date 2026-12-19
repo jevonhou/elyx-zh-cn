@@ -37,6 +37,7 @@ final class HelperStore {
   enum IncompleteCheck { case idle, checking, finished }
   private(set) var incompleteCheck = IncompleteCheck.idle
   var showingLogsSheet = false
+  let updateChecker = UpdateChecker()
 
   private struct PendingRestoreTarget {
     let destinationAppPath: String
@@ -105,6 +106,8 @@ final class HelperStore {
         deferredAutoRefresh = false
         startEventStream(generation: gen)
         await refresh(fromPoll: false, generation: gen)
+        guard gen == sessionGeneration, !isShuttingDown else { return }
+        updateChecker.checkSilentlyIfNeeded()
       } catch {
         guard gen == sessionGeneration, !isShuttingDown else { return }
         isBooting = false
@@ -151,6 +154,7 @@ final class HelperStore {
       isShuttingDown = true
       sessionGeneration += 1
       refreshSequence += 1
+      updateChecker.cancel(disableFutureChecks: true)
       pollTask?.cancel()
       pollTask = nil
       autoRefreshDebounceTask?.cancel()

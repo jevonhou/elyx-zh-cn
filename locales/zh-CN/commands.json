@@ -488,7 +488,7 @@
       "status": "approved"
     },
     "commands.imageTokens": {
-      "text": "图片 Tokens",
+      "text": "图片 Token",
       "status": "approved"
     },
     "commands.implicitlyCreateRanges": {
@@ -636,7 +636,7 @@
       "status": "approved"
     },
     "commands.newTokensFile": {
-      "text": "新建 Tokens 文件…",
+      "text": "新建 Token 文件…",
       "status": "approved"
     },
     "commands.newUntitledElyxFile": {
@@ -652,7 +652,7 @@
       "status": "approved"
     },
     "commands.nudgeDownLarge": {
-      "text": "向下大步微调",
+      "text": "大步下移",
       "status": "approved"
     },
     "commands.nudgeHorizontally": {
@@ -664,7 +664,7 @@
       "status": "approved"
     },
     "commands.nudgeLeftLarge": {
-      "text": "向左大步微调",
+      "text": "大步左移",
       "status": "approved"
     },
     "commands.nudgeRight": {
@@ -672,7 +672,7 @@
       "status": "approved"
     },
     "commands.nudgeRightLarge": {
-      "text": "向右大步微调",
+      "text": "大步右移",
       "status": "approved"
     },
     "commands.nudgeUp": {
@@ -680,7 +680,7 @@
       "status": "approved"
     },
     "commands.nudgeUpLarge": {
-      "text": "向上大步微调",
+      "text": "大步上移",
       "status": "approved"
     },
     "commands.nudgeVertically": {
@@ -1284,7 +1284,7 @@
       "status": "approved"
     },
     "commands.viewTokens": {
-      "text": "查看 Tokens",
+      "text": "查看 Token",
       "status": "approved"
     },
     "commands.workflows": {

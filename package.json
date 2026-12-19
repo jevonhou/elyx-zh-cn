@@ -16,6 +16,7 @@
     "test": "npm run build && node --test dist/tests/**/*.test.js",
     "test:unit": "npm run build && node --test dist/tests/unit/**/*.test.js",
     "test:integration": "npm run build && node --test dist/tests/integration/**/*.test.js",
+    "test:macos": "bash scripts/test-update-checker.sh",
     "gui": "npm run build && node dist/src/cli/index.js gui",
     "build:mac-app": "bash scripts/build-macos-gui-app.sh",
     "package:release": "bash scripts/package-release.sh",

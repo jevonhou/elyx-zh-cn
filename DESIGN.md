@@ -55,7 +55,7 @@ rounded:
 - **角色分工**：
   - 画布背景（`canvas-light` / 系统 `windowBackgroundColor`）：浅色纯净浅灰白、深色沉稳暗灰，与卡片形成温和层次。
   - 内容卡片表面（`surface-light` / 深色 `Color.white.opacity(0.055)`）：纯实底承载状态与设置信息，绝不叠加半透玻璃。
-  - 强调色（系统 `accentColor` / `accent-light` / `accent-dark`）：仅用于主页唯一主操作按钮与正常状态指示点。
+  - 强调色（系统 `accentColor` / `accent-light` / `accent-dark`）：仅用于主页唯一主操作按钮、正常状态指示点与低优先级新版本提示条轻底色。
   - 语义告警与危险色（`warning-*` / `danger-*`）：仅用于运行冲突提醒、异常日志与「还原为英文」确认按钮。
 
 ## Typography
@@ -68,8 +68,8 @@ rounded:
 
 - **原生固定窗口**：恒定 `460 × 520`，全程零滚动条、零跳宽度。
 - **顶部 Unified Toolbar**：采用极简原生 `NSToolbarDelegate`（`toolbarStyle = .unified`），清空顶栏中央留白，仅在右上角放置一枚官方原生 Liquid Glass 圆形工具栏按钮（主页态 `ellipsis` 横向三点进设置，设置态 `xmark` 返回主页；居中仅在设置页浮现 `13.5pt`「设置」小标题）；不放多余手动刷新按钮（靠系统事件自动静默刷新 + `⌘R` 兜底）。
-- **主页构图**：顶部冲突提示（按需浮现）→ `68×68pt` 流体丝带「文」主标 → 结果优先大标题与副标题 → 单张双行状态实底卡 → 唯一主操作按钮 → 轻盈平铺次操作行 → 固定高度反馈槽。
-- **设置页构图**：两张等宽实底分组卡（卡 1：路径与环境元数据；卡 2：重新汉化、兼容性检查、未完成操作检查、运行日志 Sheet 入口），一屏完整呈现。
+- **主页构图**：顶部通知槽（优先展示原版运行冲突提示，无冲突时按需浮现可忽略的新版本提示条）→ `68×68pt` 流体丝带「文」主标 → 结果优先大标题与副标题 → 单张双行状态实底卡 → 唯一主操作按钮 → 轻盈平铺次操作行 → 固定高度反馈槽。
+- **设置页构图**：两张等宽实底分组卡（卡 1：路径与环境元数据，`pathRow 38pt` / `metaRow 36pt`；卡 2：最多 5 行——重新汉化、兼容性检查、未完成操作检查、助手更新、运行日志 Sheet 入口，单行 `38pt`，分组间距 `10pt`），在 `460×520` 窗口内留足 2 行底部反馈余量，一屏完整呈现。
 - **Web 浏览器端**：`main` 固定透明 6px 滚动条槽与左右对称留白，消除展开/收起跳宽度；滚动时顶栏平滑浮现分隔线与标题。
 
 ## Elevation & Depth
@@ -94,7 +94,8 @@ rounded:
 | 进度读数 | `macos/Sources/HelperPresentation.swift`、`LiquidGlassViews.swift` | 已知阶段时左侧为短阶段名，右侧为等宽数字步数。运行中的进度取阶段中点，`5/5` 显示 90%。未知进度时滑块宽 36%，左端在轨道宽度的 0–64% 内往返，减弱动态时居中。收尾显示「正在更新副本状态」 |
 | 平铺次操作行 | `macos/Sources/LiquidGlassViews.swift` | 无框 SF Symbol + 动词文字按钮（常态无背景框保住呼吸感，hover 浮现 `6%` 胶囊高亮，间距 `10pt`）；运行中显示 `power` 退出中文版 / `folder` 在 Finder 中显示，未运行显示 `folder` 在 Finder 中显示 / `arrow.counterclockwise` 还原为英文（低频「重新汉化」收纳至设置页）；复制类瞬时提示 2 秒自动淡出且按页面隔离不跨页泄漏 |
 | 内联还原确认 | `macos/Sources/LiquidGlassViews.swift` | 与状态卡同宽的实底卡。标题「将中文副本还原为英文版？」用 `13.5pt medium`。说明「官方原版不受影响。英文副本将保留在当前位置，再次汉化需另选位置。」用 `12pt secondary`，最多两行。操作为「取消」和红色危险主按钮「还原为英文」 |
-| 设置分组卡与行操作 | `macos/Sources/SettingsGlassView.swift` | 标准实底白卡 + `16pt` 内缩分割线，上下两组纯文字标题统一左缘对齐（无冗余装饰图标）；路径点击复制并悬停展示全路径；「更改」「重新汉化」与两个「检查」均用右侧原生 `.bordered` 小按钮。副本位置不可改时禁用并用 `.help` 说明原因。未完成操作在原行显示结果，只有「运行日志」整行可点击并显示 `chevron.right` |
+| 发现新版本提示条 | `macos/Sources/LiquidGlassViews.swift`、`UpdateChecker.swift` | 仅在无原版运行冲突且发现更新稳定版时出现（低优先级于 `SourceRunningNotice`）；使用 `accentColor` `10%` 轻底 + `22%` 描边、`12pt` 圆角，提供「前往下载」与按 `tagName` 暂时忽略的 `xmark` 按钮，打开目标严格限定为对应仓库 Release 标签页 |
+| 设置分组卡与行操作 | `macos/Sources/SettingsGlassView.swift` | 标准实底白卡 + `16pt` 内缩分割线，上下两组纯文字标题统一左缘对齐（无冗余装饰图标）；路径点击复制并悬停展示全路径；「更改」「重新汉化」、两个「检查」与「助手更新」（检查 / 前往下载）均用右侧原生 `.bordered` 小按钮。副本位置不可改时禁用并用 `.help` 说明原因。未完成操作与助手更新均在原行反馈，只有「运行日志」整行可点击并显示 `chevron.right` |
 | 运行日志弹窗 | `macos/Sources/SettingsGlassView.swift` | 原生 `420×360` Sheet，时间戳使用等宽数字与 `.secondary`，正文使用可选中的常规系统字体，统计数量用千分位，提供原生 `.bordered` 复制/清空与 `.borderedProminent` 完成按钮 |
 
 ## Do's and Don'ts
@@ -125,6 +126,7 @@ rounded:
 | 原生设置页与日志弹窗 | `macos/Sources/SettingsGlassView.swift` | 代码优先 |
 | 原生动效与展示格式化 | `macos/Sources/HelperPresentation.swift` | 代码优先 |
 | 窗口 Unified Toolbar 与系统监听 | `macos/Sources/ElyxZhHelperApp.swift` | 代码优先 |
+| 只读更新检查状态机 | `macos/Sources/UpdateChecker.swift` | 代码优先 |
 | Web 工作台主题与动效 tokens | `src/gui/web/app.css` | 代码优先 |
 
 ## Verification & Gaps

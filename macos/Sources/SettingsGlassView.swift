@@ -4,7 +4,7 @@ struct SettingsPageView: View {
   @Bindable var store: HelperStore
 
   var body: some View {
-    VStack(spacing: 14) {
+    VStack(spacing: 10) {
       // Group 1: Standard macOS System Settings solid content card (no glass on content rows)
       VStack(spacing: 0) {
         pathRow(
@@ -61,6 +61,21 @@ struct SettingsPageView: View {
         }
         insetDivider
         SettingsActionRow(
+          title: "助手更新",
+          buttonTitle: store.updateChecker.availableUpdate != nil ? "前往下载" : "检查",
+          disabled: store.isShuttingDown || store.fatalError != nil || store.updateChecker.isChecking,
+          note: store.updateChecker.settingsNote,
+          isWarning: store.updateChecker.isSettingsWarning
+        ) {
+          guard !store.isShuttingDown, store.fatalError == nil else { return }
+          if store.updateChecker.availableUpdate != nil {
+            store.updateChecker.openDownloadPage()
+          } else {
+            store.updateChecker.checkForUpdates(userInitiated: true)
+          }
+        }
+        insetDivider
+        SettingsActionRow(
           title: "运行日志",
           buttonTitle: nil,
           disabled: false,
@@ -89,9 +104,9 @@ struct SettingsPageView: View {
 
       Spacer(minLength: 0)
     }
-    .padding(.top, 18)
+    .padding(.top, 10)
     .padding(.horizontal, 26)
-    .padding(.bottom, 16)
+    .padding(.bottom, 10)
     .animation(.easeOut(duration: 0.2), value: store.feedback?.id)
   }
 
@@ -130,7 +145,7 @@ struct SettingsPageView: View {
         .help(restriction ?? "更改\(title)")
     }
     .padding(.horizontal, 16)
-    .frame(height: 44)
+    .frame(height: 38)
   }
 
   private func metaRow(title: String, value: String) -> some View {
@@ -147,7 +162,7 @@ struct SettingsPageView: View {
         .truncationMode(.tail)
     }
     .padding(.horizontal, 16)
-    .frame(height: 42)
+    .frame(height: 36)
   }
 }
 
@@ -209,7 +224,7 @@ private struct SettingsActionRow: View {
       trailing()
     }
     .padding(.horizontal, 16)
-    .frame(height: 44)
+    .frame(height: 38)
   }
 }
 

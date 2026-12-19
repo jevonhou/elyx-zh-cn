@@ -88,6 +88,7 @@ swiftc -O \
   -o "${MACOS_DIR}/ElyxZhHelper" \
   "${REPO_ROOT}/macos/Sources/BackendModels.swift" \
   "${REPO_ROOT}/macos/Sources/NodeRuntimeResolver.swift" \
+  "${REPO_ROOT}/macos/Sources/UpdateChecker.swift" \
   "${REPO_ROOT}/macos/Sources/BackendClient.swift" \
   "${REPO_ROOT}/macos/Sources/HelperStore.swift" \
   "${REPO_ROOT}/macos/Sources/HelperPresentation.swift" \

@@ -344,6 +344,9 @@ final class ElyxGuiAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
     if menuItem.action == #selector(handleRefresh(_:)) {
       return !store.isLocked
     }
+    if menuItem.action == #selector(handleCheckForUpdates(_:)) {
+      return store.fatalError == nil && !store.isShuttingDown && shutdownPhase == .idle
+    }
     return true
   }
 
@@ -357,6 +360,11 @@ final class ElyxGuiAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
       withTitle: "设置…",
       action: #selector(handleToggleSettings(_:)),
       keyEquivalent: ","
+    )
+    appMenu.addItem(
+      withTitle: "检查更新…",
+      action: #selector(handleCheckForUpdates(_:)),
+      keyEquivalent: ""
     )
     appMenu.addItem(
       withTitle: "刷新状态",
@@ -403,6 +411,12 @@ final class ElyxGuiAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
 
   @objc private func handleRefresh(_ sender: Any?) {
     store.requestManualRefresh()
+  }
+
+  @objc private func handleCheckForUpdates(_ sender: Any?) {
+    guard store.fatalError == nil, !store.isShuttingDown, shutdownPhase == .idle else { return }
+    showSettingsTab(sender)
+    store.updateChecker.checkForUpdates(userInitiated: true)
   }
 
   @objc private func showOverviewTab(_ sender: Any?) {

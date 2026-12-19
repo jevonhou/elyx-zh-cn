@@ -3,6 +3,7 @@ node_modules/
 dist/
 dist-app/
 dist-release/
+dist-promo/
 *.tsbuildinfo
 
 # Local caches, logs & private reports (NEVER commit extracted official assets)

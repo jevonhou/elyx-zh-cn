@@ -12,7 +12,7 @@
 | macOS 平台层 | 路径准入、官方/补丁签名校验、进程检测、快照/暂存复制 | `src/platform/macos/` | 被 `application` 消费 |
 | 应用与 CLI | 用例编排、`inspect/extract/diff/verify/apply/restore/recover/gui` 入口 | `src/application/`、`src/cli/` | 驱动核心与 GUI 服务 |
 | GUI 后端与网页 | 单一真相源 `GuiService`（`capabilities` + 排空停机）、回环 HTTP/SSE 服务与浏览器工作台 | `src/gui/`、`src/gui/web/` | 供浏览器模式与原生桌面端共同消费 |
-| macOS 原生客户端 | 7 个 Swift 模块（DTO / 生命周期客户端 / 状态中心 / 展示与动效 / 视图 / 设置 / AppKit 窗口） | `macos/Sources/` | 通过 `--native` 私有 `stdin` 握手调用 CLI 后端 |
+| macOS 原生客户端 | 9 个 Swift 模块（DTO / Node 运行时定位 / 生命周期客户端 / 状态中心 / 只读更新检查 / 展示与动效 / 视图 / 设置 / AppKit 窗口） | `macos/Sources/` | 通过 `--native` 私有 `stdin` 握手调用 CLI 后端 |
 
 ## 数据与接口流向
 
@@ -48,7 +48,7 @@
 | 职责/模块 | 允许依赖 | 禁止方向 | 检查入口 |
 |---|---|---|---|
 | `src/core/*` | 仅同层与标准库 | 禁止依赖 `platform` / `gui` / `cli` | `npm run typecheck` + `scan-entropy.mjs` |
-| `macos/Sources/*` | 仅调用本地回环 `/api/*` 与原生 AppKit/SwiftUI | 禁止解析 HTML 模板或链接 `WebKit` | `scripts/build-macos-gui-app.sh` + `gui-server.test.ts` |
+| `macos/Sources/*` | 本地回环 `/api/*`、原生 AppKit/SwiftUI，以及仅限 `UpdateChecker.swift` 的只读公开 `GET https://api.github.com/repos/jevonhou/elyx-zh-cn/releases/latest` | 禁止解析 HTML 模板或链接 `WebKit`；禁止其他模块发起外部网络请求、上报遥测或自动下载执行远端产物 | `scripts/build-macos-gui-app.sh` + `gui-server.test.ts` |
 | `src/gui/web/*` | 仅消费 `/api/*` 与 `capabilities` | 禁止保留已废弃的 `WKWebView` 消息桥 | `scan-visual.mjs` + `scan-ux-motion.mjs` |
 | 公开仓库 | 仅纯中文词典、SHA-256 指纹与自研代码 | 禁止写入官方英文原句、官方二进制或商标图标 | 词典 schema 测试（`npm test`） |
 
