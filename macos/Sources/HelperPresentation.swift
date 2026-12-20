@@ -354,11 +354,25 @@ extension HelperStore {
   }
 
   var showReapplyLocalization: Bool {
-    guard let cap = dashboard?.capabilities else { return false }
-    return isManagedReady && cap.canApply && !cap.canQuitManaged && !isRepairingState
+    canRevealManaged && !isRepairingState
   }
 
-  var canReapplyLocalization: Bool { !isLocked && showReapplyLocalization }
+  var reapplyRestriction: String? {
+    guard showReapplyLocalization, let dashboard else { return nil }
+    let cap = dashboard.capabilities
+    if isLocked { return "当前有正在执行的操作，请稍后再试。" }
+    if dashboard.managed.liveState == "modified" {
+      return "中文副本已被外部修改，请先核查后再重新汉化。"
+    }
+    if cap.canQuitManaged { return "请先退出正在运行的中文版，再重新汉化。" }
+    if !cap.canApply { return "当前环境暂不支持重新汉化，请检查上方原版或副本状态。" }
+    return nil
+  }
+
+  var canReapplyLocalization: Bool {
+    guard let cap = dashboard?.capabilities else { return false }
+    return !isLocked && isManagedReady && showReapplyLocalization && cap.canApply && !cap.canQuitManaged
+  }
 
   var destinationChangeRestriction: String? {
     guard dashboard?.capabilities.canChangeDestination == false else { return nil }

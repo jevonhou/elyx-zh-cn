@@ -20,7 +20,7 @@ struct SettingsModalSheetView: View {
           .transition(.opacity)
       }
     }
-    .frame(width: 416, height: 450)
+    .frame(width: 416, height: store.showReapplyLocalization ? 436 : 400)
     .animation(HelperMotion.crossfade(reduceMotion: reduceMotion), value: store.showingLogsInSettings)
     .onChange(of: store.showingLogsInSettings) { _, showingLogs in
       if !showingLogs {
@@ -184,7 +184,8 @@ struct SettingsPageView: View {
             SettingsActionRow(
               title: "重新汉化",
               buttonTitle: "重新汉化",
-              disabled: !store.canReapplyLocalization
+              disabled: !store.canReapplyLocalization,
+              buttonHelp: store.reapplyRestriction ?? "重新汉化中文副本"
             ) {
               store.runReapplyFromSettings()
             }
@@ -340,6 +341,7 @@ private struct SettingsActionRow: View {
   let disabled: Bool
   var note: String? = nil
   var isWarning = false
+  var buttonHelp: String? = nil
   let action: () -> Void
   @State private var isHovered = false
 
@@ -351,6 +353,7 @@ private struct SettingsActionRow: View {
           .controlSize(.small)
           .accessibilityLabel(title)
           .disabled(disabled)
+          .help(buttonHelp ?? title)
       }
     } else {
       Button(action: action) {

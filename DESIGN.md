@@ -27,7 +27,7 @@ spacing:
   window-width: "460px"
   window-height: "500px"
   settings-sheet-width: "416px"
-  settings-sheet-height: "450px"
+  settings-sheet-height: "400px / 436px"
   page-pad-x: "34px"
   settings-pad-x: "16px"
   card-pad-x: "16px"
@@ -47,7 +47,7 @@ rounded:
 ### 范围与依据
 
 - **产品与主要用户**：为 macOS 正版 Elyx 设计师提供零门槛、安全可回滚的简体中文汉化体验。
-- **适用平台**：主力交付为 macOS 26+ (Apple Silicon) 原生 SwiftUI 桌面端（`460×500` 固定主窗口 + `416×450` 原生设置模态弹窗）；辅助交付为 `elyx-zh gui` 浏览器工作台（`src/gui/web/`）。
+- **适用平台**：主力交付为 macOS 26+ (Apple Silicon) 原生 SwiftUI 桌面端（`460×500` 固定主窗口 + `416×400/436` 原生设置模态弹窗）；辅助交付为 `elyx-zh gui` 浏览器工作台（`src/gui/web/`）。
 - **视觉方向**：严格遵循 **Apple macOS 26/27 Liquid Glass HIG** —— **纯净实底内容层 × 仅悬浮控制层使用原生液态玻璃**，克制、锐利、零噪音。
 - **不采用的风格**：禁止全屏半透明毛玻璃底板、禁止玻璃叠玻璃、禁止手写实色渐变覆盖系统 `.glassProminent` 材质、禁止 AI 星星（`sparkles`）等模板装饰与「A/文」廉价双块图标。
 - **品牌识别**：独立原创「深海午夜蓝 → 极光冰蓝 + 珍珠白立体流体丝带『文』」超椭圆图标（`macos/Resources/AppIcon-1024.png` / `AppIcon-Hero.png`），统一用于 Dock、Finder、`⌘Tab` 与主页正中主标。
@@ -69,7 +69,7 @@ rounded:
 
 ## Layout
 
-- **单主窗 + 原生小模态 Sheet**：唯一主窗口恒定 `460 × 500`（零 `NSToolbar`、仅左上角标准系统红黄绿灯，无第二套窗口红绿灯）；「设置」以原生 `.sheet` 模态弹窗（`416 × 450`）附着于主窗口内弹出（四周保留微暗主窗边，顶部左侧标题「设置」、右侧原生 `.borderedProminent`「完成」按钮，支持 `⌘,` / `⌘2` 打开、`Esc` 逐层返回/收起）。
+- **单主窗 + 原生小模态 Sheet**：唯一主窗口恒定 `460 × 500`（零 `NSToolbar`、仅左上角标准系统红黄绿灯，无第二套窗口红绿灯）；「设置」以原生 `.sheet` 模态弹窗（`416 × 400` 4 行态 / `416 × 436` 5 行态，随内容紧凑贴合零大块留白）附着于主窗口内弹出（四周保留微暗主窗边，顶部左侧标题「设置」、右侧原生 `.borderedProminent`「完成」按钮，支持 `⌘,` / `⌘2` 打开、`Esc` 逐层返回/收起）。
 - **主页构图**：顶部通知槽（优先展示原版运行冲突提示，无冲突时按需浮现可忽略的新版本提示条）→ `68×68pt` 流体丝带「文」主标 → 结果优先大标题与副标题 → 单张双行状态实底卡 → 唯一主操作按钮 → 轻盈平铺次操作行（含「设置」入口，点击弹出设置模态窗）→ 固定高度反馈槽。
 - **设置模态窗构图**：顶部栏自然高度（水平 `16pt`、垂直 `11pt` 内边距；左「设置」、右蓝色「完成」）+ 两张实底分组卡（`12pt` 圆角，卡 1：`pathRow 36pt` / `metaRow 32pt`，存在原版不兼容或副本路径冲突时在对应路径行下方就地展开紧凑告警；卡 2：最多 5 行，单行 `36pt`，分组间距 `10pt`），常驻 4–5 行一屏直出（`.scrollBounceBehavior(.basedOnSize)` 仅在叠加告警或反馈时优雅轻滚防裁切）；点「运行日志 ›」在同模态窗内页切换（左上角 `< 设置` 返回，杜绝双层 Sheet 套娃）。
 - **Web 浏览器端**：`main` 固定透明 6px 滚动条槽与左右对称留白，消除展开/收起跳宽度；滚动时顶栏平滑浮现分隔线与标题。
@@ -90,7 +90,7 @@ rounded:
 
 | 组件 | 代码入口 | 规则与状态 |
 |---|---|---|
-| 设置小模态弹窗与内页日志 | `macos/Sources/ElyxZhHelperApp.swift`、`SettingsGlassView.swift`、`LiquidGlassViews.swift` | 主窗口彻底移除 `NSToolbar`，次操作行提供无框 `slider.horizontal.3` + `设置` 入口（支持 `⌘,` / `⌘2`）；点击弹出 `416×450` 原生 `.sheet` 模态弹窗（左「设置」、右蓝色「完成」），无第二排红绿灯；点击「运行日志 ›」在同弹窗内页切入（左上角 `< 设置` 返回，右上角复制/清空/完成），`Esc` 逐层返回/收起；触发「重新汉化」或「检查汉化兼容性」自动关闭弹窗展示主窗进度 |
+| 设置小模态弹窗与内页日志 | `macos/Sources/ElyxZhHelperApp.swift`、`SettingsGlassView.swift`、`LiquidGlassViews.swift` | 主窗口彻底移除 `NSToolbar`，次操作行提供无框 `slider.horizontal.3` + `设置` 入口（支持 `⌘,` / `⌘2`）；点击弹出 `416×400/436` 原生 `.sheet` 模态弹窗（左「设置」、右蓝色「完成」），无第二排红绿灯；非修复态下只要存在受管副本（含 `ok` 与 `modified`），「重新汉化」常驻显示并在运行中、被外部修改、不可应用或任务锁定态置灰提示原因；点击「运行日志 ›」在同弹窗内页切入（左上角 `< 设置` 返回，右上角复制/清空/完成），`Esc` 逐层返回/收起；触发「重新汉化」或「检查汉化兼容性」自动关闭弹窗展示主窗进度 |
 | 双行状态卡 | `macos/Sources/LiquidGlassViews.swift` | 右侧读数采用标准 macOS 右对齐（贴齐 `16pt` 分割线右端）。正常与中性状态用 `6pt` 实心点，只有告警保留淡色外圈 |
 | 主操作与进度融合区 | `macos/Sources/LiquidGlassViews.swift` | 常态为原生 `.glassProminent` 胶囊；仅真实耗时任务（`apply`/`restore`/`verify`/`recover`）原位形变为 `244×56pt` 纤细进度胶囊（`4pt` 进度条，上下对称留白）；瞬时系统动作（打开访达/前往应用/退出应用）静默执行不闪进度条 |
 | 进度读数 | `macos/Sources/HelperPresentation.swift`、`LiquidGlassViews.swift` | 已知阶段时左侧为短阶段名，右侧为等宽数字步数。运行中的进度取阶段中点，`5/5` 显示 90%。未知进度时滑块宽 36%，左端在轨道宽度的 0–64% 内往返，减弱动态时居中。收尾显示「正在更新副本状态」 |
@@ -98,7 +98,7 @@ rounded:
 | 内联还原确认 | `macos/Sources/LiquidGlassViews.swift` | 与状态卡同宽的实底卡。标题「将中文副本还原为英文版？」用 `13.5pt medium`。说明「官方原版不受影响。英文副本将保留在当前位置，再次汉化需另选位置。」用 `12pt secondary`，最多两行。操作为「取消」和红色危险主按钮「还原为英文」 |
 | 发现新版本提示条 | `macos/Sources/LiquidGlassViews.swift`、`UpdateChecker.swift` | 仅在无原版运行冲突且发现更新稳定版时出现（低优先级于 `SourceRunningNotice`）；使用 `accentColor` `10%` 轻底 + `22%` 描边、`12pt` 圆角，提供「前往下载」与按 `tagName` 暂时忽略的 `xmark` 按钮，打开目标严格限定为对应仓库 Release 标签页 |
 | 设置分组卡与行操作 | `macos/Sources/SettingsGlassView.swift` | 标准实底白卡（`12pt` 圆角）+ `14pt` 内缩分割线，上下两组纯文字标题统一左缘对齐（无冗余装饰图标）；路径点击复制并悬停展示全路径，若存在原版不兼容或副本位置冲突则在对应路径行下方就地展示橙色校验原因；「更改」「重新汉化」、两个「检查」与「助手更新」（检查 / 前往下载）均用右侧原生 `.bordered` 小按钮。副本位置不可改时禁用并用 `.help` 说明原因。未完成操作与助手更新均在原行反馈，只有「运行日志」整行可点击并显示 `chevron.right` |
-| 内页运行日志 | `macos/Sources/SettingsGlassView.swift` | 在同一 `416×450` 设置模态弹窗内页切入（杜绝双层 Sheet 套娃），顶栏左侧 `< 设置` 返回，右侧提供原生 `.bordered` 复制/清空与 `.borderedProminent` 完成按钮；「复制」仅使用按钮态可重置 1.8s 反馈（离开日志页自动复位，不写入设置页 toast），任务执行期间禁用「清空」防止丢失在途日志；时间戳使用等宽数字与 `.secondary`，正文使用可选中的常规系统字体，统计数量用千分位 |
+| 内页运行日志 | `macos/Sources/SettingsGlassView.swift` | 在同一 `416×400/436` 设置模态弹窗内页切入（杜绝双层 Sheet 套娃），顶栏左侧 `< 设置` 返回，右侧提供原生 `.bordered` 复制/清空与 `.borderedProminent` 完成按钮；「复制」仅使用按钮态可重置 1.8s 反馈（离开日志页自动复位，不写入设置页 toast），任务执行期间禁用「清空」防止丢失在途日志；时间戳使用等宽数字与 `.secondary`，正文使用可选中的常规系统字体，统计数量用千分位 |
 
 ## Do's and Don'ts
 
@@ -139,4 +139,4 @@ rounded:
 | 既有基线的静态视觉与动效扫描 | `preflight-visual` + `craft-ux-motion` + `preflight-fonts` | `PASS`（全 0 findings） |
 | 旧版双页基线的原生浅色实屏 | 既有双页版主页、设置页、顶栏像素对齐（≤ 0.5pt） | `PASS`（2026-12-19 已实屏验收并经用户确认） |
 | 旧版双页基线的原生深色实屏 | 切换 macOS 深色外观实拍旧版主页与设置页 | `PASS`（旧版主页与设置页对比度、暗色液态玻璃边光与主标阴影通过） |
-| 本轮单主窗 + 模态弹窗实屏 | `dist-app/Elyx 汉化助手.app` 浅色实机运行主窗口与 `416×450` 设置模态弹窗叠加态（更新 `docs/images/helper-home-light.png` 与 `helper-settings-light.png`）+ `npm run test:macos` 单元测试 | `PASS`（浅色实屏与原生单元测试通过；本轮深色模态弹窗实屏与真实还原/重新汉化写操作未重复执行；`scan-visual.mjs` 不覆盖 Swift） |
+| 本轮单主窗 + 紧凑模态弹窗实屏 | `dist-app/Elyx 汉化助手.app` 浅色实机运行主窗口（`460×500`）与收紧后的 `416×436` 设置模态弹窗 5 行叠加态（更新 `docs/images/helper-settings-light.png`）+ `npm run test:macos` 单元测试 | `PASS`（浅色实屏 5 行零大留白与原生单元测试通过；历史 `416×450` 弹窗记录已被本轮收紧版取代；本轮深色模态弹窗实屏与真实还原/重新汉化写操作未重复执行；`scan-visual.mjs` 不覆盖 Swift） |
