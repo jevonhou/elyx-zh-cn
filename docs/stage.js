@@ -9,9 +9,10 @@
 
   const winEl = document.getElementById("demo-window");
   const winTitle = document.getElementById("demo-win-title");
+  const copyDot = document.getElementById("demo-copy-dot");
   const copyStatusText = document.getElementById("demo-copy-status-text");
   const btnLabel = document.getElementById("demo-btn-label");
-  const btnSpark = stage.querySelector(".btn-icon-spark");
+  const btnGlobe = stage.querySelector(".btn-icon-globe");
   const btnOpen = stage.querySelector(".btn-icon-open");
   const stepName = document.getElementById("demo-step-name");
   const stepCount = document.getElementById("demo-step-count");
@@ -27,11 +28,11 @@
   const durations = [6200, 6600, 5000];
   const staticTimes = [5200, 5400, 2600];
   const applySteps = [
-    ["备份原版快照", "1/5"],
-    ["解析界面结构", "2/5"],
-    ["写入简体中文", "3/5"],
-    ["重建应用包", "4/5"],
-    ["校验本地签名", "5/5"],
+    ["准备独立副本", "1/5"],
+    ["校验签名与规则", "2/5"],
+    ["备份并汉化", "3/5"],
+    ["校验并签名", "4/5"],
+    ["保存中文副本", "5/5"],
   ];
 
   const params = new URLSearchParams(window.location.search);
@@ -79,24 +80,27 @@
       lastWinPhase = phase;
       winEl.dataset.phase = phase;
       if (phase === "idle" || phase === "aim" || phase === "press") {
-        winTitle.textContent = "Elyx 汉化助手";
-        copyStatusText.textContent = "待生成";
+        winTitle.textContent = "准备生成中文版";
+        copyStatusText.textContent = "尚未生成";
+        if (copyDot) copyDot.classList.add("is-neutral");
         btnLabel.textContent = "生成中文版";
-        if (btnSpark) btnSpark.toggleAttribute("hidden", false);
+        if (btnGlobe) btnGlobe.toggleAttribute("hidden", false);
         if (btnOpen) btnOpen.toggleAttribute("hidden", true);
         if (secDoneItems) secDoneItems.toggleAttribute("hidden", true);
-        winFoot.textContent = "仅创建独立副本，保留官方原版";
+        winFoot.textContent = "官方原版保持不变，汉化将在独立副本中完成。";
+        progressFill.style.transform = "scaleX(0.1000)";
       } else if (phase === "running") {
-        winTitle.textContent = "Elyx 汉化助手";
-        copyStatusText.textContent = "生成中";
+        winTitle.textContent = "准备生成中文版";
+        copyStatusText.textContent = "尚未生成";
+        if (copyDot) copyDot.classList.add("is-neutral");
         if (secDoneItems) secDoneItems.toggleAttribute("hidden", true);
-        winFoot.textContent = "仅创建独立副本，保留官方原版";
         lastStepIdx = -1;
       } else {
         winTitle.textContent = "中文版已就绪";
         copyStatusText.textContent = "已就绪";
+        if (copyDot) copyDot.classList.remove("is-neutral");
         btnLabel.textContent = "打开中文版";
-        if (btnSpark) btnSpark.toggleAttribute("hidden", true);
+        if (btnGlobe) btnGlobe.toggleAttribute("hidden", true);
         if (btnOpen) btnOpen.toggleAttribute("hidden", false);
         if (secDoneItems) secDoneItems.toggleAttribute("hidden", false);
       }
@@ -109,9 +113,9 @@
         lastStepIdx = idx;
         stepName.textContent = applySteps[idx][0];
         stepCount.textContent = applySteps[idx][1];
+        const fraction = (idx + 0.5) / applySteps.length;
+        progressFill.style.transform = `scaleX(${fraction.toFixed(4)})`;
       }
-      const eased = 1 - Math.pow(1 - p, 1.45);
-      progressFill.style.transform = `scaleX(${(0.08 + eased * 0.9).toFixed(4)})`;
     }
   };
 
