@@ -5,14 +5,18 @@ import Observation
 @MainActor
 @Observable
 final class HelperStore {
-  var selectedTab: HelperTab = .overview {
+  var showingSettingsSheet = false {
     didSet {
-      if selectedTab != .overview { cancelRestoreConfirmation() }
-      if selectedTab != .settings, incompleteCheck == .finished { incompleteCheck = .idle }
-      if let fb = feedback, fb.isTransient || (fb.scopeTab != nil && fb.scopeTab != selectedTab) {
-        feedbackDismissTask?.cancel()
-        feedbackDismissTask = nil
-        feedback = nil
+      if showingSettingsSheet {
+        cancelRestoreConfirmation()
+      } else {
+        showingLogsInSettings = false
+        if incompleteCheck == .finished { incompleteCheck = .idle }
+        if let fb = feedback, fb.scope == .settings {
+          feedbackDismissTask?.cancel()
+          feedbackDismissTask = nil
+          feedback = nil
+        }
       }
     }
   }
@@ -23,6 +27,7 @@ final class HelperStore {
   var isRefreshing = false
   var isBlockingRefresh = false
   var isDesktopActionRunning = false
+  var isPresentingOpenPanel = false
   var isShuttingDown = false
   var fatalError: String?
   var fatalTechnicalDetail: String?
@@ -36,7 +41,7 @@ final class HelperStore {
   var showingRestoreConfirm: Bool { pendingRestoreTarget != nil }
   enum IncompleteCheck { case idle, checking, finished }
   private(set) var incompleteCheck = IncompleteCheck.idle
-  var showingLogsSheet = false
+  var showingLogsInSettings = false
   let updateChecker = UpdateChecker()
 
   private struct PendingRestoreTarget {
@@ -86,6 +91,22 @@ final class HelperStore {
     }
   }
 
+  private func flushDeferredAutoRefresh(generation: Int? = nil) {
+    let gen = generation ?? sessionGeneration
+    guard deferredAutoRefresh, !isLocked, !isShuttingDown, dashboard != nil else { return }
+    deferredAutoRefresh = false
+    _ = enqueueRefresh(PendingRefreshRequest(message: nil, checkIncompleteOnly: false, fromPoll: true, generation: gen))
+  }
+
+  func finishOpenPanelPresentation(willRefreshImmediately: Bool) {
+    isPresentingOpenPanel = false
+    if willRefreshImmediately {
+      deferredAutoRefresh = false
+    } else {
+      flushDeferredAutoRefresh()
+    }
+  }
+
   func attachWindow(_ window: NSWindow) {
     self.hostWindow = window
   }
@@ -123,29 +144,40 @@ final class HelperStore {
     fatalTechnicalDetail = (trimmed.isEmpty || trimmed == summary) ? nil : trimmed
   }
 
-  func restartBackend() {
-    guard !isShuttingDown else { return }
+  private func cancelRuntimeTasks(includeFeedback: Bool) {
     sseTask?.cancel()
+    sseTask = nil
     pollTask?.cancel()
     pollTask = nil
     autoRefreshDebounceTask?.cancel()
     autoRefreshDebounceTask = nil
     activeRefreshTask?.cancel()
     activeRefreshTask = nil
-    feedbackDismissTask?.cancel()
-    feedbackDismissTask = nil
+    if includeFeedback {
+      feedbackDismissTask?.cancel()
+      feedbackDismissTask = nil
+    }
     deferredAutoRefresh = false
     pendingRefresh = nil
+    reconcilingCommand = nil
+  }
+
+  private func resetTransientSessionState() {
     cancelRestoreConfirmation()
     incompleteCheck = .idle
     dashboard = nil
     activeJob = nil
     busyAction = nil
     activeCommand = nil
-    reconcilingCommand = nil
     isRefreshing = false
     isBlockingRefresh = false
     isDesktopActionRunning = false
+  }
+
+  func restartBackend() {
+    guard !isShuttingDown else { return }
+    cancelRuntimeTasks(includeFeedback: true)
+    resetTransientSessionState()
     start()
   }
 
@@ -155,17 +187,7 @@ final class HelperStore {
       sessionGeneration += 1
       refreshSequence += 1
       updateChecker.cancel(disableFutureChecks: true)
-      pollTask?.cancel()
-      pollTask = nil
-      autoRefreshDebounceTask?.cancel()
-      autoRefreshDebounceTask = nil
-      activeRefreshTask?.cancel()
-      activeRefreshTask = nil
-      sseTask?.cancel()
-      sseTask = nil
-      deferredAutoRefresh = false
-      pendingRefresh = nil
-      reconcilingCommand = nil
+      cancelRuntimeTasks(includeFeedback: false)
     }
     return await client.gracefulShutdown()
   }
@@ -178,28 +200,8 @@ final class HelperStore {
     guard !isShuttingDown else { return }
     sessionGeneration += 1
     refreshSequence += 1
-    pollTask?.cancel()
-    pollTask = nil
-    autoRefreshDebounceTask?.cancel()
-    autoRefreshDebounceTask = nil
-    activeRefreshTask?.cancel()
-    activeRefreshTask = nil
-    feedbackDismissTask?.cancel()
-    feedbackDismissTask = nil
-    sseTask?.cancel()
-    sseTask = nil
-    deferredAutoRefresh = false
-    pendingRefresh = nil
-    cancelRestoreConfirmation()
-    incompleteCheck = .idle
-    dashboard = nil
-    activeJob = nil
-    busyAction = nil
-    activeCommand = nil
-    reconcilingCommand = nil
-    isRefreshing = false
-    isBlockingRefresh = false
-    isDesktopActionRunning = false
+    cancelRuntimeTasks(includeFeedback: true)
+    resetTransientSessionState()
     setFatalError(summary: "本地服务已意外断开，可尝试重新启动。", detail: reason)
     appendLog("本地服务异常退出：\(reason)", isError: true)
   }
@@ -219,10 +221,12 @@ final class HelperStore {
   }
 
   var isLocked: Bool {
-    isBusy || isBlockingRefresh || isDesktopActionRunning || incompleteCheck == .checking || isBooting || fatalError != nil
+    isBusy || isBlockingRefresh || isDesktopActionRunning || isPresentingOpenPanel
+      || incompleteCheck == .checking || isBooting || fatalError != nil
   }
 
   func clearLogs() {
+    guard !isBusy else { return }
     activityLog = ActivityLog()
   }
 
@@ -446,7 +450,7 @@ final class HelperStore {
           if currentRequest.checkIncompleteOnly {
             let count = next.managed.incompleteTransactions.count
             let msg = count > 0 ? "发现 \(count.groupedCount) 项未完成的操作" : "没有未完成的操作"
-            incompleteCheck = selectedTab == .settings ? .finished : .idle
+            incompleteCheck = showingSettingsSheet ? .finished : .idle
             appendLog(msg, isError: count > 0)
           } else if let msg = currentRequest.message {
             feedback = msg
@@ -480,11 +484,7 @@ final class HelperStore {
     activeRefreshTask = nil
     isRefreshing = false
     isBlockingRefresh = false
-
-    if deferredAutoRefresh, !isLocked, !isShuttingDown, dashboard != nil {
-      deferredAutoRefresh = false
-      _ = enqueueRefresh(PendingRefreshRequest(message: nil, checkIncompleteOnly: false, fromPoll: true, generation: sessionGeneration))
-    }
+    flushDeferredAutoRefresh()
   }
 
   func runPrimaryAction() {
@@ -513,7 +513,7 @@ final class HelperStore {
 
   func runReapplyFromSettings() {
     guard canReapplyLocalization else { return }
-    selectedTab = .overview
+    showingSettingsSheet = false
     runApply(label: "重新汉化")
   }
 
@@ -568,14 +568,13 @@ final class HelperStore {
     if let delayMs = delayToTrigger {
       deferredAutoRefresh = false
       requestAutoRefresh(delayMs: delayMs)
-    } else if deferredAutoRefresh, !isLocked {
-      deferredAutoRefresh = false
-      _ = enqueueRefresh(PendingRefreshRequest(message: nil, checkIncompleteOnly: false, fromPoll: true, generation: gen))
+    } else {
+      flushDeferredAutoRefresh(generation: gen)
     }
   }
 
   func beginRestoreConfirmation() {
-    guard selectedTab == .overview, canRestoreManaged,
+    guard canRestoreManaged,
           let managed = dashboard?.managed,
           !managed.destinationAppPath.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
           let txId = managed.lastTransactionId?.trimmingCharacters(in: .whitespacesAndNewlines),
@@ -613,7 +612,7 @@ final class HelperStore {
   func runVerifyCompatibility() {
     var body: [String: String] = [:]
     if !sourcePath.isEmpty { body["appPath"] = sourcePath }
-    selectedTab = .overview
+    showingSettingsSheet = false
     Task { await runCommand("verify", label: "检查汉化兼容性", body: body) }
   }
 
@@ -678,10 +677,7 @@ final class HelperStore {
       reconcilingCommand = nil
       recentTerminalEvent = nil
       busyAction = nil
-      if deferredAutoRefresh, !isLocked, !isShuttingDown, dashboard != nil {
-        deferredAutoRefresh = false
-        _ = enqueueRefresh(PendingRefreshRequest(message: nil, checkIncompleteOnly: false, fromPoll: true, generation: gen))
-      }
+      flushDeferredAutoRefresh(generation: gen)
     }
   }
 
@@ -788,7 +784,6 @@ final class HelperStore {
     if let destination { destPath = destination }
     cancelRestoreConfirmation()
     isBlockingRefresh = true
-    selectedTab = .overview
     _ = enqueueRefresh(PendingRefreshRequest(
       message: nil, checkIncompleteOnly: false, fromPoll: false, generation: sessionGeneration, forceBlocking: true
     ))

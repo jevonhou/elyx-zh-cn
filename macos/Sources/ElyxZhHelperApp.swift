@@ -1,12 +1,17 @@
 import AppKit
 import SwiftUI
 
-private extension NSToolbarItem.Identifier {
-  static let toggleSettings = NSToolbarItem.Identifier("ElyxHelperToggleSettings")
+enum DrainTimeoutAction: Equatable {
+  case waitMore
+  case forceQuit
+
+  static func resolve(response: NSApplication.ModalResponse) -> DrainTimeoutAction {
+    response == .alertSecondButtonReturn ? .forceQuit : .waitMore
+  }
 }
 
 @MainActor
-final class ElyxGuiAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSToolbarDelegate, NSMenuItemValidation {
+final class ElyxGuiAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuItemValidation {
   private enum ShutdownPhase {
     case idle
     case awaitingTransactionDecision
@@ -16,8 +21,7 @@ final class ElyxGuiAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
   }
 
   private var window: NSWindow?
-  private weak var settingsToolbarItem: NSToolbarItem?
-  private var tabSyncTask: Task<Void, Never>?
+  private var fatalSyncTask: Task<Void, Never>?
   private let client = BackendClient()
   private lazy var store = HelperStore(client: client)
   private var shutdownPhase: ShutdownPhase = .idle
@@ -36,86 +40,68 @@ final class ElyxGuiAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
     setupWindow()
     installEscapeHandler()
     setupAutoRefreshObservers()
-    observeStoreToolbarState()
+    observeFatalErrorState()
     store.start()
   }
 
   func applicationWillTerminate(_ notification: Notification) {
-    tabSyncTask?.cancel()
-    tabSyncTask = nil
+    fatalSyncTask?.cancel()
+    fatalSyncTask = nil
     if let escapeMonitor { NSEvent.removeMonitor(escapeMonitor) }
     removeAutoRefreshObservers()
   }
 
-  // SwiftUI presents the log sheet in its own NSWindow. Handle both windows
-  // before first-responder dispatch, leaving panels and termination alerts alone.
+  // Handle Escape cleanly layer-by-layer: inner Logs view -> Settings sheet -> inline restore confirmation,
+  // while leaving nested NSOpenPanel / termination alerts to AppKit.
   private func installEscapeHandler() {
     escapeMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
       guard event.keyCode == 53,
             event.modifierFlags.intersection([.command, .control, .option, .shift]).isEmpty,
-            let self, self.shutdownPhase == .idle, let window = self.window,
+            let self, self.shutdownPhase == .idle, !self.store.isPresentingOpenPanel,
+            let window = self.window,
             let target = event.window ?? NSApp.keyWindow else { return event }
-      if self.store.showingLogsSheet, target === window.attachedSheet || target === window {
-        if !event.isARepeat { self.store.showingLogsSheet = false }
-        return nil
-      }
-      guard target === window, window.attachedSheet == nil else { return event }
-      if self.store.showingRestoreConfirm {
-        if !event.isARepeat { self.store.cancelRestoreConfirmation() }
-      } else if self.store.selectedTab == .settings {
-        if !event.isARepeat { self.showOverviewTab(nil) }
-      } else {
-        return event
-      }
-      return nil
-    }
-  }
 
-  private func observeStoreToolbarState() {
-    tabSyncTask?.cancel()
-    tabSyncTask = Task { @MainActor [weak self] in
-      while !Task.isCancelled {
-        guard let self else { return }
-        let (tab, hasFatal) = withObservationTracking {
-          (self.store.selectedTab, self.store.fatalError != nil)
-        } onChange: { [weak self] in
-          Task { @MainActor [weak self] in
-            self?.syncToolbarSegmentedControl()
+      if self.store.showingSettingsSheet,
+         let sheet = window.attachedSheet,
+         (target === sheet || target === window),
+         sheet.attachedSheet == nil {
+        if !event.isARepeat {
+          if self.store.showingLogsInSettings {
+            self.store.showingLogsInSettings = false
+          } else {
+            self.store.showingSettingsSheet = false
           }
         }
-        self.applyToolbarSegmentedState(tab: tab, hasFatal: hasFatal)
-        // Suspend until next change triggers sync; observation loop re-arms via syncToolbarSegmentedControl
-        return
+        return nil
       }
+
+      if target === window, window.attachedSheet == nil, self.store.showingRestoreConfirm {
+        if !event.isARepeat { self.store.cancelRestoreConfirmation() }
+        return nil
+      }
+
+      return event
     }
   }
 
-  private func syncToolbarSegmentedControl() {
-    let (tab, hasFatal) = withObservationTracking {
-      (store.selectedTab, store.fatalError != nil)
+  private func observeFatalErrorState() {
+    fatalSyncTask?.cancel()
+    fatalSyncTask = Task { @MainActor [weak self] in
+      guard let self else { return }
+      self.syncFatalErrorState()
+    }
+  }
+
+  private func syncFatalErrorState() {
+    let hasFatal = withObservationTracking {
+      store.fatalError != nil
     } onChange: { [weak self] in
       Task { @MainActor [weak self] in
-        self?.syncToolbarSegmentedControl()
+        self?.syncFatalErrorState()
       }
     }
-    applyToolbarSegmentedState(tab: tab, hasFatal: hasFatal)
-  }
-
-  private func applyToolbarSegmentedState(tab: HelperTab, hasFatal: Bool) {
-    guard let item = settingsToolbarItem else { return }
-    item.isHidden = hasFatal
-    if tab == .settings {
-      let cfg = NSImage.SymbolConfiguration(pointSize: 12.5, weight: .medium)
-      item.image = NSImage(systemSymbolName: "xmark", accessibilityDescription: "返回主页")?
-        .withSymbolConfiguration(cfg)
-      item.label = "返回主页"
-      item.toolTip = "返回主页 (⌘,)"
-    } else {
-      let cfg = NSImage.SymbolConfiguration(pointSize: 13.5, weight: .medium)
-      item.image = NSImage(systemSymbolName: "ellipsis", accessibilityDescription: "设置与选项")?
-        .withSymbolConfiguration(cfg)
-      item.label = "设置"
-      item.toolTip = "设置与选项 (⌘,)"
+    if hasFatal {
+      store.showingSettingsSheet = false
     }
   }
 
@@ -172,97 +158,135 @@ final class ElyxGuiAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
       }
       win.makeKeyAndOrderFront(nil)
       NSApp.activate(ignoringOtherApps: true)
-      store.requestAutoRefresh(delayMs: 100)
+      store.requestAutoRefresh(delayMs: 0)
     } else {
       setupWindow()
     }
   }
 
-  private func usableAlertWindow(preferred: NSWindow?) -> NSWindow? {
-    for candidate in [preferred, window].compactMap({ $0 }) {
-      if candidate.isVisible {
-        return candidate
+  private func ensureMainWindowForAlert() -> NSWindow {
+    if window == nil {
+      setupWindow()
+    }
+    guard let win = window else {
+      preconditionFailure("Main window must exist after setupWindow()")
+    }
+    if win.isMiniaturized {
+      win.deminiaturize(nil)
+    }
+    win.makeKeyAndOrderFront(nil)
+    NSApp.activate(ignoringOtherApps: true)
+    return win
+  }
+
+  private func containsUserFilePanel(_ sheet: NSWindow) -> Bool {
+    var cursor: NSWindow? = sheet
+    while let current = cursor {
+      if current is NSOpenPanel || current is NSSavePanel {
+        return true
+      }
+      cursor = current.attachedSheet
+    }
+    return false
+  }
+
+  private func prepareAlertHostWindow() async -> NSWindow {
+    store.showingSettingsSheet = false
+    let initial = ensureMainWindowForAlert()
+
+    // Wait up to ~1.5s for any SwiftUI settings sheet to finish dismissing cleanly.
+    for _ in 0..<60 {
+      let current = window ?? initial
+      if current.attachedSheet == nil { break }
+      try? await Task.sleep(for: .milliseconds(25))
+    }
+
+    let current = window ?? initial
+    if let lingeringSheet = current.attachedSheet, !containsUserFilePanel(lingeringSheet) {
+      current.endSheet(lingeringSheet, returnCode: .cancel)
+      for _ in 0..<8 {
+        if current.attachedSheet == nil { break }
+        try? await Task.sleep(for: .milliseconds(25))
       }
     }
-    return nil
+
+    return ensureMainWindowForAlert()
   }
 
-  func windowWillClose(_ notification: Notification) {
-    guard let closing = notification.object as? NSWindow else { return }
-    if window === closing {
-      window = nil
-    }
+  private func replyPendingTermination(_ shouldTerminate: Bool) {
+    guard let app = pendingTerminateApp else { return }
+    pendingTerminateApp = nil
+    app.reply(toApplicationShouldTerminate: shouldTerminate)
   }
 
-  private func finishTermination(forceKillBackend: Bool) {
-    if forceKillBackend {
+  private func finishTermination(forceKill: Bool) {
+    guard shutdownPhase != .completed else { return }
+    if forceKill {
       store.forceTerminateBackend()
     }
     shutdownPhase = .completed
     drainTask = nil
-    if let app = pendingTerminateApp {
-      pendingTerminateApp = nil
-      app.reply(toApplicationShouldTerminate: true)
+    store.showingSettingsSheet = false
+    if pendingTerminateApp != nil {
+      replyPendingTermination(true)
     } else {
       NSApp.terminate(nil)
     }
   }
 
   /// Single unified drain runner shared by ⌘Q / Dock Quit and "继续等待" re-entry.
-  private func beginOrContinueDrain(hostWindow: NSWindow?) {
+  private func beginOrContinueDrain() {
     if shutdownPhase == .draining || shutdownPhase == .completed {
       return
     }
+    store.showingSettingsSheet = false
     shutdownPhase = .draining
     let task = Task { @MainActor [weak self] in
       guard let self else { return ShutdownOutcome.exited }
       return await self.store.gracefulShutdown()
     }
     drainTask = task
+
     Task { @MainActor [weak self] in
       let outcome = await task.value
       guard let self else { return }
-      self.drainTask = nil
       if outcome == .exited {
-        self.finishTermination(forceKillBackend: false)
+        self.finishTermination(forceKill: false)
         return
       }
       self.shutdownPhase = .awaitingTimeoutDecision
-      let alertWindow = self.usableAlertWindow(preferred: hostWindow)
+      let host = await self.prepareAlertHostWindow()
+      guard self.shutdownPhase == .awaitingTimeoutDecision else { return }
       self.presentDrainTimedOutAlert(
-        for: alertWindow,
-        onForceQuit: { [weak self] in
-          self?.finishTermination(forceKillBackend: true)
+        for: host,
+        onWaitMore: { [weak self] in
+          self?.beginOrContinueDrain()
         },
-        onKeepWaiting: { [weak self] in
-          self?.beginOrContinueDrain(hostWindow: alertWindow)
+        onForceQuit: { [weak self] in
+          self?.finishTermination(forceKill: true)
         }
       )
     }
   }
 
   private func presentDrainTimedOutAlert(
-    for window: NSWindow?,
-    onForceQuit: @escaping () -> Void,
-    onKeepWaiting: @escaping () -> Void
+    for window: NSWindow,
+    onWaitMore: @escaping () -> Void,
+    onForceQuit: @escaping () -> Void
   ) {
     let alert = NSAlert()
     alert.alertStyle = .critical
-    alert.messageText = "后台事务尚未完成"
-    alert.informativeText = "本地服务仍在收尾当前事务。建议继续等待；强行退出可能留下待恢复事务（下次启动可自动修复）。"
+    alert.messageText = "后台任务仍在安全收尾"
+    alert.informativeText = "本地服务尚未在等待时间内完成排空，强行退出可能让副本停留在中间状态。是否继续等待？"
     alert.addButton(withTitle: "继续等待")
-    alert.addButton(withTitle: "强制退出")
-    let handleResponse: (NSApplication.ModalResponse) -> Void = { response in
-      if response == .alertSecondButtonReturn {
+    alert.addButton(withTitle: "强行退出")
+    alert.beginSheetModal(for: window) { response in
+      switch DrainTimeoutAction.resolve(response: response) {
+      case .forceQuit:
         onForceQuit()
-      } else {
-        onKeepWaiting()
+      case .waitMore:
+        onWaitMore()
       }
-    }
-    if let window {
-      alert.beginSheetModal(for: window, completionHandler: handleResponse)
-    } else {
-      handleResponse(alert.runModal())
     }
   }
 
@@ -276,6 +300,7 @@ final class ElyxGuiAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
       // Standard macOS behavior: closing the window hides it to the Dock while keeping background tasks & service alive;
       // clicking the Dock icon reopens immediately, and ⌘Q triggers graceful drain & termination.
       store.cancelRestoreConfirmation()
+      store.showingSettingsSheet = false
       sender.orderOut(nil)
       return false
     }
@@ -289,39 +314,39 @@ final class ElyxGuiAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
       pendingTerminateApp = sender
       return .terminateLater
     case .idle:
+      pendingTerminateApp = sender
       if store.isTransactionRunning {
         shutdownPhase = .awaitingTransactionDecision
-        pendingTerminateApp = sender
-        if let win = window, !win.isVisible {
-          if win.isMiniaturized { win.deminiaturize(nil) }
-          win.makeKeyAndOrderFront(nil)
-          NSApp.activate(ignoringOtherApps: true)
-        }
-        let host = usableAlertWindow(preferred: window)
-        presentTransactionInProgressAlert(for: host) { [weak self] shouldQuitAfterDrain in
-          guard let self else {
-            sender.reply(toApplicationShouldTerminate: false)
-            return
-          }
-          guard shouldQuitAfterDrain else {
-            self.shutdownPhase = .idle
-            let appToReply = self.pendingTerminateApp ?? sender
-            self.pendingTerminateApp = nil
-            appToReply.reply(toApplicationShouldTerminate: false)
-            return
-          }
-          self.beginOrContinueDrain(hostWindow: host)
+        Task { @MainActor [weak self] in
+          await self?.negotiateTransactionBeforeTermination()
         }
         return .terminateLater
       }
-      pendingTerminateApp = sender
-      beginOrContinueDrain(hostWindow: usableAlertWindow(preferred: window))
+      beginOrContinueDrain()
       return .terminateLater
     }
   }
 
+  private func negotiateTransactionBeforeTermination() async {
+    let host = await prepareAlertHostWindow()
+    guard shutdownPhase == .awaitingTransactionDecision else { return }
+    guard store.isTransactionRunning else {
+      beginOrContinueDrain()
+      return
+    }
+    presentTransactionInProgressAlert(for: host) { [weak self] shouldQuitAfterDrain in
+      guard let self, self.shutdownPhase == .awaitingTransactionDecision else { return }
+      guard shouldQuitAfterDrain else {
+        self.shutdownPhase = .idle
+        self.replyPendingTermination(false)
+        return
+      }
+      self.beginOrContinueDrain()
+    }
+  }
+
   private func presentTransactionInProgressAlert(
-    for window: NSWindow?,
+    for window: NSWindow,
     completion: @escaping (Bool) -> Void
   ) {
     let alert = NSAlert()
@@ -330,13 +355,8 @@ final class ElyxGuiAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
     alert.informativeText = "强行中断可能导致副本处于中间状态。是否等待当前操作安全完成后再自动退出？"
     alert.addButton(withTitle: "继续留在界面")
     alert.addButton(withTitle: "等待完成后退出")
-    let handleResponse: (NSApplication.ModalResponse) -> Void = { response in
+    alert.beginSheetModal(for: window) { response in
       completion(response == .alertSecondButtonReturn)
-    }
-    if let window {
-      alert.beginSheetModal(for: window, completionHandler: handleResponse)
-    } else {
-      handleResponse(alert.runModal())
     }
   }
 
@@ -344,8 +364,13 @@ final class ElyxGuiAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
     if menuItem.action == #selector(handleRefresh(_:)) {
       return !store.isLocked
     }
-    if menuItem.action == #selector(handleCheckForUpdates(_:)) {
-      return store.fatalError == nil && !store.isShuttingDown && shutdownPhase == .idle
+    if menuItem.action == #selector(handleShowOverview(_:)) {
+      return !store.isPresentingOpenPanel
+    }
+    if menuItem.action == #selector(handleCheckForUpdates(_:))
+        || menuItem.action == #selector(handleToggleSettings(_:))
+        || menuItem.action == #selector(handleOpenSettings(_:)) {
+      return store.fatalError == nil && !store.isShuttingDown && shutdownPhase == .idle && !store.isPresentingOpenPanel
     }
     return true
   }
@@ -382,8 +407,8 @@ final class ElyxGuiAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
     let viewMenuItem = NSMenuItem()
     mainMenu.addItem(viewMenuItem)
     let viewMenu = NSMenu(title: "视图")
-    viewMenu.addItem(withTitle: "主页", action: #selector(showOverviewTab(_:)), keyEquivalent: "1")
-    viewMenu.addItem(withTitle: "设置", action: #selector(showSettingsTab(_:)), keyEquivalent: "2")
+    viewMenu.addItem(withTitle: "主页", action: #selector(handleShowOverview(_:)), keyEquivalent: "1")
+    viewMenu.addItem(withTitle: "设置", action: #selector(handleOpenSettings(_:)), keyEquivalent: "2")
     viewMenuItem.submenu = viewMenu
 
     let editMenuItem = NSMenuItem()
@@ -409,51 +434,62 @@ final class ElyxGuiAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
     showMainWindow()
   }
 
+  @objc private func handleShowOverview(_ sender: Any?) {
+    guard !store.isPresentingOpenPanel else { return }
+    showMainWindow()
+    if window?.attachedSheet?.attachedSheet == nil {
+      store.showingSettingsSheet = false
+    }
+  }
+
+  @objc private func handleToggleSettings(_ sender: Any?) {
+    guard store.fatalError == nil, !store.isShuttingDown, shutdownPhase == .idle, !store.isPresentingOpenPanel else { return }
+    if window?.isVisible != true {
+      showMainWindow()
+    }
+    if store.showingSettingsSheet {
+      if window?.attachedSheet?.attachedSheet == nil {
+        store.showingSettingsSheet = false
+      }
+    } else {
+      store.showingLogsInSettings = false
+      store.showingSettingsSheet = true
+    }
+  }
+
+  @objc private func handleOpenSettings(_ sender: Any?) {
+    guard store.fatalError == nil, !store.isShuttingDown, shutdownPhase == .idle, !store.isPresentingOpenPanel else { return }
+    if window?.isVisible != true {
+      showMainWindow()
+    }
+    store.showingLogsInSettings = false
+    store.showingSettingsSheet = true
+  }
+
   @objc private func handleRefresh(_ sender: Any?) {
     store.requestManualRefresh()
   }
 
   @objc private func handleCheckForUpdates(_ sender: Any?) {
-    guard store.fatalError == nil, !store.isShuttingDown, shutdownPhase == .idle else { return }
-    showSettingsTab(sender)
+    guard store.fatalError == nil, !store.isShuttingDown, shutdownPhase == .idle, !store.isPresentingOpenPanel else { return }
+    if window?.isVisible != true {
+      showMainWindow()
+    }
+    store.showingLogsInSettings = false
+    store.showingSettingsSheet = true
     store.updateChecker.checkForUpdates(userInitiated: true)
   }
 
-  @objc private func showOverviewTab(_ sender: Any?) {
-    if window?.isVisible != true {
-      showMainWindow()
-    }
-    let reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
-    withAnimation(HelperMotion.tabSpring(reduceMotion: reduceMotion)) {
-      store.selectedTab = .overview
-    }
-  }
-
-  @objc private func showSettingsTab(_ sender: Any?) {
-    if window?.isVisible != true {
-      showMainWindow()
-    }
-    let reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
-    withAnimation(HelperMotion.tabSpring(reduceMotion: reduceMotion)) {
-      store.selectedTab = .settings
-    }
-  }
-
   private func setupWindow() {
-    let rect = NSRect(x: 0, y: 0, width: 460, height: 520)
+    let rect = NSRect(x: 0, y: 0, width: 460, height: 500)
     let win = NSWindow(
       contentRect: rect,
       styleMask: [.titled, .closable, .miniaturizable, .fullSizeContentView],
       backing: .buffered,
       defer: false
     )
-    // Required under ARC/Swift so closing the window never double-releases alongside `windowWillClose` clearing references
+    // Retain the window under ARC across hide/reopen cycles driven by `windowShouldClose`.
     win.isReleasedWhenClosed = false
-    let toolbar = NSToolbar(identifier: "ElyxHelperUnifiedToolbar")
-    toolbar.delegate = self
-    toolbar.displayMode = .iconOnly
-    win.toolbar = toolbar
-    win.toolbarStyle = .unified
     win.title = "Elyx 汉化助手"
     win.titlebarAppearsTransparent = true
     win.titleVisibility = .hidden
@@ -472,43 +508,9 @@ final class ElyxGuiAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
     store.attachWindow(win)
     NSApp.activate(ignoringOtherApps: true)
   }
-
-  // MARK: - NSToolbarDelegate
-
-  func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
-    [.flexibleSpace, .toggleSettings]
-  }
-
-  func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
-    [.flexibleSpace, .toggleSettings]
-  }
-
-  @objc private func handleToggleSettings(_ sender: Any?) {
-    if window?.isVisible != true {
-      showMainWindow()
-    }
-    let reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
-    withAnimation(HelperMotion.tabSpring(reduceMotion: reduceMotion)) {
-      store.selectedTab = store.selectedTab == .settings ? .overview : .settings
-    }
-  }
-
-  func toolbar(
-    _ toolbar: NSToolbar,
-    itemForItemIdentifier itemIdentifier: NSToolbarItem.Identifier,
-    willBeInsertedIntoToolbar flag: Bool
-  ) -> NSToolbarItem? {
-    guard itemIdentifier == .toggleSettings else { return nil }
-    let item = NSToolbarItem(itemIdentifier: itemIdentifier)
-    item.isBordered = true
-    item.target = self
-    item.action = #selector(handleToggleSettings(_:))
-    self.settingsToolbarItem = item
-    applyToolbarSegmentedState(tab: store.selectedTab, hasFatal: store.fatalError != nil)
-    return item
-  }
 }
 
+#if !TESTING
 @main
 struct ElyxZhHelperMain {
   @MainActor
@@ -522,3 +524,4 @@ struct ElyxZhHelperMain {
     }
   }
 }
+#endif

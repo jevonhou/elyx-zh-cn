@@ -25,13 +25,16 @@ typography:
   small-size: "12.5px"
 spacing:
   window-width: "460px"
-  window-height: "520px"
+  window-height: "500px"
+  settings-sheet-width: "416px"
+  settings-sheet-height: "450px"
   page-pad-x: "34px"
-  settings-pad-x: "26px"
+  settings-pad-x: "16px"
   card-pad-x: "16px"
-  section-gap: "24px"
+  section-gap: "22px"
 rounded:
   card: "14px"
+  settings-card: "12px"
   pill: "9999px"
 ---
 
@@ -44,7 +47,7 @@ rounded:
 ### 范围与依据
 
 - **产品与主要用户**：为 macOS 正版 Elyx 设计师提供零门槛、安全可回滚的简体中文汉化体验。
-- **适用平台**：主力交付为 macOS 26+ (Apple Silicon) 原生 SwiftUI 桌面端（`460×520` 固定窗口）；辅助交付为 `elyx-zh gui` 浏览器工作台（`src/gui/web/`）。
+- **适用平台**：主力交付为 macOS 26+ (Apple Silicon) 原生 SwiftUI 桌面端（`460×500` 固定主窗口 + `416×450` 原生设置模态弹窗）；辅助交付为 `elyx-zh gui` 浏览器工作台（`src/gui/web/`）。
 - **视觉方向**：严格遵循 **Apple macOS 26/27 Liquid Glass HIG** —— **纯净实底内容层 × 仅悬浮控制层使用原生液态玻璃**，克制、锐利、零噪音。
 - **不采用的风格**：禁止全屏半透明毛玻璃底板、禁止玻璃叠玻璃、禁止手写实色渐变覆盖系统 `.glassProminent` 材质、禁止 AI 星星（`sparkles`）等模板装饰与「A/文」廉价双块图标。
 - **品牌识别**：独立原创「深海午夜蓝 → 极光冰蓝 + 珍珠白立体流体丝带『文』」超椭圆图标（`macos/Resources/AppIcon-1024.png` / `AppIcon-Hero.png`），统一用于 Dock、Finder、`⌘Tab` 与主页正中主标。
@@ -66,21 +69,20 @@ rounded:
 
 ## Layout
 
-- **原生固定窗口**：恒定 `460 × 520`，全程零滚动条、零跳宽度。
-- **顶部 Unified Toolbar**：采用极简原生 `NSToolbarDelegate`（`toolbarStyle = .unified`），清空顶栏中央留白，仅在右上角放置一枚官方原生 Liquid Glass 圆形工具栏按钮（主页态 `ellipsis` 横向三点进设置，设置态 `xmark` 返回主页；居中仅在设置页浮现 `13.5pt`「设置」小标题）；不放多余手动刷新按钮（靠系统事件自动静默刷新 + `⌘R` 兜底）。
-- **主页构图**：顶部通知槽（优先展示原版运行冲突提示，无冲突时按需浮现可忽略的新版本提示条）→ `68×68pt` 流体丝带「文」主标 → 结果优先大标题与副标题 → 单张双行状态实底卡 → 唯一主操作按钮 → 轻盈平铺次操作行 → 固定高度反馈槽。
-- **设置页构图**：两张等宽实底分组卡（卡 1：路径与环境元数据，`pathRow 38pt` / `metaRow 36pt`；卡 2：最多 5 行——重新汉化、兼容性检查、未完成操作检查、助手更新、运行日志 Sheet 入口，单行 `38pt`，分组间距 `10pt`），在 `460×520` 窗口内留足 2 行底部反馈余量，一屏完整呈现。
+- **单主窗 + 原生小模态 Sheet**：唯一主窗口恒定 `460 × 500`（零 `NSToolbar`、仅左上角标准系统红黄绿灯，无第二套窗口红绿灯）；「设置」以原生 `.sheet` 模态弹窗（`416 × 450`）附着于主窗口内弹出（四周保留微暗主窗边，顶部左侧标题「设置」、右侧原生 `.borderedProminent`「完成」按钮，支持 `⌘,` / `⌘2` 打开、`Esc` 逐层返回/收起）。
+- **主页构图**：顶部通知槽（优先展示原版运行冲突提示，无冲突时按需浮现可忽略的新版本提示条）→ `68×68pt` 流体丝带「文」主标 → 结果优先大标题与副标题 → 单张双行状态实底卡 → 唯一主操作按钮 → 轻盈平铺次操作行（含「设置」入口，点击弹出设置模态窗）→ 固定高度反馈槽。
+- **设置模态窗构图**：顶部栏自然高度（水平 `16pt`、垂直 `11pt` 内边距；左「设置」、右蓝色「完成」）+ 两张实底分组卡（`12pt` 圆角，卡 1：`pathRow 36pt` / `metaRow 32pt`，存在原版不兼容或副本路径冲突时在对应路径行下方就地展开紧凑告警；卡 2：最多 5 行，单行 `36pt`，分组间距 `10pt`），常驻 4–5 行一屏直出（`.scrollBounceBehavior(.basedOnSize)` 仅在叠加告警或反馈时优雅轻滚防裁切）；点「运行日志 ›」在同模态窗内页切换（左上角 `< 设置` 返回，杜绝双层 Sheet 套娃）。
 - **Web 浏览器端**：`main` 固定透明 6px 滚动条槽与左右对称留白，消除展开/收起跳宽度；滚动时顶栏平滑浮现分隔线与标题。
 
 ## Elevation & Depth
 
 - **两层克制体系**：
   1. **内容层**：浅色纯白实底 + `0.75pt` 极淡描边 + 轻阴影（`radius: 2, y: 1`）；深色微亮实底 + `0.75pt` 淡白描边。
-  2. **悬浮控制层（唯一允许 Liquid Glass）**：顶栏右上角官方原生圆形工具栏按钮（`NSToolbarItem(isBordered: true)`）、主页主操作按钮（`.buttonStyle(.glassProminent)` / `.buttonStyle(.glass)`）及原位形变进度胶囊（`GlassEffectContainer` + `.glassEffectID`）。
+  2. **悬浮控制层（唯一允许 Liquid Glass）**：主页主操作按钮（`.buttonStyle(.glassProminent)` / `.buttonStyle(.glass)`）及原位形变进度胶囊（`GlassEffectContainer` + `.glassEffectID`）；主窗口与设置窗口均不使用 `NSToolbar` 巨型圆形玻璃按钮。
 
 ## Shapes
 
-- **分组内容卡片**：continuous squircle `14pt` 圆角；
+- **分组内容卡片**：主界面卡片 continuous squircle `14pt` 圆角，设置模态弹窗卡片 `12pt` 圆角；
 - **悬浮导航、主按钮与进度条**：全圆角 `Capsule()`；
 - **App Icon**：标准 macOS 1024×1024（824×824 主体 + 100px 安全边距）连续曲率超椭圆。
 
@@ -88,15 +90,15 @@ rounded:
 
 | 组件 | 代码入口 | 规则与状态 |
 |---|---|---|
-| 顶栏设置入口按钮 | `macos/Sources/ElyxZhHelperApp.swift` | 官方原生 `NSToolbarItem(isBordered: true)` 圆形 Liquid Glass 按钮位于右上角（主页态 `ellipsis` 横向三点进设置，设置态 `xmark` 返回主页）；支持 `⌘,`、`Esc` 及 `⌘1`/`⌘2` |
+| 设置小模态弹窗与内页日志 | `macos/Sources/ElyxZhHelperApp.swift`、`SettingsGlassView.swift`、`LiquidGlassViews.swift` | 主窗口彻底移除 `NSToolbar`，次操作行提供无框 `slider.horizontal.3` + `设置` 入口（支持 `⌘,` / `⌘2`）；点击弹出 `416×450` 原生 `.sheet` 模态弹窗（左「设置」、右蓝色「完成」），无第二排红绿灯；点击「运行日志 ›」在同弹窗内页切入（左上角 `< 设置` 返回，右上角复制/清空/完成），`Esc` 逐层返回/收起；触发「重新汉化」或「检查汉化兼容性」自动关闭弹窗展示主窗进度 |
 | 双行状态卡 | `macos/Sources/LiquidGlassViews.swift` | 右侧读数采用标准 macOS 右对齐（贴齐 `16pt` 分割线右端）。正常与中性状态用 `6pt` 实心点，只有告警保留淡色外圈 |
 | 主操作与进度融合区 | `macos/Sources/LiquidGlassViews.swift` | 常态为原生 `.glassProminent` 胶囊；仅真实耗时任务（`apply`/`restore`/`verify`/`recover`）原位形变为 `244×56pt` 纤细进度胶囊（`4pt` 进度条，上下对称留白）；瞬时系统动作（打开访达/前往应用/退出应用）静默执行不闪进度条 |
 | 进度读数 | `macos/Sources/HelperPresentation.swift`、`LiquidGlassViews.swift` | 已知阶段时左侧为短阶段名，右侧为等宽数字步数。运行中的进度取阶段中点，`5/5` 显示 90%。未知进度时滑块宽 36%，左端在轨道宽度的 0–64% 内往返，减弱动态时居中。收尾显示「正在更新副本状态」 |
-| 平铺次操作行 | `macos/Sources/LiquidGlassViews.swift` | 无框 SF Symbol + 动词文字按钮（常态无背景框保住呼吸感，hover 浮现 `6%` 胶囊高亮，间距 `10pt`）；运行中显示 `power` 退出中文版 / `folder` 在 Finder 中显示，未运行显示 `folder` 在 Finder 中显示 / `arrow.counterclockwise` 还原为英文（低频「重新汉化」收纳至设置页）；复制类瞬时提示 2 秒自动淡出且按页面隔离不跨页泄漏 |
+| 平铺次操作行 | `macos/Sources/LiquidGlassViews.swift` | 无框 SF Symbol + 动词文字按钮（常态无背景框保住呼吸感，hover 浮现 `6%` 胶囊高亮，间距 `8pt`）；运行中显示 `power` 退出中文版 / `folder` 在 Finder 中显示 / `slider.horizontal.3` 设置，未运行显示 `folder` 在 Finder 中显示 / `arrow.counterclockwise` 还原为英文 / `slider.horizontal.3` 设置（低频「重新汉化」收纳至设置弹窗）；复制类瞬时提示 2 秒自动淡出且按页面隔离不跨页泄漏 |
 | 内联还原确认 | `macos/Sources/LiquidGlassViews.swift` | 与状态卡同宽的实底卡。标题「将中文副本还原为英文版？」用 `13.5pt medium`。说明「官方原版不受影响。英文副本将保留在当前位置，再次汉化需另选位置。」用 `12pt secondary`，最多两行。操作为「取消」和红色危险主按钮「还原为英文」 |
 | 发现新版本提示条 | `macos/Sources/LiquidGlassViews.swift`、`UpdateChecker.swift` | 仅在无原版运行冲突且发现更新稳定版时出现（低优先级于 `SourceRunningNotice`）；使用 `accentColor` `10%` 轻底 + `22%` 描边、`12pt` 圆角，提供「前往下载」与按 `tagName` 暂时忽略的 `xmark` 按钮，打开目标严格限定为对应仓库 Release 标签页 |
-| 设置分组卡与行操作 | `macos/Sources/SettingsGlassView.swift` | 标准实底白卡 + `16pt` 内缩分割线，上下两组纯文字标题统一左缘对齐（无冗余装饰图标）；路径点击复制并悬停展示全路径；「更改」「重新汉化」、两个「检查」与「助手更新」（检查 / 前往下载）均用右侧原生 `.bordered` 小按钮。副本位置不可改时禁用并用 `.help` 说明原因。未完成操作与助手更新均在原行反馈，只有「运行日志」整行可点击并显示 `chevron.right` |
-| 运行日志弹窗 | `macos/Sources/SettingsGlassView.swift` | 原生 `420×360` Sheet，时间戳使用等宽数字与 `.secondary`，正文使用可选中的常规系统字体，统计数量用千分位，提供原生 `.bordered` 复制/清空与 `.borderedProminent` 完成按钮 |
+| 设置分组卡与行操作 | `macos/Sources/SettingsGlassView.swift` | 标准实底白卡（`12pt` 圆角）+ `14pt` 内缩分割线，上下两组纯文字标题统一左缘对齐（无冗余装饰图标）；路径点击复制并悬停展示全路径，若存在原版不兼容或副本位置冲突则在对应路径行下方就地展示橙色校验原因；「更改」「重新汉化」、两个「检查」与「助手更新」（检查 / 前往下载）均用右侧原生 `.bordered` 小按钮。副本位置不可改时禁用并用 `.help` 说明原因。未完成操作与助手更新均在原行反馈，只有「运行日志」整行可点击并显示 `chevron.right` |
+| 内页运行日志 | `macos/Sources/SettingsGlassView.swift` | 在同一 `416×450` 设置模态弹窗内页切入（杜绝双层 Sheet 套娃），顶栏左侧 `< 设置` 返回，右侧提供原生 `.bordered` 复制/清空与 `.borderedProminent` 完成按钮；「复制」仅使用按钮态可重置 1.8s 反馈（离开日志页自动复位，不写入设置页 toast），任务执行期间禁用「清空」防止丢失在途日志；时间戳使用等宽数字与 `.secondary`，正文使用可选中的常规系统字体，统计数量用千分位 |
 
 ## Do's and Don'ts
 
@@ -106,15 +108,15 @@ rounded:
 ## Responsive & Accessibility
 
 - **窗口生命周期**：遵循标准 macOS 习惯——点红灯或 `⌘W` 仅隐藏主窗口（`orderOut`）并留驻 Dock（后台汉化/恢复事务不受影响），点击 Dock 图标或 `⌘0` 秒速召回并静默刷新；仅 `⌘Q` 或 Dock 右键「退出」触发优雅排空退出。
-- **键盘操作**：完整中文菜单栏支持 `⌘,`（打开/关闭设置）、`Esc`（每次退出一层，依次为日志 Sheet、待确认的还原、设置页）、`⌘1`（主页）、`⌘2`（设置）、`⌘R`（刷新，忙碌时通过 `validateMenuItem` 自动禁用）、`⌘0`（显示主窗口）、`⌘W`、`⌘M`、`⌘Q`。
-- **确认生命周期**：AppKit 在窗口事件分发前处理 Esc，无需先聚焦控件。离开主页或通过红灯、`⌘W` 隐藏窗口即撤销尚未提交的还原确认，保留后台任务。系统文件面板和退出警告仍按系统规则处理。
+- **键盘操作**：完整中文菜单栏支持 `⌘,`（打开/关闭设置模态弹窗）、`Esc`（每次退出一层，依次为设置内页运行日志、设置模态弹窗、主页待确认还原；系统文件面板 `NSOpenPanel` 打开时自动屏蔽设置快捷键并优先交由系统处理）、`⌘1`（主页）、`⌘2`（设置）、`⌘R`（刷新，忙碌或打开文件面板时通过 `validateMenuItem` 自动禁用）、`⌘0`（显示主窗口）、`⌘W`、`⌘M`、`⌘Q`。
+- **确认生命周期**：AppKit 在窗口事件分发前处理 Esc，无需先聚焦控件。打开设置弹窗或通过红灯、`⌘W` 隐藏窗口即撤销尚未提交的还原确认，保留后台任务。系统文件面板和退出警告仍按系统规则处理。
 - **减弱动态效果**：原生端通过 `@Environment(\.accessibilityReduceMotion)` 与 `HelperMotion` 统一降级位移/弹簧为短淡入或瞬切；Web 端通过 `@media (prefers-reduced-motion: reduce)` 关闭全部过渡动画。
 - **读屏语义**：主标、状态读数与路径按钮均提供明确中文无障碍标签或提示。
 
 ## Motion & Assets
 
 - **统一动效令牌**：
-  - 原生端：`macos/Sources/HelperPresentation.swift` 中的 `HelperMotion`（`tabSpring`、`stateSpring`、`crossfade`）；
+  - 原生端：`macos/Sources/HelperPresentation.swift` 中的 `HelperMotion`（`stateSpring`、`crossfade`）；
   - Web 端：`src/gui/web/app.css` 中的 `--ease`、`--dur-fast`（140ms）、`--dur-base`（180ms）、`--dur-slow`（220ms）、`--dur-spin`（900ms），进度条仅动画 `transform: scaleX(...)`。
 - **图标与品牌资产**：原生 UI 统一使用 macOS SF Symbols；App Icon 为本项目原创 `macos/Resources/AppIcon-1024.png` 与 `AppIcon-Hero.png`，无第三方版权风险。
 
@@ -122,10 +124,10 @@ rounded:
 
 | 规范条目 | 代码唯一维护源 | 备注 |
 |---|---|---|
-| 原生主界面、顶栏与操作区 | `macos/Sources/LiquidGlassViews.swift` | 代码优先 |
-| 原生设置页与日志弹窗 | `macos/Sources/SettingsGlassView.swift` | 代码优先 |
+| 原生主界面与操作区 | `macos/Sources/LiquidGlassViews.swift` | 代码优先 |
+| 原生设置模态弹窗与内页日志 | `macos/Sources/SettingsGlassView.swift` | 代码优先 |
 | 原生动效与展示格式化 | `macos/Sources/HelperPresentation.swift` | 代码优先 |
-| 窗口 Unified Toolbar 与系统监听 | `macos/Sources/ElyxZhHelperApp.swift` | 代码优先 |
+| 窗口生命周期、快捷键与系统监听 | `macos/Sources/ElyxZhHelperApp.swift` | 代码优先 |
 | 只读更新检查状态机 | `macos/Sources/UpdateChecker.swift` | 代码优先 |
 | Web 工作台主题与动效 tokens | `src/gui/web/app.css` | 代码优先 |
 
@@ -135,6 +137,6 @@ rounded:
 |---|---|---|
 | 格式与引用 | 官方 `design-md` CLI | `NOT EXECUTED`（本机未安装第三方 CLI，按模板结构人工核对） |
 | 既有基线的静态视觉与动效扫描 | `preflight-visual` + `craft-ux-motion` + `preflight-fonts` | `PASS`（全 0 findings） |
-| 既有基线的原生浅色实屏 | 主页、设置页、顶栏像素对齐（≤ 0.5pt） | `PASS`（已实屏验收并经用户确认） |
-| 既有基线的原生深色实屏 | 切换 macOS 深色外观实拍主页与设置页 | `PASS`（主页与设置页对比度、暗色液态玻璃边光与主标阴影均通过） |
-| 本轮原生精修 | 浅色构建包窗口及只读兼容性检查，深色 SwiftUI 测试窗口与模拟状态 | 已核对同宽确认、Esc、隐藏与切页、设置原行提示、日志顺序和末步余量。未执行真实还原或重新汉化。`scan-visual.mjs` 不覆盖 Swift |
+| 旧版双页基线的原生浅色实屏 | 既有双页版主页、设置页、顶栏像素对齐（≤ 0.5pt） | `PASS`（2026-12-19 已实屏验收并经用户确认） |
+| 旧版双页基线的原生深色实屏 | 切换 macOS 深色外观实拍旧版主页与设置页 | `PASS`（旧版主页与设置页对比度、暗色液态玻璃边光与主标阴影通过） |
+| 本轮单主窗 + 模态弹窗实屏 | `dist-app/Elyx 汉化助手.app` 浅色实机运行主窗口与 `416×450` 设置模态弹窗叠加态（更新 `docs/images/helper-home-light.png` 与 `helper-settings-light.png`）+ `npm run test:macos` 单元测试 | `PASS`（浅色实屏与原生单元测试通过；本轮深色模态弹窗实屏与真实还原/重新汉化写操作未重复执行；`scan-visual.mjs` 不覆盖 Swift） |

@@ -16,6 +16,7 @@
   const stepName = document.getElementById("demo-step-name");
   const stepCount = document.getElementById("demo-step-count");
   const progressFill = document.getElementById("demo-progress-fill");
+  const secDoneItems = document.getElementById("demo-sec-done");
   const winFoot = document.getElementById("demo-win-foot");
 
   const dictRows = Array.from(stage.querySelectorAll("#demo-dict-rows .dict-row"));
@@ -83,10 +84,12 @@
         btnLabel.textContent = "生成中文版";
         if (btnSpark) btnSpark.toggleAttribute("hidden", false);
         if (btnOpen) btnOpen.toggleAttribute("hidden", true);
+        if (secDoneItems) secDoneItems.toggleAttribute("hidden", true);
         winFoot.textContent = "仅创建独立副本，保留官方原版";
       } else if (phase === "running") {
         winTitle.textContent = "Elyx 汉化助手";
         copyStatusText.textContent = "生成中";
+        if (secDoneItems) secDoneItems.toggleAttribute("hidden", true);
         winFoot.textContent = "仅创建独立副本，保留官方原版";
         lastStepIdx = -1;
       } else {
@@ -95,7 +98,7 @@
         btnLabel.textContent = "打开中文版";
         if (btnSpark) btnSpark.toggleAttribute("hidden", true);
         if (btnOpen) btnOpen.toggleAttribute("hidden", false);
-        winFoot.textContent = "在 Finder 中显示  ·  还原为英文";
+        if (secDoneItems) secDoneItems.toggleAttribute("hidden", false);
       }
     }
 

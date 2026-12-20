@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="images/app-icon.png" />
   <link rel="stylesheet" href="site.css?v=21" />
-  <link rel="stylesheet" href="stage.css?v=19" />
+  <link rel="stylesheet" href="stage.css?v=20" />
 </head>
 <body>
   <header class="topbar" id="topbar">
@@ -70,7 +70,6 @@
                 <i class="dot-yellow"></i>
                 <i class="dot-green"></i>
               </span>
-              <span class="mac-more" aria-hidden="true">•••</span>
             </div>
 
             <div class="mac-body">
@@ -114,6 +113,24 @@
                 <svg class="demo-cursor" id="demo-cursor" width="22" height="26" viewBox="0 0 22 26" fill="none" aria-hidden="true">
                   <path d="M2 2L2 20.5L6.8 15.8L10.4 23.5L13.5 22L9.9 14.3L16.5 14.3L2 2Z" fill="#16181d" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" />
                 </svg>
+              </div>
+
+              <div class="mac-secondary-row" id="demo-secondary-row">
+                <span class="mac-sec-done-items" id="demo-sec-done" hidden>
+                  <span class="mac-sec-item">在 Finder 中显示</span>
+                  <span class="mac-sec-sep" aria-hidden="true">·</span>
+                  <span class="mac-sec-item">还原为英文</span>
+                  <span class="mac-sec-sep" aria-hidden="true">·</span>
+                </span>
+                <span class="mac-sec-item mac-sec-settings">
+                  <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M2.5 4.25H13.5M2.5 8H13.5M2.5 11.75H13.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+                    <circle cx="5.5" cy="4.25" r="1.5" fill="currentColor" />
+                    <circle cx="10.5" cy="8" r="1.5" fill="currentColor" />
+                    <circle cx="6.5" cy="11.75" r="1.5" fill="currentColor" />
+                  </svg>
+                  <span>设置</span>
+                </span>
               </div>
 
               <div class="mac-footnote" id="demo-win-foot">仅创建独立副本，保留官方原版</div>
@@ -182,49 +199,62 @@
           </div>
         </div>
 
-        <!-- Scene 2: Crisp Native Settings Window + Safety Pillars -->
+        <!-- Scene 2: Native Settings Modal Sheet + Safety Pillars -->
         <div class="scene scene-safety" data-scene-panel="2" aria-hidden="true">
           <div class="mac-window mac-window-settings">
-            <div class="mac-toolbar">
+            <div class="mac-toolbar mac-toolbar-dim">
               <span class="mac-lights" aria-hidden="true">
                 <i class="dot-red"></i>
                 <i class="dot-yellow"></i>
                 <i class="dot-green"></i>
               </span>
-              <span class="mac-tb-title">设置</span>
-              <span class="mac-more" aria-hidden="true">×</span>
             </div>
-            <div class="mac-settings-body">
-              <div class="mac-card">
-                <div class="mac-row">
-                  <span>原版位置</span>
-                  <span class="mac-val">/Applications/Elyx.app</span>
+            <div class="mac-sheet-stage">
+              <div class="mac-sheet">
+                <div class="mac-sheet-head">
+                  <span class="mac-sheet-title">设置</span>
+                  <span class="mac-sheet-done">完成</span>
                 </div>
-                <div class="mac-row">
-                  <span>副本位置</span>
-                  <span class="mac-val">~/Applications/Elyx-zh.app</span>
-                </div>
-                <div class="mac-row">
-                  <span>原版信息</span>
-                  <span class="mac-val">1.0.1 · arm64 · 签名正常</span>
-                </div>
-                <div class="mac-row">
-                  <span>内置词典</span>
-                  <span class="mac-val">1,642 条语义 · 2,331 处界面</span>
-                </div>
-              </div>
-              <div class="mac-card">
-                <div class="mac-row">
-                  <span>重新汉化</span>
-                  <span class="mac-mini-btn">重新汉化</span>
-                </div>
-                <div class="mac-row">
-                  <span>检查汉化兼容性</span>
-                  <span class="mac-mini-btn">检查</span>
-                </div>
-                <div class="mac-row">
-                  <span>运行日志</span>
-                  <span class="mac-val">›</span>
+                <div class="mac-settings-body">
+                  <div class="mac-card">
+                    <div class="mac-row">
+                      <span>原版位置</span>
+                      <span class="mac-val">/Applications/Elyx.app</span>
+                    </div>
+                    <div class="mac-row">
+                      <span>副本位置</span>
+                      <span class="mac-val">~/Applications/Elyx-zh.app</span>
+                    </div>
+                    <div class="mac-row">
+                      <span>原版信息</span>
+                      <span class="mac-val">1.0.1 · arm64 · 签名正常</span>
+                    </div>
+                    <div class="mac-row">
+                      <span>内置词典</span>
+                      <span class="mac-val">1,642 条语义 · 2,331 处界面</span>
+                    </div>
+                  </div>
+                  <div class="mac-card">
+                    <div class="mac-row">
+                      <span>重新汉化</span>
+                      <span class="mac-mini-btn">重新汉化</span>
+                    </div>
+                    <div class="mac-row">
+                      <span>检查汉化兼容性</span>
+                      <span class="mac-mini-btn">检查</span>
+                    </div>
+                    <div class="mac-row">
+                      <span>助手更新</span>
+                      <span class="mac-row-end">
+                        <span class="mac-val">v0.1.0</span>
+                        <span class="mac-mini-btn">检查</span>
+                      </span>
+                    </div>
+                    <div class="mac-row">
+                      <span>运行日志</span>
+                      <span class="mac-val mac-chevron" aria-hidden="true">›</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -370,6 +400,6 @@
   </footer>
 
   <script src="site.js?v=21" defer></script>
-  <script src="stage.js?v=21" defer></script>
+  <script src="stage.js?v=22" defer></script>
 </body>
 </html>

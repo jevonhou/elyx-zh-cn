@@ -41,7 +41,6 @@ extension View {
 struct ElyxHelperRootView: View {
   @Bindable var store: HelperStore
   @Environment(\.colorScheme) private var colorScheme
-  @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Namespace private var actionGlassNS
 
   private var canvasBackground: Color {
@@ -62,36 +61,15 @@ struct ElyxHelperRootView: View {
           onRetry: { store.restartBackend() }
         )
       } else {
-        ZStack(alignment: .top) {
-          if store.selectedTab == .settings {
-            Text("设置")
-              .font(.system(size: 13.5, weight: .semibold))
-              .foregroundStyle(.primary)
-              .frame(maxWidth: .infinity)
-              .frame(height: 52)
-              .allowsHitTesting(false)
-              .transition(.opacity)
-          }
-
-          ZStack {
-            if store.selectedTab == .overview {
-              OverviewPageView(store: store, actionGlassNS: actionGlassNS)
-                .transition(.opacity)
-            } else {
-              SettingsPageView(store: store)
-                .transition(.opacity)
-            }
-          }
-          .padding(.top, store.selectedTab == .settings ? 48 : 36)
+        OverviewPageView(store: store, actionGlassNS: actionGlassNS)
+          .padding(.top, 28)
           .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-        .animation(HelperMotion.crossfade(reduceMotion: reduceMotion), value: store.selectedTab)
-        .ignoresSafeArea(.container, edges: .top)
+          .ignoresSafeArea(.container, edges: .top)
       }
     }
-    .frame(width: 460, height: 520)
-    .sheet(isPresented: $store.showingLogsSheet) {
-      LogsSheetView(store: store)
+    .frame(width: 460, height: 500)
+    .sheet(isPresented: $store.showingSettingsSheet) {
+      SettingsModalSheetView(store: store)
     }
   }
 }
@@ -134,7 +112,7 @@ private struct OverviewPageView: View {
         sourceStatus: store.sourceStatusDisplay,
         managedStatus: store.managedStatusDisplay
       )
-      .padding(.top, 24)
+      .padding(.top, 22)
 
       VStack(spacing: 8) {
         PrimaryActionCluster(store: store, actionGlassNS: actionGlassNS)
@@ -143,10 +121,10 @@ private struct OverviewPageView: View {
             .frame(height: 32, alignment: .top)
         }
       }
-      .frame(minHeight: 128, alignment: .top) // Keep the status card fixed when confirmation replaces actions and feedback.
-      .padding(.top, 24)
+      .frame(minHeight: 124, alignment: .top) // Keep the status card fixed when confirmation replaces actions and feedback.
+      .padding(.top, 22)
 
-      Spacer(minLength: 12)
+      Spacer(minLength: 10)
     }
     .padding(.horizontal, 34)
     .animation(HelperMotion.stateSpring(reduceMotion: reduceMotion), value: store.sourceRunningConflict)
@@ -159,7 +137,7 @@ private struct OverviewPageView: View {
   @ViewBuilder
   private var feedbackSlot: some View {
     if !store.isBusy {
-      if let fb = store.feedback, fb.scopeTab == nil || fb.scopeTab == .overview {
+      if let fb = store.feedback, fb.scope == nil || fb.scope == .overview {
         HStack(spacing: 5) {
           Image(systemName: fb.isWarning ? "exclamationmark.circle.fill" : "checkmark.circle.fill")
             .font(.system(size: 11))
@@ -233,7 +211,7 @@ private struct UpdateAvailableNotice: View {
           store.feedback = FeedbackMessage(
             text: "无法打开浏览器，请稍后重试。",
             isWarning: true,
-            scopeTab: .overview
+            scope: .overview
           )
         }
       }
@@ -385,11 +363,11 @@ private struct PrimaryActionCluster: View {
         }
       }
 
-      if store.showSecondaryRow && !store.showingRestoreConfirm {
-        let showPrimarySecondary = store.showSecondaryActionButton
-        let showReveal = store.canRevealManaged && !store.isRepairingState
-        let showRestore = store.canRestoreManaged
-        HStack(spacing: 10) {
+      if !store.isBusy && !store.showingRestoreConfirm {
+        let showPrimarySecondary = store.showSecondaryRow && store.showSecondaryActionButton
+        let showReveal = store.showSecondaryRow && store.canRevealManaged && !store.isRepairingState
+        let showRestore = store.showSecondaryRow && store.canRestoreManaged
+        HStack(spacing: 8) {
           if showPrimarySecondary {
             SecondaryTextButton(
               title: store.secondaryButtonTitle,
@@ -421,6 +399,15 @@ private struct PrimaryActionCluster: View {
               }
             }
           }
+
+          SecondaryTextButton(
+            title: "设置",
+            symbol: "slider.horizontal.3",
+            disabled: store.isShuttingDown || store.fatalError != nil || store.isPresentingOpenPanel
+          ) {
+            store.showingSettingsSheet = true
+          }
+          .help("打开设置 (⌘,)")
         }
         .transition(.opacity)
       }

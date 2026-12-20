@@ -3,17 +3,9 @@ import Foundation
 import SwiftUI
 import UniformTypeIdentifiers
 
-enum HelperTab: String, CaseIterable, Identifiable {
+enum FeedbackScope {
   case overview
   case settings
-
-  var id: String { rawValue }
-  var title: String {
-    switch self {
-    case .overview: return "主页"
-    case .settings: return "设置"
-    }
-  }
 }
 
 enum StatusTone {
@@ -35,8 +27,7 @@ struct FeedbackMessage: Equatable {
   let id = UUID()
   let text: String
   let isWarning: Bool
-  var isTransient = false
-  var scopeTab: HelperTab? = nil
+  var scope: FeedbackScope? = nil
 }
 
 extension Int {
@@ -134,16 +125,88 @@ struct ActivityLog {
 }
 
 enum HelperMotion {
-  static func tabSpring(reduceMotion: Bool) -> Animation? {
-    reduceMotion ? .easeInOut(duration: 0.12) : .spring(response: 0.3, dampingFraction: 0.84)
-  }
-
   static func stateSpring(reduceMotion: Bool) -> Animation? {
     reduceMotion ? .easeInOut(duration: 0.12) : .spring(response: 0.32, dampingFraction: 0.85)
   }
 
   static func crossfade(reduceMotion: Bool) -> Animation? {
     reduceMotion ? nil : .easeInOut(duration: 0.18)
+  }
+}
+
+enum SourceValidationFormatter {
+  static func format(source: GuiSourceAppState, catalogProfileId: String? = nil) -> String? {
+    guard !source.compatible else { return nil }
+    let raw = source.compatibilityMessage.trimmingCharacters(in: .whitespacesAndNewlines)
+
+    if !source.exists {
+      return "未找到官方 Elyx.app，请重新选择位置。"
+    }
+    if raw.contains("不能将中文副本设为官方原版") {
+      return "不能将中文副本设为官方原版，请选择官方 Elyx.app。"
+    }
+    if raw.contains("所选应用不是官方 Elyx") || raw.localizedCaseInsensitiveContains("Bundle ID mismatch") {
+      return "所选应用不是官方 Elyx，请选择官方 Elyx.app。"
+    }
+    if raw.hasPrefix("检查原版应用失败") || source.version == nil {
+      if raw.localizedCaseInsensitiveContains("EACCES")
+          || raw.localizedCaseInsensitiveContains("EPERM")
+          || raw.localizedCaseInsensitiveContains("permission denied")
+          || raw.localizedCaseInsensitiveContains("operation not permitted") {
+        return "无法读取所选应用，请检查文件访问权限，详情见运行日志。"
+      }
+      if raw.localizedCaseInsensitiveContains("ENOENT")
+          || raw.localizedCaseInsensitiveContains("app.asar")
+          || raw.localizedCaseInsensitiveContains("Info.plist") {
+        return "所选应用目录不完整，请确认选择完整官方 Elyx.app，详情见运行日志。"
+      }
+      return "无法读取所选应用，请检查应用完整性与文件权限，详情见运行日志。"
+    }
+    if !source.signatureOk || raw.contains("签名校验未通过") {
+      return "官方应用签名校验未通过，为安全起见已阻止汉化。"
+    }
+    if raw.localizedCaseInsensitiveContains("Version mismatch")
+        || raw.localizedCaseInsensitiveContains("Build mismatch") {
+      let expected = extractExpectedVersion(from: raw) ?? extractVersion(fromProfileId: catalogProfileId)
+      if let expected, let actual = source.version, !actual.isEmpty, actual != expected {
+        return "当前仅适配 Elyx \(expected)，所选版本（\(actual)）暂不兼容。"
+      }
+      if let expected {
+        return "当前仅适配 Elyx \(expected)，所选构建版本暂不兼容。"
+      }
+      return "当前词典暂不适配所选 Elyx 版本，详情见运行日志。"
+    }
+    if raw.localizedCaseInsensitiveContains("Arch mismatch") || raw.localizedCaseInsensitiveContains("OS mismatch") {
+      return "所选应用架构与当前汉化包不匹配，请选择 Apple Silicon 官方原版。"
+    }
+    if raw.localizedCaseInsensitiveContains("SHA-256")
+        || raw.localizedCaseInsensitiveContains("ElectronAsarIntegrity")
+        || raw.localizedCaseInsensitiveContains("ASAR") {
+      return "应用资源指纹不匹配，请确认使用完整官方原版，详情见运行日志。"
+    }
+    return "所选原版应用暂不兼容，详情见运行日志。"
+  }
+
+  private static func extractExpectedVersion(from raw: String) -> String? {
+    let marker = "Version mismatch: expected \""
+    guard let start = raw.range(of: marker)?.upperBound,
+          let end = raw[start...].firstIndex(of: "\"") else { return nil }
+    let value = String(raw[start..<end]).trimmingCharacters(in: .whitespacesAndNewlines)
+    return isSimpleVersionToken(value) ? value : nil
+  }
+
+  private static func extractVersion(fromProfileId profileId: String?) -> String? {
+    guard let profileId else { return nil }
+    for part in profileId.split(separator: "-") {
+      let token = String(part)
+      if isSimpleVersionToken(token) { return token }
+    }
+    return nil
+  }
+
+  private static func isSimpleVersionToken(_ value: String) -> Bool {
+    let parts = value.split(separator: ".", omittingEmptySubsequences: false)
+    return parts.count >= 2 && parts.count <= 4 && parts.allSatisfy { !$0.isEmpty && $0.allSatisfy(\.isNumber) }
   }
 }
 
@@ -302,6 +365,20 @@ extension HelperStore {
     return "已有受管副本，暂时无法更改副本位置。"
   }
 
+  var sourceValidationIssue: String? {
+    guard let state = dashboard else { return nil }
+    return SourceValidationFormatter.format(
+      source: state.sourceApp,
+      catalogProfileId: state.catalog.profileId
+    )
+  }
+
+  var destinationValidationIssue: String? {
+    let raw = dashboard?.capabilities.destinationConflictReason ?? dashboard?.managed.destinationBlockedReason
+    guard let msg = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !msg.isEmpty else { return nil }
+    return msg
+  }
+
   var canRestoreManaged: Bool { !isLocked && dashboard?.capabilities.canRestore == true }
   var incompleteCount: Int { dashboard?.managed.incompleteTransactions.count ?? 0 }
   var incompleteCheckNote: String? {
@@ -365,13 +442,12 @@ extension HelperStore {
     return shortHome
   }
 
-  func showTransientFeedback(_ text: String, tab: HelperTab? = nil) {
+  func showTransientFeedback(_ text: String, scope: FeedbackScope? = nil) {
     feedbackDismissTask?.cancel()
     let message = FeedbackMessage(
       text: text,
       isWarning: false,
-      isTransient: true,
-      scopeTab: tab ?? selectedTab
+      scope: scope ?? (showingSettingsSheet ? .settings : .overview)
     )
     feedback = message
     feedbackDismissTask = Task { @MainActor [weak self] in
@@ -388,18 +464,17 @@ extension HelperStore {
     guard !path.isEmpty else { return }
     NSPasteboard.general.clearContents()
     NSPasteboard.general.setString(path, forType: .string)
-    showTransientFeedback("已复制\(label)路径", tab: .settings)
+    showTransientFeedback("已复制\(label)路径", scope: .settings)
   }
 
   func copyAllLogs() {
     let joined = logs.map { "[\($0.timestamp)] \($0.message)" }.joined(separator: "\n")
     NSPasteboard.general.clearContents()
     NSPasteboard.general.setString(joined, forType: .string)
-    showTransientFeedback("已复制全部运行日志", tab: .settings)
   }
 
   func chooseSourceApp() {
-    guard !isLocked else { return }
+    guard !isLocked, !isPresentingOpenPanel else { return }
     let panel = NSOpenPanel()
     panel.title = "选择官方 Elyx.app"
     panel.canChooseFiles = true
@@ -413,7 +488,7 @@ extension HelperStore {
   }
 
   func chooseDestinationFolder() {
-    guard !isLocked, destinationChangeRestriction == nil else { return }
+    guard !isLocked, !isPresentingOpenPanel, destinationChangeRestriction == nil else { return }
     let panel = NSOpenPanel()
     panel.title = "选择中文副本存放文件夹"
     panel.canChooseFiles = false
@@ -432,14 +507,22 @@ extension HelperStore {
   }
 
   private func presentPanel(_ panel: NSOpenPanel, onSelect: @escaping (URL) -> Void) {
-    if let window = hostWindow {
-      panel.beginSheetModal(for: window) { response in
-        if response == .OK, let url = panel.url {
-          onSelect(url)
-        }
+    guard !isPresentingOpenPanel else { return }
+    isPresentingOpenPanel = true
+    let handleCompletion: (NSApplication.ModalResponse) -> Void = { [weak self] response in
+      guard let self else { return }
+      if response == .OK, let url = panel.url {
+        self.finishOpenPanelPresentation(willRefreshImmediately: true)
+        onSelect(url)
+      } else {
+        self.finishOpenPanelPresentation(willRefreshImmediately: false)
       }
-    } else if panel.runModal() == .OK, let url = panel.url {
-      onSelect(url)
+    }
+    let targetWindow = hostWindow?.attachedSheet ?? hostWindow
+    if let window = targetWindow {
+      panel.beginSheetModal(for: window, completionHandler: handleCompletion)
+    } else {
+      handleCompletion(panel.runModal())
     }
   }
 }

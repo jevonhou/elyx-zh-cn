@@ -6,6 +6,7 @@ TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
 cat > "$TMP_DIR/main.swift" <<'EOF'
+import AppKit
 import Foundation
 
 func expect(_ cond: @autoclosure () -> Bool, _ msg: String) {
@@ -89,16 +90,106 @@ func runAll() {
   checker.checkForUpdates(userInitiated: true)
   expect(checker.state == .idle, "disabled checker ignores check after shutdown")
 
-  print("UpdateChecker Swift tests: ALL PASSED")
+  // Drain timeout alert decision: only explicit second button forces termination
+  expect(DrainTimeoutAction.resolve(response: .alertSecondButtonReturn) == .forceQuit, "second button forces quit")
+  expect(DrainTimeoutAction.resolve(response: .alertFirstButtonReturn) == .waitMore, "first button keeps waiting")
+  expect(DrainTimeoutAction.resolve(response: .stop) == .waitMore, "modal stop keeps waiting")
+  expect(DrainTimeoutAction.resolve(response: .abort) == .waitMore, "modal abort keeps waiting")
+  expect(DrainTimeoutAction.resolve(response: .cancel) == .waitMore, "modal cancel keeps waiting")
+  expect(DrainTimeoutAction.resolve(response: .continue) == .waitMore, "modal continue keeps waiting")
+  expect(DrainTimeoutAction.resolve(response: .alertThirdButtonReturn) == .waitMore, "unexpected button keeps waiting")
+
+  // Source validation issue formatter: friendly Chinese only, never exposes raw diagnostics/hashes/errno
+  func makeSource(
+    exists: Bool = true,
+    version: String? = "1.0.2",
+    signatureOk: Bool = true,
+    compatible: Bool = false,
+    message: String
+  ) -> GuiSourceAppState {
+    GuiSourceAppState(
+      path: "/Applications/Elyx.app",
+      exists: exists,
+      version: version,
+      build: "100",
+      arch: "arm64",
+      signatureOk: signatureOk,
+      signatureDetail: signatureOk ? "ok" : "bad",
+      compatible: compatible,
+      compatibilityMessage: message,
+      running: false
+    )
+  }
+
+  let okSrc = makeSource(version: "1.0.1", compatible: true, message: "已匹配 Elyx 1.0.1 简体中文词典")
+  expect(SourceValidationFormatter.format(source: okSrc, catalogProfileId: "elyx-1.0.1-macos-arm64") == nil, "compatible source returns nil")
+
+  let versionMismatch = makeSource(
+    version: "1.0.2",
+    message: #"Version mismatch: expected "1.0.1", got "1.0.2""#
+  )
+  let versionText = SourceValidationFormatter.format(source: versionMismatch, catalogProfileId: "elyx-1.0.1-macos-arm64") ?? ""
+  expect(versionText.contains("1.0.1") && versionText.contains("1.0.2") && !versionText.contains("Version mismatch"), "version mismatch formatted cleanly")
+
+  let fingerprintMismatch = makeSource(
+    version: "1.0.1",
+    message: "Info.plist ElectronAsarIntegrity hash (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) does not match actual ASAR header (bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb)"
+  )
+  let fingerprintText = SourceValidationFormatter.format(source: fingerprintMismatch, catalogProfileId: "elyx-1.0.1-macos-arm64") ?? ""
+  expect(fingerprintText.contains("指纹不匹配") && !fingerprintText.contains("aaaa") && !fingerprintText.contains("ElectronAsarIntegrity"), "fingerprint mismatch hides hashes and English diagnostics")
+
+  let asarShaMismatch = makeSource(
+    version: "1.0.1",
+    message: #"ASAR SHA-256 mismatch: expected "deadbeef", got "cafebabe""#
+  )
+  let asarShaText = SourceValidationFormatter.format(source: asarShaMismatch) ?? ""
+  expect(asarShaText.contains("指纹不匹配") && !asarShaText.contains("SHA-256") && !asarShaText.contains("deadbeef"), "ASAR sha mismatch formatted cleanly")
+
+  let permissionErr = makeSource(
+    version: nil,
+    signatureOk: false,
+    message: "检查原版应用失败：EACCES: permission denied, open '/Applications/Elyx.app/Contents/Resources/app.asar'"
+  )
+  let permText = SourceValidationFormatter.format(source: permissionErr) ?? ""
+  expect(permText.contains("权限") && !permText.contains("EACCES") && !permText.contains("permission denied"), "permission error hides errno and paths")
+
+  let genericReadErr = makeSource(
+    version: nil,
+    signatureOk: false,
+    message: "检查原版应用失败：EISDIR: illegal operation on a directory, read"
+  )
+  let genericReadText = SourceValidationFormatter.format(source: genericReadErr) ?? ""
+  expect(genericReadText.contains("无法读取所选应用") && !genericReadText.contains("EISDIR"), "generic read failure hides technical detail")
+
+  let sigErr = makeSource(
+    version: "1.0.1",
+    signatureOk: false,
+    message: "官方应用签名校验未通过，为安全起见已阻止汉化。"
+  )
+  expect(SourceValidationFormatter.format(source: sigErr) == "官方应用签名校验未通过，为安全起见已阻止汉化。", "signature invalid preserved")
+
+  print("macOS helper Swift tests: ALL PASSED")
 }
 
 MainActor.assumeIsolated { runAll() }
 EOF
 
 swiftc \
+  -D TESTING \
   -target arm64-apple-macos26.0 \
   -sdk "$(xcrun --show-sdk-path)" \
+  -framework AppKit \
+  -framework SwiftUI \
+  -framework UniformTypeIdentifiers \
+  "$ROOT_DIR/macos/Sources/BackendModels.swift" \
+  "$ROOT_DIR/macos/Sources/NodeRuntimeResolver.swift" \
   "$ROOT_DIR/macos/Sources/UpdateChecker.swift" \
+  "$ROOT_DIR/macos/Sources/BackendClient.swift" \
+  "$ROOT_DIR/macos/Sources/HelperStore.swift" \
+  "$ROOT_DIR/macos/Sources/HelperPresentation.swift" \
+  "$ROOT_DIR/macos/Sources/LiquidGlassViews.swift" \
+  "$ROOT_DIR/macos/Sources/SettingsGlassView.swift" \
+  "$ROOT_DIR/macos/Sources/ElyxZhHelperApp.swift" \
   "$TMP_DIR/main.swift" \
   -o "$TMP_DIR/test_update_checker"
 
